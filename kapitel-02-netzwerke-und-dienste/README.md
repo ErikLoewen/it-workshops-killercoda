@@ -1,7 +1,8 @@
 # Kapitel 02 – Netzwerke und Dienste
 
-Dieses Kapitel befindet sich im Aufbau. Weitere Kapiteltexte und Workshops werden schrittweise ergänzt.
+Dieses Kapitel wird vollständig neu aufgebaut und enthält derzeit keine Workshops.
+Der Kapitelordner bleibt als Integrationsziel für die Neuentwicklung erhalten.
 
-Aktuell enthalten:
-
-- Workshop 02.01 – Das Rufzeichen der Nachtstation
+Die neuen Workshops werden in ChatGPT konzipiert und als vollständige ZIP-Pakete
+bereitgestellt. OpenCode übernimmt die Repository-Integration, die technische
+Nachkontrolle und die Fehlerkorrektur.
