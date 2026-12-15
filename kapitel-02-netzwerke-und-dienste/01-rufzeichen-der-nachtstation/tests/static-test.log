@@ -1,0 +1,47 @@
+Paketstruktur: JSON, Referenzen, Schritte, Markdown-Grundstruktur und Skriptrechte OK.
+test_alternate_interface (__main__.VerifyTests.test_alternate_interface) ... ok
+test_at_suffix (__main__.VerifyTests.test_at_suffix) ... ok
+test_bad_host (__main__.VerifyTests.test_bad_host) ... ok
+test_bad_loop_if (__main__.VerifyTests.test_bad_loop_if) ... ok
+test_bad_loop_ip (__main__.VerifyTests.test_bad_loop_ip) ... ok
+test_bad_user (__main__.VerifyTests.test_bad_user) ... ok
+test_correct (__main__.VerifyTests.test_correct) ... ok
+test_current_live_network (__main__.VerifyTests.test_current_live_network) ... ok
+test_directory_rejected (__main__.VerifyTests.test_directory_rejected) ... ok
+test_duplicate_field (__main__.VerifyTests.test_duplicate_field) ... ok
+test_empty_field (__main__.VerifyTests.test_empty_field) ... ok
+test_empty_interface (__main__.VerifyTests.test_empty_interface) ... ok
+test_entire_loopback_range (__main__.VerifyTests.test_entire_loopback_range) ... ok
+test_fifo_nonblocking (__main__.VerifyTests.test_fifo_nonblocking) ... ok
+test_fresh_register (__main__.VerifyTests.test_fresh_register) ... ok
+test_invalid_ipv4 (__main__.VerifyTests.test_invalid_ipv4) ... ok
+test_invalid_utf8 (__main__.VerifyTests.test_invalid_utf8) ... ok
+test_ipv6 (__main__.VerifyTests.test_ipv6) ... ok
+test_ipv6_ignored (__main__.VerifyTests.test_ipv6_ignored) ... ok
+test_loop_as_other (__main__.VerifyTests.test_loop_as_other) ... ok
+test_loop_ip_as_other (__main__.VerifyTests.test_loop_ip_as_other) ... ok
+test_loop_prefix (__main__.VerifyTests.test_loop_prefix) ... ok
+test_mismatched_address (__main__.VerifyTests.test_mismatched_address) ... ok
+test_missing_field (__main__.VerifyTests.test_missing_field) ... ok
+test_missing_file (__main__.VerifyTests.test_missing_file) ... ok
+test_no_loopback (__main__.VerifyTests.test_no_loopback) ... ok
+test_no_other (__main__.VerifyTests.test_no_other) ... ok
+test_noncanonical_loop_as_other (__main__.VerifyTests.test_noncanonical_loop_as_other) ... ok
+test_noncanonical_loopback_name (__main__.VerifyTests.test_noncanonical_loopback_name) ... ok
+test_other_loop_without_canonical_address (__main__.VerifyTests.test_other_loop_without_canonical_address) ... ok
+test_oversize (__main__.VerifyTests.test_oversize) ... ok
+test_prefix (__main__.VerifyTests.test_prefix) ... ok
+test_read_valid (__main__.VerifyTests.test_read_valid) ... ok
+test_reordered_fields (__main__.VerifyTests.test_reordered_fields) ... ok
+test_second_address_same_interface (__main__.VerifyTests.test_second_address_same_interface) ... ok
+test_title_and_extra_lines (__main__.VerifyTests.test_title_and_extra_lines) ... ok
+test_unassigned_address (__main__.VerifyTests.test_unassigned_address) ... ok
+test_unknown_interface (__main__.VerifyTests.test_unknown_interface) ... ok
+test_whitespace_and_crlf (__main__.VerifyTests.test_whitespace_and_crlf) ... ok
+test_wrong_case_field (__main__.VerifyTests.test_wrong_case_field) ... ok
+test_wrong_loopback_flag (__main__.VerifyTests.test_wrong_loopback_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.008s
+
+OK

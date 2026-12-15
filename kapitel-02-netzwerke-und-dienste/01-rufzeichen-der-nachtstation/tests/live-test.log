@@ -1,0 +1,30 @@
+TESTLIMIT: Nano fehlt lokal. Nur für die Setup-Verfügbarkeitsprüfung wird vi als nano-Pfad bereitgestellt; keine Nano-Bedienung oder Paketinstallation getestet.
+TESTLIMIT: Hostname-Änderung nicht erlaubt; tatsächlicher Plattform-Hostname verwendet.
+Setup-Meldungen: – Moin, telegrafist.
+Lokale Setup-/Shell-Runde: 0.46 s (keine Paketinstallation).
+PASS 01: Echte Foreground-Ausführung und interaktive Nicht-Root-Shell mit richtigem Arbeitsverzeichnis
+PASS 02: Drei Ausgangsdateien vorhanden
+PASS 03: Frischer Zustand: CHECK fehlgeschlagen
+PASS 04: Arbeitsdokumente für Teilnehmer beschreibbar, Dienstanweisung direkt nur lesbar
+PASS 05: Teilzustand: nur Hostname korrigiert
+PASS 06: Teilnehmerkonto schreibt Register ohne erhöhte Rechte
+PASS 07: Geführtes Übergabeprotokoll tatsächlich als Teilnehmer bearbeitbar
+PASS 08: Vollständig korrekter Live-Zustand (Root-Prüfaufruf)
+PASS 09: Wiederholung: Datei unverändert
+PASS 10: CHECK direkt unter Teilnehmerkonto
+PASS 11: Falsche Live-Adresse
+PASS 12: Unbekannte Schnittstelle
+PASS 13: Adresse mit Präfix abgelehnt
+PASS 14: Doppeltes Feld
+PASS 15: Alternative Feldreihenfolge
+PASS 16: Fehlende Datei
+Setup-Meldungen: – bestehende Arbeitsunterlagen bleiben erhalten.
+Lokale Setup-/Shell-Runde: 0.23 s (keine Paketinstallation).
+PASS 17: Erneuter Setup-Aufruf erhält Fortschritt
+PASS 18: Netzwerkschnittstellen und Adressen unverändert
+TESTLIMIT: Hostname-Änderung nicht erlaubt; tatsächlicher Plattform-Hostname verwendet.
+Setup-Meldungen: – Moin, telegrafist.
+Lokale Setup-/Shell-Runde: 0.36 s (keine Paketinstallation).
+PASS 19: Lokaler frischer Neuaufbau stellt fehlerhafte Vorlage wieder her
+ERGEBNIS: 19 lokale Integrationsprüfungen bestanden.
+Cleanup: userdel: telegrafist mail spool (/var/mail/telegrafist) not found

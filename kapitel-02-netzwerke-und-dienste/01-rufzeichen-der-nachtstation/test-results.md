@@ -1,0 +1,51 @@
+# Testergebnisse – 02.01 v1.0-rc1
+
+**Datum:** 15.12.2026 | **Testumgebung:** lokaler Debian-13-Container, Bash, Python 3, iproute2, reale lokale Interfaces, keine echte Killercoda-VM. Die Linux-Integrationstests nutzten ein temporär erstelltes Teilnehmerkonto und eine echte interaktive PTY-Shell. Das Testkonto und die Setup-Statusdateien wurden anschließend entfernt.
+
+## Ergebnisübersicht
+
+| Prüfung | Ergebnis |
+|---|---|
+| JSON, Dateireferenzen, Schrittfolge, CHECK-Referenz, Markdown-Grundstruktur | bestanden |
+| Bash-Syntax der drei Skripte und ausführbare Rechte | bestanden |
+| Tests des exakten Python-Codes in verify.sh | 41/41 bestanden |
+| Lokale Setup-/Shell-/Datei-/CHECK-Integration | 19/19 bestanden |
+| Alternative Interface-IP-Paare und mehrere IPv4 pro Interface | bestanden im Fixture-Test |
+| Reale Interface-Zuordnung und wiederholter CHECK | bestanden im lokalen Linux-Container |
+| Frischer lokaler Neuaufbau | bestanden (kein Plattformreset) |
+| Tatsächliches Nano im Teilnehmerterminal | nicht geprüft |
+| Bedingte Paketinstallation | nicht geprüft |
+| Erfolgreiche Hostname-Umstellung im kompletten Setup | nicht geprüft; Fallback geprüft |
+| Killercoda FREE, Markdown-/CHECK-/Finish-Verhalten im Browser | offen |
+| Realistische Bearbeitungszeit und Teilnehmerpilot | offen |
+
+## Beobachtete Einschränkungen
+
+1. Nano war im lokalen Testcontainer nicht installiert. Nur für die lokale Setup-Werkzeugprüfung wurde ein temporärer Pfad auf den vorhandenen Editor vi als `nano` bereitgestellt. Die tatsächlichen Dateibearbeitungen wurden als Teilnehmer über Shell-Umleitung getestet, nicht als Nano-Bedienung. Das ausgelieferte Setup enthält keinen Shim und installiert Nano nur bei Bedarf. Der Paketinstallationspfad wurde nicht ausgeführt.
+2. Die Änderung des Hostnamens war im Testcontainer nicht erlaubt. Das unveränderte Setup meldete den vorgesehenen Fallback, und der CHECK akzeptierte den tatsächlichen Plattform-Hostname. Der erfolgreiche Normalpfad mit `nachtstation` muss in Killercoda praktisch geprüft werden.
+3. Die lokale Testumgebung verfügte über genau eine geeignete zusätzliche IPv4-Schnittstelle. Mehrere Schnittstellen und mehrere Adressen wurden deshalb über kontrollierte Fixtures geprüft. Die Netzwerkdaten des Live-Tests wurden direkt vom lokalen Kernel gelesen.
+4. Lokale Setup-/Shell-Runden lagen in diesem Test unter einer Sekunde ohne Paketinstallation. Das ist keine Messung der Killercoda-Bootzeit oder der regulären 30-minütigen Bearbeitungszeit.
+5. Die erste Testserie deckte einen Fehler bei einem Verzeichnis anstelle einer Registerdatei auf. Die Dateitypprüfung wurde vor das Öffnen des Python-Streams verlegt. Anschließend bestanden alle 41 Tests und die lokale Integration.
+
+## Reproduzierbare Nachweise
+
+- `tests/test_verify.py`: Testcode für den exakt eingebetteten Verifier.
+- `tests/integration-local.py`: optionaler Root-Test, nur in einer entbehrlichen VM bzw. einem geeigneten Container, mit explizitem `--disposable`.
+- `tests/static-test.log`: endgültiges automatisiertes Testprotokoll.
+- `tests/live-test.log`: endgültiges lokales Integrationsprotokoll.
+
+## Abnahme auf Killercoda (auszufüllen)
+
+| Prüfkriterium | Ergebnis / Bemerkung |
+|---|---|
+| FREE-Konto / Backend / Browser / Datum | offen |
+| Setup, echte Nano-Bedienung, Hostname, Prompt | offen |
+| Alle Teilnehmer-Schritte und Dropdown-Hilfen | offen |
+| CHECK negativ, positiv, wiederholt | offen |
+| Finish nach CHECK / Xebico-Meldung | offen |
+| Neue Sitzung / Reset | offen |
+| Bearbeitungszeit inklusive Setup | offen |
+| Praktische Nachkontrolle durch Erik | offen |
+| Illustrationen und OpenCode-Integration | bewusst noch nicht begonnen |
+
+Keine empirische Lernwirksamkeit behauptet; keine Produktionsfreigabe. Keine Repository-Dateien geändert.

@@ -1,0 +1,16 @@
+{
+  "title": "02.01 – Das Rufzeichen der Nachtstation",
+  "description": "Überprüfe Hostname, Netzwerkschnittstellen, IPv4 und Loopback anhand einer widersprüchlichen Schichtübergabe.",
+  "details": {
+    "intro": {"text": "intro.md", "foreground": "setup.sh"},
+    "steps": [
+      {"title": "Wer hat hier eigentlich Dienst?", "text": "step1-orientierung.md"},
+      {"title": "Das Rufzeichen der Station", "text": "step2-hostname.md"},
+      {"title": "Die Anschlüsse der Nachtstation", "text": "step3-ip-address.md"},
+      {"title": "Eine Nachricht an sich selbst", "text": "step4-loopback.md"},
+      {"title": "Das Stationsregister", "text": "challenge.md", "verify": "verify.sh"}
+    ],
+    "finish": {"text": "finish.md"}
+  },
+  "backend": {"imageid": "ubuntu"}
+}
