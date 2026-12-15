@@ -7,9 +7,9 @@ if (( EUID == 0 )); then
     printf 'Technischer Fehler: Das Teilnehmerkonto fehlt. Starte eine frische Sitzung.\n' >&2
     exit 1
   fi
-  runner=(runuser -u telegrafist -- /usr/bin/python3 -I -)
+  runner=(runuser -u telegrafist -- /usr/bin/python3 -I -X utf8 -)
 else
-  runner=(/usr/bin/python3 -I -)
+  runner=(/usr/bin/python3 -I -X utf8 -)
 fi
 "${runner[@]}" <<'PY_VERIFY'
 import ipaddress
@@ -75,7 +75,7 @@ def read_register(path):
     finally:
         os.close(fd)
     if len(data) > MAX_BYTES:
-        raise ValueError('Das Register ist zu groß. Verwende die kurze Textvorlage (maximal 32 KiB).')
+        raise ValueError('Das Register ist zu gross. Verwende die kurze Textvorlage (maximal 32 KiB).')
     return data.decode('utf-8')
 
 
@@ -93,7 +93,7 @@ def parse_register(text):
         elif len(entries) != 1:
             errors.append(f'Pflichtfeld mehrfach vorhanden: {field}. Behalte genau eine Zeile.')
         elif not entries[0]:
-            errors.append(f'Pflichtfeld leer: {field}. Ergänze den tatsächlich beobachteten Wert.')
+            errors.append(f'Pflichtfeld leer: {field}. Ergaenze den tatsaechlich beobachteten Wert.')
         else:
             values[field] = entries[0]
     return values, errors
@@ -105,21 +105,21 @@ def evaluate(text, username, hostname, network):
         return errors
     names, loop_names, loop_with_address, other_pairs = network
     if values['Benutzername'] != username:
-        errors.append('Benutzername: Prüfe dein Teilnehmerkonto mit whoami.')
+        errors.append('Benutzername: Pruefe dein Teilnehmerkonto mit whoami.')
     if values['Hostname'] != hostname:
-        errors.append('Hostname: Der eingetragene Name stimmt nicht. Prüfe hostname erneut.')
+        errors.append('Hostname: Der eingetragene Name stimmt nicht. Pruefe hostname erneut.')
     loop_if = values['Loopback-Schnittstelle']
     if loop_if not in loop_with_address:
         errors.append('Loopback-Schnittstelle: Suche mit ip address den Loopback-Abschnitt mit 127.0.0.1. Verwende den Namen ohne @-Zusatz.')
     if values['Loopback-Adresse'] != '127.0.0.1':
-        errors.append('Loopback-Adresse: Prüfe die IPv4-Adresse im Loopback-Abschnitt; ohne Präfix eintragen.')
+        errors.append('Loopback-Adresse: Pruefe die IPv4-Adresse im Loopback-Abschnitt; ohne Praefix eintragen.')
     other_if = values['Weitere Netzwerkschnittstelle']
     other_ip = values['IPv4-Adresse dieser Schnittstelle']
     interface_ok = False
     if other_if in loop_names:
-        errors.append('Weitere Netzwerkschnittstelle: Loopback zählt hier nicht. Wähle eine andere Schnittstelle mit IPv4-Adresse.')
+        errors.append('Weitere Netzwerkschnittstelle: Loopback zaehlt hier nicht. Waehle eine andere Schnittstelle mit IPv4-Adresse.')
     elif other_if not in names:
-        errors.append('Weitere Netzwerkschnittstelle: Dieser Name ist nicht vorhanden. Prüfe die Abschnittsanfänge; ohne @-Zusatz eintragen.')
+        errors.append('Weitere Netzwerkschnittstelle: Dieser Name ist nicht vorhanden. Pruefe die Abschnittsanfaenge; ohne @-Zusatz eintragen.')
     elif not any(name == other_if for name, _ in other_pairs):
         errors.append('Weitere Netzwerkschnittstelle: Dieser Schnittstelle ist keine geeignete Nicht-Loopback-IPv4-Adresse zugeordnet.')
     else:
@@ -127,12 +127,12 @@ def evaluate(text, username, hostname, network):
     try:
         address = ipaddress.IPv4Address(other_ip)
     except ValueError:
-        errors.append('IPv4-Adresse dieser Schnittstelle: Trage eine IPv4-Adresse ohne /Präfix ein.')
+        errors.append('IPv4-Adresse dieser Schnittstelle: Trage eine IPv4-Adresse ohne /Praefix ein.')
     else:
         if address.is_loopback:
             errors.append('IPv4-Adresse dieser Schnittstelle: Eine Loopback-Adresse ist hier nicht geeignet.')
         elif interface_ok and (other_if, str(address)) not in other_pairs:
-            errors.append('IPv4-Adresse dieser Schnittstelle: Die Adresse gehört nicht zur eingetragenen Schnittstelle. Vergleiche die inet-Zeilen desselben Abschnitts.')
+            errors.append('IPv4-Adresse dieser Schnittstelle: Die Adresse gehoert nicht zur eingetragenen Schnittstelle. Vergleiche die inet-Zeilen desselben Abschnitts.')
     return errors
 
 
@@ -140,18 +140,18 @@ def main():
     try:
         username = pwd.getpwuid(os.getuid()).pw_name
         if username != USER:
-            raise ValueError('CHECK läuft nicht unter dem Teilnehmerkonto')
+            raise ValueError('CHECK laeuft nicht unter dem Teilnehmerkonto')
         hostname = socket.gethostname()
         if not hostname or hostname == USER:
             raise ValueError('Benutzername und Hostname sind nicht unterscheidbar')
         network = read_network()
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
-        print('Technischer Fehler: Der aktuelle Systemzustand konnte nicht geprüft werden. Prüfe die Sitzung; bei anhaltendem Fehler starte frisch.', file=sys.stderr)
+        print('Technischer Fehler: Der aktuelle Systemzustand konnte nicht geprueft werden. Pruefe die Sitzung; bei anhaltendem Fehler starte frisch.', file=sys.stderr)
         return 1
     try:
         text = read_register(REGISTER)
     except FileNotFoundError:
-        print('stationsregister.txt fehlt. Prüfe mit pwd deinen Standort und den angegebenen Dateipfad.', file=sys.stderr)
+        print('stationsregister.txt fehlt. Pruefe mit pwd deinen Standort und den angegebenen Dateipfad.', file=sys.stderr)
         return 1
     except UnicodeDecodeError:
         print('stationsregister.txt ist nicht als UTF-8-Text lesbar. Speichere sie als normale Textdatei.', file=sys.stderr)
@@ -160,15 +160,15 @@ def main():
         print(str(exc), file=sys.stderr)
         return 1
     except OSError:
-        print('stationsregister.txt ist nicht lesbar. Prüfe Datei und Zugriff.', file=sys.stderr)
+        print('stationsregister.txt ist nicht lesbar. Pruefe Datei und Zugriff.', file=sys.stderr)
         return 1
     errors = evaluate(text, username, hostname, network)
     if errors:
-        print('Das Stationsregister ist noch nicht vollständig korrekt:', file=sys.stderr)
+        print('Das Stationsregister ist noch nicht vollstaendig korrekt:', file=sys.stderr)
         for error in errors:
             print(f'- {error}', file=sys.stderr)
         return 1
-    print('CHECK erfolgreich: Alle sechs Angaben entsprechen dem tatsächlichen Systemzustand.')
+    print('CHECK erfolgreich: Alle sechs Angaben entsprechen dem tatsaechlichen Systemzustand.')
     print('Benutzer, Hostname, Loopback und weitere IPv4-Zuordnung stimmen. Moin, das sieht ordentlich aus.')
     return 0
 

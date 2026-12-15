@@ -1,5 +1,7 @@
 # Das Rufzeichen der Nachtstation
 
+![Aus der Sicht des Telegraphisten: Eingang der Nachtstation, Laterne und nebelverhangener Hafen.](./assets/0201-nachtstation.webp)
+
 Moin. Heute hast du Nachtschicht.
 
 Über den Dächern der Hafenstadt liegt dichter Nebel. Die Lichter der Schiffe sind vom Fenster aus kaum noch zu erkennen.
@@ -18,4 +20,4 @@ Danach kannst du Benutzername und Hostname unterscheiden, Netzwerkschnittstellen
 
 **Zeit:** ca. 30 Minuten. Du arbeitest mit deinen Linux-Kenntnissen aus Kapitel 01. Ändere keine Netzwerkeinstellungen.
 
-Warte, bis im Terminal die Meldung `Nachtstation bereit` und anschließend der Prompt des Kontos `telegrafist` erscheinen. Dann geht es los. Falls die Vorbereitung ausdrücklich fehlschlägt, starte eine frische Sitzung; bei erneutem Fehler melde dich bei deiner Kursleitung.
+Die technische Vorbereitung räumt am Ende das Terminal auf. Warte, bis im Terminal die Meldung `Nachtstation bereit` und anschließend der Prompt des Kontos `telegrafist` erscheinen. Dann geht es los. Falls die Vorbereitung ausdrücklich fehlschlägt, starte eine frische Sitzung; bei erneutem Fehler melde dich bei deiner Kursleitung.

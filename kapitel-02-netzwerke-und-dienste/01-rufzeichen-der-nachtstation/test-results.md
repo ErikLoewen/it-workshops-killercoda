@@ -1,4 +1,10 @@
-# Testergebnisse – 02.01 v1.0-rc1
+# Testergebnisse – 02.01 v1.0-rc3
+
+## Bildintegration rc3
+
+Sieben vom Autor bereitgestellte WebP-Bilder unverändert übernommen. Alle Dateien erfolgreich mit Pillow geöffnet/verifiziert; Seitenverhältnis ungefähr 16:9. Relative Bildreferenzen, eindeutige Dateinamen, nichtleere Alt-Texte und 41 Verify-Tests erneut mit `validate-package.sh` geprüft. Setup, Verify, Challenge und Testcode sind gegenüber rc2 unverändert. Die 21 lokalen Integrationstests unten sind die dokumentierten Ergebnisse aus rc2, nicht erneut ausgeführt. Tatsächliche Bilddarstellung in Killercoda und reale FREE-Sitzung bleiben offen.
+
+## Übernommene lokale Testergebnisse aus rc2
 
 **Datum:** 15.12.2026 | **Testumgebung:** lokaler Debian-13-Container, Bash, Python 3, iproute2, reale lokale Interfaces, keine echte Killercoda-VM. Die Linux-Integrationstests nutzten ein temporär erstelltes Teilnehmerkonto und eine echte interaktive PTY-Shell. Das Testkonto und die Setup-Statusdateien wurden anschließend entfernt.
 
@@ -9,7 +15,9 @@
 | JSON, Dateireferenzen, Schrittfolge, CHECK-Referenz, Markdown-Grundstruktur | bestanden |
 | Bash-Syntax der drei Skripte und ausführbare Rechte | bestanden |
 | Tests des exakten Python-Codes in verify.sh | 41/41 bestanden |
-| Lokale Setup-/Shell-/Datei-/CHECK-Integration | 19/19 bestanden |
+| Lokale Setup-/Shell-/Datei-/CHECK-Integration | 21/21 bestanden |
+| Terminal-Clear vor Begrüßung und Prompt (PTY) | bestanden |
+| Alle drei Arbeitsdateien ASCII, auch bei C-Locale; eigene CHECK-Ausgaben ASCII | bestanden |
 | Alternative Interface-IP-Paare und mehrere IPv4 pro Interface | bestanden im Fixture-Test |
 | Reale Interface-Zuordnung und wiederholter CHECK | bestanden im lokalen Linux-Container |
 | Frischer lokaler Neuaufbau | bestanden (kein Plattformreset) |
@@ -18,6 +26,10 @@
 | Erfolgreiche Hostname-Umstellung im kompletten Setup | nicht geprüft; Fallback geprüft |
 | Killercoda FREE, Markdown-/CHECK-/Finish-Verhalten im Browser | offen |
 | Realistische Bearbeitungszeit und Teilnehmerpilot | offen |
+
+## Änderungen und erneute Prüfung in rc2
+
+Der Teilnehmerstart leert das Terminal innerhalb der interaktiven Shell. Alle vom Workshop erzeugten Arbeitsdateien und eigenen Setup-/CHECK-Meldungen verwenden ASCII. Eine bestimmte UTF-8-Locale wird nicht verlangt. Die Teilnehmertexte im Browser bleiben reguläres Deutsch. Alle 41 Verify-Tests und 21 Integrationstests wurden für rc2 erneut ausgeführt und bestanden. Die tatsächliche Browserdarstellung sowie das Scrollback-Verhalten sind noch in Killercoda zu prüfen.
 
 ## Beobachtete Einschränkungen
 
@@ -39,13 +51,14 @@
 | Prüfkriterium | Ergebnis / Bemerkung |
 |---|---|
 | FREE-Konto / Backend / Browser / Datum | offen |
-| Setup, echte Nano-Bedienung, Hostname, Prompt | offen |
+| Setup, Clear, ASCII-Ausgaben, echte Nano-Bedienung, Hostname, Prompt | offen |
 | Alle Teilnehmer-Schritte und Dropdown-Hilfen | offen |
 | CHECK negativ, positiv, wiederholt | offen |
 | Finish nach CHECK / Xebico-Meldung | offen |
 | Neue Sitzung / Reset | offen |
 | Bearbeitungszeit inklusive Setup | offen |
 | Praktische Nachkontrolle durch Erik | offen |
-| Illustrationen und OpenCode-Integration | bewusst noch nicht begonnen |
+| Illustrationen | eingebunden; Browserprüfung offen |
+| OpenCode-Integration | offen |
 
 Keine empirische Lernwirksamkeit behauptet; keine Produktionsfreigabe. Keine Repository-Dateien geändert.

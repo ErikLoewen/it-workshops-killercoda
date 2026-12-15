@@ -1,6 +1,6 @@
 # Trainerleitfaden – 02.01
 
-Stand: 15.12.2026 | Spezifikation v0.2 freigegeben, Implementierung v1.0-rc1 | FREE-Praxistest ausstehend.
+Stand: 15.12.2026 | Spezifikation v0.2 freigegeben, Implementierung v1.0-rc3 | FREE-Praxistest ausstehend.
 
 ## Zielgruppe und Kompetenzanschluss
 

@@ -1,10 +1,10 @@
 # 02.01 – Das Rufzeichen der Nachtstation | ZIP-First-Paket
 
-**Version:** v1.0-rc1 · **Stand:** 15.12.2026 · **Konzept:** B, freigegebene narrative/didaktische Spezifikation v0.2. Implementiert und lokal geprüft; echte Killercoda-FREE-Abnahme und praktische Nachkontrolle durch Erik stehen aus.
+**Version:** v1.0-rc3 · **Stand:** 15.12.2026 · **Konzept:** B, freigegebene narrative/didaktische Spezifikation v0.2. Implementiert und lokal geprüft; echte Killercoda-FREE-Abnahme und praktische Nachkontrolle durch Erik stehen aus.
 
 ## Paketumfang
 
-Das ZIP enthält einen eigenständigen Szenarioordner `01-rufzeichen-der-nachtstation/`. Entpacken ergibt den vollständigen Workshop, einschließlich `index.json`, Teilnehmertexten, Setup/Verify, Musterlösung, Trainerleitfaden, Testplan, Testergebnissen und wiederholbaren Prüfungen. Es enthält keine Illustrationen, keinen Flag-Watcher, keine Kapitel-01-Dateien, keine Repository-Root-Dateien und keine Kapitel-`structure.json`.
+Das ZIP enthält einen eigenständigen Szenarioordner `01-rufzeichen-der-nachtstation/`. Entpacken ergibt den vollständigen Workshop, einschließlich `index.json`, Teilnehmertexten, Setup/Verify, Musterlösung, Trainerleitfaden, Testplan, Testergebnissen und wiederholbaren Prüfungen. Es enthält sieben freigegebene bzw. zur Sichtprüfung integrierte WebP-Illustrationen in `assets/`, keinen Flag-Watcher, keine Kapitel-01-Dateien, keine Repository-Root-Dateien und keine Kapitel-`structure.json`.
 
 ## Lokale Prüfung
 
@@ -22,7 +22,7 @@ Zielpfad im Repository: `kapitel-02-netzwerke-und-dienste/01-rufzeichen-der-nach
 1. OpenCode soll den aktuellen Branch, `AGENTS.md`, die Skills und den Zielpfad lesen. Der bei der Konzeption abgerufene Stand von `main` enthielt entgegen der beschriebenen Entfernung noch die historische Fassung; nicht davon ausgehen, dass der Zielpfad leer ist.
 2. Bei vorhandenem historischem Szenario nur den freigegebenen 02.01-Ordner vollständig durch dieses Paket ersetzen; keine alten Restdateien beibehalten, keine Änderungen an Kapitel 01, keine anderen Workshops anlegen.
 3. Kapitel-`structure.json` prüfen. Eintrag `01-rufzeichen-der-nachtstation` genau einmal aufnehmen, falls noch nicht vorhanden; vorhandene andere Einträge nicht ändern. Falls die Kapitel-README noch historische Aussagen enthält, nur betroffene Angaben nach Freigabe anpassen.
-4. Nach der praktischen Nachkontrolle Illustrationen separat erstellen und ihre Pfade/Alt-Texte in die zugehörigen Schritte aufnehmen. Diese RC-Version hat absichtlich keine Bildreferenzen.
+4. Die sieben eingebundenen Illustrationen samt relativen Pfaden und Alt-Texten übernehmen. Browserdarstellung, Lesbarkeit in der schmalen Seitenleiste und Reihenfolge im Finish prüfen.
 5. Reale Killercoda-FREE-Sitzung nach Testplan prüfen. Danach statische Prüfungen, `git diff --check`, Dateireferenzen und Kapitel-01-Diff kontrollieren. Keine Veröffentlichung ungeprüfter Inhalte, kein nächster Workshop ohne Freigabe.
 
 ## Technische Entscheidungen
@@ -31,6 +31,7 @@ Zielpfad im Repository: `kapitel-02-netzwerke-und-dienste/01-rufzeichen-der-nach
 - `setup.sh` läuft im Intro als Foreground. Es prüft Werkzeuge und einen geeigneten realen IPv4-Zustand, legt ein normales Konto an und startet eine echte interaktive Bash mit definiertem Arbeitsverzeichnis. Kein Teilnehmerpasswort erforderlich, keine sudo-Gruppe vergeben.
 - Vorgesehener Laufzeit-Hostname `nachtstation`; falls Plattformrechte das Setzen verhindern, verständlicher Hinweis und Prüfung des tatsächlichen Hostnamens. Keine Änderung von `/etc/hosts`, `/etc/hostname`, Schnittstellen oder Routen.
 - Nur falls Tools fehlen: nichtinteraktive Paketinstallation über die Ubuntu-Paketverwaltung mit 90 Sekunden Gesamtlimit (+ maximal 5 Sekunden Kill-After). Teilnehmer führen keine Installation aus. Diese Fallback-Strecke ist lokal nicht praktisch getestet.
+- Die Teilnehmer-Shell leert das Terminal vor der Begrüßung. Arbeitsdateien und eigene Setup-/CHECK-Ausgaben sind ASCII; keine erzwungene UTF-8-Locale. Markdown-Texte bleiben UTF-8.
 - Bei wiederholtem Setup wird bestehender Fortschritt erhalten, bei frischer Plattform-Sitzung neu aufgebaut. Bei unvollständiger/anderweitig vorhandener Identität kontrolliert abbrechen statt ein vorhandenes Konto übernehmen.
 - CHECK arbeitet mit der JSON-Sicht von `ip -j -4 address show`, nicht mit der formatierten Terminalausgabe oder einer vorausgesetzten Route. Er prüft die tatsächlichen Beziehungen, verwendet den echten Benutzernamen/Hostname und akzeptiert jede gültige alternative Nicht-Loopback-Interface-IP-Kombination. Die für Lernende neuen Befehle bleiben `hostname` und `ip address`. Der Checker verändert nichts und liest unter dem Teilnehmerkonto.
 - Die Challenge definiert ausdrücklich alle sechs Feldnamen, Format, 32-KiB-Schutzgrenze für die kurze Textdatei und zugelassene alternative Lösungen. Geführtes Protokoll und Challenge sind getrennt. Das Register ist der maschinenprüfbare Endzustand; Verständnis und Arbeitsweg werden separat reflektiert.

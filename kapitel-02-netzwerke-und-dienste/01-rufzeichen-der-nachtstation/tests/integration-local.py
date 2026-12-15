@@ -26,10 +26,23 @@ def setup(env):
     shell=pexpect.spawn('/bin/bash',[str(base/'setup.sh')],env=env,encoding='utf-8',timeout=15)
     try:
         shell.expect('Nachtstation bereit')
-        if 'Plattform-Hostname bleibt erhalten' in shell.before:
-            print('TESTLIMIT: Hostname-Änderung nicht erlaubt; tatsächlicher Plattform-Hostname verwendet.',flush=True)
+        startup = shell.before
+        assert '\x1b[2J' in startup, repr(startup)
         shell.expect(r'telegrafist@[^\r\n]+\$ ')
-        print('Setup-Meldungen: '+shell.before.strip().replace('\r',''),flush=True)
+        if 'Plattform-Hostname bleibt erhalten' in shell.before:
+            print('TESTLIMIT: Hostname-Aenderung nicht erlaubt; tatsaechlicher Plattform-Hostname verwendet.',flush=True)
+        print('Setup-Meldungen nach clear: '+shell.before.strip().replace('\r',''),flush=True)
+        # Keep test assertions independent of Bash's bracketed-paste ANSI codes.
+        shell.sendline("bind 'set enable-bracketed-paste off'")
+        shell.expect(r'telegrafist@[^\r\n]+\$ ')
+        shell.sendline('cat dienstanweisung.txt uebergabeprotokoll.txt stationsregister.txt')
+        shell.expect('DIENSTANWEISUNG - SCHICHTWECHSEL')
+        shell.expect('Vor Uebernahme des Nachrichtendienstes')
+        shell.expect('NACHTSTATION - SCHICHTUEBERGABE')
+        shell.expect('NACHTSTATION - STATIONSREGISTER')
+        shell.expect(r'telegrafist@[^\r\n]+\$ ')
+        for name in ('dienstanweisung.txt', 'uebergabeprotokoll.txt', 'stationsregister.txt'):
+            assert (work/name).read_bytes().isascii(), name
         shell.sendline('whoami; pwd; hostname; id -u')
         shell.expect(r'\r\ntelegrafist\r\n/home/telegrafist/nachtstation\r\n([^\r\n]+)\r\n([0-9]+)\r\n')
         host,uid=shell.match.groups(); assert int(uid)>0 and host==socket.gethostname()
@@ -48,6 +61,7 @@ def verify(expected, needle, label, as_user=False):
     result=run(cmd); output=result.stdout+result.stderr
     assert (result.returncode==0)==expected,(label,result.returncode,output)
     assert needle in output,(label,output)
+    assert output.isascii(), (label, output)
     if data is not None: assert reg.read_bytes()==data, 'CHECK mutated register'
     ok(label)
 
@@ -57,55 +71,58 @@ def write(s):
 
 with tempfile.TemporaryDirectory() as d:
     env=os.environ.copy()
+    env.update(LANG="C", LC_ALL="C", TERM="xterm-256color")
     if not shutil.which('nano') and args.allow_editor_shim:
         shim=pathlib.Path(d)/'nano'; shim.symlink_to('/usr/bin/vi'); os.chmod(d,0o755)
-        env['PATH']=d+':'+env['PATH']; print('TESTLIMIT: Nano fehlt lokal. Nur für die Setup-Verfügbarkeitsprüfung wird vi als nano-Pfad bereitgestellt; keine Nano-Bedienung oder Paketinstallation getestet.',flush=True)
+        env['PATH']=d+':'+env['PATH']; print('TESTLIMIT: Nano fehlt lokal. Nur fuer die Setup-Verfuegbarkeitspruefung wird vi als nano-Pfad bereitgestellt; keine Nano-Bedienung oder Paketinstallation getestet.',flush=True)
     try:
-        setup(env); ok('Echte Foreground-Ausführung und interaktive Nicht-Root-Shell mit richtigem Arbeitsverzeichnis')
+        setup(env); ok('Echte Foreground-Ausfuehrung und interaktive Nicht-Root-Shell mit richtigem Arbeitsverzeichnis')
+        ok('Terminal-Clear vor Begruessung und Prompt im PTY')
+        ok('ASCII-Arbeitsdateien trotz C-Locale korrekt dargestellt')
         assert all((work/f).is_file() for f in ('dienstanweisung.txt','uebergabeprotokoll.txt','stationsregister.txt'))
         ok('Drei Ausgangsdateien vorhanden')
         initial=reg.read_text(); verify(False,'Hostname:', 'Frischer Zustand: CHECK fehlgeschlagen')
         assert run(['runuser','-u','telegrafist','--','test','-w',str(reg)]).returncode==0
         assert run(['runuser','-u','telegrafist','--','test','-w',str(work/'uebergabeprotokoll.txt')]).returncode==0
         assert run(['runuser','-u','telegrafist','--','test','-w',str(work/'dienstanweisung.txt')]).returncode!=0
-        ok('Arbeitsdokumente für Teilnehmer beschreibbar, Dienstanweisung direkt nur lesbar')
+        ok('Arbeitsdokumente fuer Teilnehmer beschreibbar, Dienstanweisung direkt nur lesbar')
         links=json.loads(subprocess.check_output(['ip','-j','-4','address','show']))
         loop=next(x['ifname'] for x in links if 'LOOPBACK' in x['flags'] and any(a.get('local')=='127.0.0.1' for a in x['addr_info']))
         import ipaddress
         iface,addr=next((x['ifname'],a['local']) for x in links if 'LOOPBACK' not in x['flags'] for a in x.get('addr_info',[]) if a['family']=='inet' and not ipaddress.IPv4Address(a['local']).is_loopback)
         host=socket.gethostname()
         partial=initial.replace('Hostname: telegrafist','Hostname: '+host)
-        write(partial); verify(False,'Loopback zählt','Teilzustand: nur Hostname korrigiert')
+        write(partial); verify(False,'Loopback zaehlt','Teilzustand: nur Hostname korrigiert')
         valid=partial.replace('Weitere Netzwerkschnittstelle: '+loop,'Weitere Netzwerkschnittstelle: '+iface).replace('IPv4-Adresse dieser Schnittstelle: 127.0.0.1','IPv4-Adresse dieser Schnittstelle: '+addr)
         # Actually write as the participant (no root-owned replacement).
         result=run(['runuser','-u','telegrafist','--','/bin/bash','-c','cat > "$1"','bash',str(reg)],input=valid)
         assert result.returncode==0,result.stderr
-        ok('Teilnehmerkonto schreibt Register ohne erhöhte Rechte')
+        ok('Teilnehmerkonto schreibt Register ohne erhoehte Rechte')
         # Guided learning artifact also editable by the participant.
-        result=run(['runuser','-u','telegrafist','--','/bin/bash','-c','cat > "$1"','bash',str(work/'uebergabeprotokoll.txt')],input=f'NACHTSTATION – SCHICHTÜBERGABE\n\nRechnername: {host}\n\nLokale Loopback-Adresse: 127.0.0.1\n')
+        result=run(['runuser','-u','telegrafist','--','/bin/bash','-c','cat > "$1"','bash',str(work/'uebergabeprotokoll.txt')],input=f'NACHTSTATION - SCHICHTUEBERGABE\n\nRechnername: {host}\n\nLokale Loopback-Adresse: 127.0.0.1\n')
         assert result.returncode==0,result.stderr
         assert f'Rechnername: {host}' in (work/'uebergabeprotokoll.txt').read_text()
-        ok('Geführtes Übergabeprotokoll tatsächlich als Teilnehmer bearbeitbar')
-        verify(True,'CHECK erfolgreich','Vollständig korrekter Live-Zustand (Root-Prüfaufruf)')
-        verify(True,'CHECK erfolgreich','Wiederholung: Datei unverändert')
+        ok('Gefuehrtes Uebergabeprotokoll tatsaechlich als Teilnehmer bearbeitbar')
+        verify(True,'CHECK erfolgreich','Vollstaendig korrekter Live-Zustand (Root-Pruefaufruf)')
+        verify(True,'CHECK erfolgreich','Wiederholung: Datei unveraendert')
         verify(True,'CHECK erfolgreich','CHECK direkt unter Teilnehmerkonto',as_user=True)
-        write(valid.replace('IPv4-Adresse dieser Schnittstelle: '+addr,'IPv4-Adresse dieser Schnittstelle: 192.0.2.254')); verify(False,'gehört nicht','Falsche Live-Adresse')
+        write(valid.replace('IPv4-Adresse dieser Schnittstelle: '+addr,'IPv4-Adresse dieser Schnittstelle: 192.0.2.254')); verify(False,'gehoert nicht','Falsche Live-Adresse')
         write(valid.replace('Weitere Netzwerkschnittstelle: '+iface,'Weitere Netzwerkschnittstelle: xyz-no-if')); verify(False,'nicht vorhanden','Unbekannte Schnittstelle')
-        write(valid.replace('IPv4-Adresse dieser Schnittstelle: '+addr,'IPv4-Adresse dieser Schnittstelle: '+addr+'/24')); verify(False,'ohne /Präfix','Adresse mit Präfix abgelehnt')
+        write(valid.replace('IPv4-Adresse dieser Schnittstelle: '+addr,'IPv4-Adresse dieser Schnittstelle: '+addr+'/24')); verify(False,'ohne /Praefix','Adresse mit Praefix abgelehnt')
         write(valid+'\nHostname: '+host+'\n'); verify(False,'mehrfach','Doppeltes Feld')
         write('\n'.join(reversed(valid.splitlines()))+'\n'); verify(True,'CHECK erfolgreich','Alternative Feldreihenfolge')
         reg.unlink(); verify(False,'fehlt','Fehlende Datei')
-        write(valid); before=reg.read_bytes(); setup(env); assert reg.read_bytes()==before; verify(True,'CHECK erfolgreich','Erneuter Setup-Aufruf erhält Fortschritt')
+        write(valid); before=reg.read_bytes(); setup(env); assert reg.read_bytes()==before; verify(True,'CHECK erfolgreich','Erneuter Setup-Aufruf erhaelt Fortschritt')
         assert socket.gethostname() in (before_host,'nachtstation'), 'unexpected hostname'
         # JSON may contain lifetime counters, compare stable address pairs instead.
         def stable(raw): return [(x['ifname'],[(a.get('family'),a.get('local'),a.get('prefixlen')) for a in x.get('addr_info',[])]) for x in json.loads(raw)]
         assert stable(before_network)==stable(subprocess.check_output(['ip','-j','-4','address','show']))
-        ok('Netzwerkschnittstellen und Adressen unverändert')
+        ok('Netzwerkschnittstellen und Adressen unveraendert')
         # Local clean reset simulates new account/home; not actual platform reset.
         result=run(['userdel','-r','telegrafist']); assert result.returncode==0,result.stderr
         shutil.rmtree(state); setup(env); assert reg.read_text()==initial
         verify(False,'Hostname:','Lokaler frischer Neuaufbau stellt fehlerhafte Vorlage wieder her')
-        print(f'ERGEBNIS: {count} lokale Integrationsprüfungen bestanden.',flush=True)
+        print(f'ERGEBNIS: {count} lokale Integrationspruefungen bestanden.',flush=True)
     finally:
         if home.exists() and run(['getent','passwd','telegrafist']).returncode==0:
             print('Cleanup: '+run(['userdel','-r','telegrafist']).stderr.strip(),flush=True)

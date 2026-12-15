@@ -2,6 +2,10 @@
 
 Der Arbeitsplatz ist vorbereitet. Neben dem Terminal liegen die Unterlagen der vorherigen Schicht.
 
+![Der Telegraphist hält die Schichtübergabe am Schreibtisch mit grüner Lampe und Morsetaste.](./assets/0201-schichtuebergabe.webp)
+
+*Die abgebildete Checkliste gehört zur Geschichte. Maßgeblich ist der folgende Arbeitsauftrag.*
+
 Bevor du irgendetwas änderst, verschaffst du dir einen Überblick. Kennst du ja schon.
 
 ## Dein Auftrag

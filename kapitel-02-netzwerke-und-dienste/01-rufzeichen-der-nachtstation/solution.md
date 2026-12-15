@@ -58,7 +58,7 @@ cat uebergabeprotokoll.txt
 Vorgesehener Inhalt (Hostname exemplarisch):
 
 ```text
-NACHTSTATION – SCHICHTÜBERGABE
+NACHTSTATION - SCHICHTUEBERGABE
 
 Rechnername: nachtstation
 
@@ -83,7 +83,7 @@ Prüfe alle sechs Felder. Wähle eine Nicht-Loopback-Schnittstelle mit einer zug
 Beispiel für ein vollständiges Register, **keine feste Lösung für eine reale Sitzung**:
 
 ```text
-NACHTSTATION – STATIONSREGISTER
+NACHTSTATION - STATIONSREGISTER
 
 Benutzername: telegrafist
 Hostname: nachtstation

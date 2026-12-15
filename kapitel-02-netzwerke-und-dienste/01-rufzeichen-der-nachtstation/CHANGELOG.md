@@ -1,5 +1,19 @@
 # Changelog – 02.01
 
+## v1.0-rc3 – 2026-12-15
+
+- Sieben bereitgestellte WebP-Bilder unverändert eingebunden; relative Pfade und beschreibende Alt-Texte.
+- Beispielkonten und schematische IP-Ausgabe durch kurze Bildunterschriften eingeordnet. Keine neuen Pflichtaufgaben.
+- Paketvalidator um Bildreferenzen und WebP-Prüfung erweitert. Setup, Verify und Challenge unverändert.
+- Reale Browser-/FREE-Abnahme weiterhin offen.
+
+## v1.0-rc2 – 2026-12-15
+
+- Terminal am Ende der Vorbereitung innerhalb der Teilnehmer-Shell leeren; danach nur Bereitschaftsmeldung, ggf. Hostname-Hinweis und Prompt.
+- Alle drei erzeugten Arbeitsdateien sowie Setup- und CHECK-Meldungen in ASCII (Umlaute umschrieben, einfache Bindestriche). Keine erzwungene Locale; Markdown-Lerntexte weiterhin reguläres Deutsch.
+- 41 Verify-Tests und 21 lokale Integrationstests erneut bestanden. Browserdarstellung noch offen.
+- Musterlösung und Terminalbeispiele entsprechend angepasst. Keine Änderung der Lernziele, Prüfkriterien oder Story. Keine Bilder eingebunden.
+
 ## v1.0-rc1 – 2026-12-15
 
 Vollständige Neuentwicklung auf Basis von Konzept B und der freigegebenen Spezifikation v0.2, keine Übernahme des früheren Lernwegs als Vorlage.

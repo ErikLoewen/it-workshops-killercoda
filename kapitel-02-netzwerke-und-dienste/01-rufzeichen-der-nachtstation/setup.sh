@@ -16,11 +16,11 @@ trap 'fail "Technischer Fehler in der Vorbereitung (Zeile $LINENO)."' ERR
 # Install only missing lab tools, with a hard time bound. No learner task depends
 # on installing packages or accessing external services.
 missing=()
-for pair in ip:iproute2 hostname:hostname python3:python3 nano:nano; do
+for pair in ip:iproute2 hostname:hostname python3:python3 nano:nano clear:ncurses-bin; do
   command -v "${pair%%:*}" >/dev/null 2>&1 || missing+=("${pair#*:}")
 done
 if ((${#missing[@]})); then
-  command -v apt-get >/dev/null && command -v timeout >/dev/null || fail 'Benötigte Werkzeuge fehlen; Paketverwaltung nicht verfügbar.'
+  command -v apt-get >/dev/null && command -v timeout >/dev/null || fail 'Benoetigte Werkzeuge fehlen; Paketverwaltung nicht verfuegbar.'
   printf 'Fehlende Werkzeuge werden vorbereitet.\n'
   log=$(mktemp /tmp/labforge-0201-apt.XXXXXX)
   if ! timeout --kill-after=5s 90s env DEBIAN_FRONTEND=noninteractive bash -c '
@@ -32,19 +32,24 @@ if ((${#missing[@]})); then
   fi
   rm -f -- "$log"
 fi
-for tool in ip hostname nano runuser useradd getent install; do
+for tool in ip hostname nano clear runuser useradd getent install; do
   command -v "$tool" >/dev/null || fail "Werkzeug fehlt: $tool"
 done
 [[ -x /usr/bin/python3 ]] || fail 'System-Python fehlt.'
+
+enter_lab() {
+  # Clear inside the final interactive participant shell, not before switching
+  # users. The welcome/status message is deliberately printed AFTER clear.
+  exec runuser -u "$lab_user" -- env LABFORGE_NOTICE="$1" /bin/bash --rcfile "$lab_home/.labforge-bashrc" -i
+}
 
 # Existing user names are never silently taken over. Re-entry in the same
 # prepared session preserves learner work; a fresh session starts clean.
 if [[ -f "$state/ready" ]]; then
   entry=$(getent passwd "$lab_user") || fail 'Teilnehmerkonto fehlt.'
   IFS=: read -r name _ uid _ _ home shell <<< "$entry"
-  [[ "$name" == "$lab_user" && "$uid" != 0 && "$home" == "$lab_home" && "$shell" == /bin/bash && -d "$workdir" && -f "$lab_home/.labforge-bashrc" ]] || fail 'Vorbereitete Umgebung ist unvollständig.'
-  printf 'Nachtstation bereit – bestehende Arbeitsunterlagen bleiben erhalten.\n'
-  exec runuser -u "$lab_user" -- /bin/bash --rcfile "$lab_home/.labforge-bashrc" -i
+  [[ "$name" == "$lab_user" && "$uid" != 0 && "$home" == "$lab_home" && "$shell" == /bin/bash && -d "$workdir" && -f "$lab_home/.labforge-bashrc" ]] || fail 'Vorbereitete Umgebung ist unvollstaendig.'
+  enter_lab 'Nachtstation bereit - bestehende Arbeitsunterlagen bleiben erhalten.'
 fi
 if getent passwd "$lab_user" >/dev/null || getent group "$lab_user" >/dev/null || [[ -e "$lab_home" || -L "$lab_home" ]]; then
   fail 'Das vorgesehene Konto oder Home-Verzeichnis ist bereits anderweitig vorhanden.'
@@ -54,7 +59,7 @@ fi
 # interfaces, routes, /etc/hosts or persistent hostname configuration.
 if [[ $(hostname) != "$lab_host" ]]; then
   if ! hostname "$lab_host" 2>/dev/null; then
-    printf 'Hinweis: Der Plattform-Hostname bleibt erhalten. Verwende die tatsächlich angezeigten Werte.\n'
+    : # Report the fallback after the terminal has been cleared.
   fi
 fi
 actual_host=$(hostname)
@@ -86,7 +91,7 @@ try:
         raise ValueError('Loopback oder weitere IPv4-Schnittstelle fehlt')
     print(sorted(set(loop))[0])
 except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
-    print(f'Netzwerk-Vorprüfung: {exc}', file=sys.stderr)
+    print(f'Netzwerk-Vorpruefung: {exc}', file=sys.stderr)
     sys.exit(1)
 PY
 ) || fail 'Der Netzwerkzustand erlaubt die Aufgabe nicht.'
@@ -96,24 +101,24 @@ useradd -m -U -d "$lab_home" -s /bin/bash "$lab_user"
 install -d -m 0755 -o "$lab_user" -g "$lab_user" "$workdir"
 # These files are newly created in this session, before the learner shell starts.
 cat > "$workdir/dienstanweisung.txt" <<'TEXT'
-DIENSTANWEISUNG – SCHICHTWECHSEL
+DIENSTANWEISUNG - SCHICHTWECHSEL
 
-Vor Übernahme des Nachrichtendienstes sind die technischen Angaben zur eigenen
-Station zu überprüfen.
+Vor Uebernahme des Nachrichtendienstes sind die technischen Angaben zur eigenen
+Station zu ueberpruefen.
 
-Benutzerkonto, Rechnername und Netzwerkadressen müssen mit dem tatsächlichen
-Systemzustand übereinstimmen. Fehlerhafte Einträge sind zu korrigieren.
-Die Netzwerkeinstellungen selbst bleiben unverändert.
+Benutzerkonto, Rechnername und Netzwerkadressen muessen mit dem tatsaechlichen
+Systemzustand uebereinstimmen. Fehlerhafte Eintraege sind zu korrigieren.
+Die Netzwerkeinstellungen selbst bleiben unveraendert.
 TEXT
 cat > "$workdir/uebergabeprotokoll.txt" <<'TEXT'
-NACHTSTATION – SCHICHTÜBERGABE
+NACHTSTATION - SCHICHTUEBERGABE
 
 Rechnername: telegrafist
 
 Adresse der Gegenstation: 127.0.0.1
 TEXT
 cat > "$workdir/stationsregister.txt" <<TEXT
-NACHTSTATION – STATIONSREGISTER
+NACHTSTATION - STATIONSREGISTER
 
 Benutzername: $lab_user
 Hostname: $lab_user
@@ -133,6 +138,15 @@ cat > "$lab_home/.labforge-bashrc" <<'BASHRC'
 export HOME=/home/telegrafist
 cd /home/telegrafist/nachtstation || return 1
 PS1='\u@\h:\w\$ '
+if [[ -t 1 ]]; then
+  # Normal clear also requests scrollback removal where supported.
+  clear 2>/dev/null || printf '\033[H\033[2J\033[3J'
+fi
+printf '%s\n' "${LABFORGE_NOTICE:-Nachtstation bereit - Moin, telegrafist.}"
+unset LABFORGE_NOTICE
+if [[ $(hostname) != nachtstation ]]; then
+  printf 'Hinweis: Der Plattform-Hostname bleibt erhalten. Verwende die tatsaechlich angezeigten Werte.\n'
+fi
 BASHRC
 chown "$lab_user:$lab_user" "$lab_home/.labforge-bashrc"
 chmod 0644 "$lab_home/.labforge-bashrc"
@@ -143,7 +157,6 @@ runuser -u "$lab_user" -- test -w "$workdir/stationsregister.txt"
 runuser -u "$lab_user" -- /usr/bin/python3 -I -c 'import os; assert os.getuid() != 0'
 # Atomic readiness marker; only root owns the state directory.
 ready_tmp=$(mktemp "$state/.ready.XXXXXX")
-printf '0201-v1.0\n' > "$ready_tmp"
+printf '0201-v1.0-rc2\n' > "$ready_tmp"
 mv -f -- "$ready_tmp" "$state/ready"
-printf 'Nachtstation bereit – Moin, telegrafist.\n'
-exec runuser -u "$lab_user" -- /bin/bash --rcfile "$lab_home/.labforge-bashrc" -i
+enter_lab 'Nachtstation bereit - Moin, telegrafist.'

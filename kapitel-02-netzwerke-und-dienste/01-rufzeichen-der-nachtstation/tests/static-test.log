@@ -1,4 +1,4 @@
-Paketstruktur: JSON, Referenzen, Schritte, Markdown-Grundstruktur und Skriptrechte OK.
+Paketstruktur: JSON, Referenzen, Schritte, Markdown-Grundstruktur, sieben WebP-Bildreferenzen und Skriptrechte OK.
 test_alternate_interface (__main__.VerifyTests.test_alternate_interface) ... ok
 test_at_suffix (__main__.VerifyTests.test_at_suffix) ... ok
 test_bad_host (__main__.VerifyTests.test_bad_host) ... ok
@@ -42,6 +42,6 @@ test_wrong_case_field (__main__.VerifyTests.test_wrong_case_field) ... ok
 test_wrong_loopback_flag (__main__.VerifyTests.test_wrong_loopback_flag) ... ok
 
 ----------------------------------------------------------------------
-Ran 41 tests in 0.008s
+Ran 41 tests in 0.007s
 
 OK

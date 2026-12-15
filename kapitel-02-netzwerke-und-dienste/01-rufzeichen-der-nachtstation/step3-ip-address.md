@@ -41,6 +41,10 @@ Hier eine gekürzte, realistische Beispielausgabe – **nicht die Werte deiner S
 
 Die Präfixlänge gibt an, wie viele führende Bits zur Netzwerkkennung gehören. Wie man damit Netzwerke und Wege bestimmt, kommt in 02.02. Für unser Register zählt nur der Adressteil vor `/`.
 
+![Beispielhost mit lo und 127.0.0.1/8 sowie ens3 und 10.0.2.15/24; die Adressen gehören zu unterschiedlichen Schnittstellen.](./assets/0201-netzwerkschnittstellen.webp)
+
+*Schematische Darstellung mit Beispielwerten, keine wörtliche Ausgabe von `ip address`. Der Loopback-Pfeil symbolisiert einen internen Weg; der Pfeil am anderen Interface zeigt einen Netzwerkanschluss, keine nachgewiesene Erreichbarkeit.*
+
 Andere Angaben in der Ausgabe musst du heute nicht auswerten. `UNKNOWN` bei `lo` bedeutet nicht automatisch einen Defekt.
 
 ## Deine Station untersuchen

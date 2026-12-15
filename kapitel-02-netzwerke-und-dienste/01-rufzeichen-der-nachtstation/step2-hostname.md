@@ -10,6 +10,10 @@ Ein Linux-System kann verschiedene Benutzerkonten besitzen. `whoami` zeigt, unte
 
 Der **Hostname** ist dagegen der lokale Name des Systems. Du hast ihn bereits im Prompt des Leuchtturms gesehen.
 
+![Ein Host mit dem Namen nachtstation und drei beispielhaften Konten; whoami zeigt das aktuelle Konto telegrafist.](./assets/0201-benutzer-und-hostname.webp)
+
+*`wartung` und `archiv` sind nur beispielhafte Benutzerkonten.*
+
 ## Neuer Befehl: hostname
 
 `hostname`{{exec}}

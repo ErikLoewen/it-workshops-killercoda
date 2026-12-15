@@ -4,6 +4,8 @@ Moin, das sieht ordentlich aus.
 
 Das Stationsregister stimmt jetzt mit dem tatsächlichen Zustand des Rechners überein. Du weißt, wie deine Station heißt, welche Netzwerkanschlüsse sie besitzt und welche Adresse zurück zur eigenen Umgebung führt.
 
+![Der Telegraphist schreibt in ein historisches Register; Leitung II ist als stillgelegt vermerkt.](./assets/0201-stationsregister.webp)
+
 ## Was ist hängen geblieben?
 
 Beantworte die Fragen erst aus dem Gedächtnis. Klappe danach die Antworten auf.
@@ -37,9 +39,11 @@ Du drehst dich um.
 
 Die war doch stillgelegt.
 
+![Ein alter Empfänger mit der Aufschrift Leitung II gibt einen Papierstreifen aus, nach dem der Telegraphist greift.](./assets/0201-leitung-zwei.webp)
+
 ```text
 LEITUNG ZWEI // XEBICO
-NACHTSTATION – EMPFANGT IHR?
+NACHTSTATION - EMPFANGT IHR?
 ```
 
 Du kennst den Namen nicht.

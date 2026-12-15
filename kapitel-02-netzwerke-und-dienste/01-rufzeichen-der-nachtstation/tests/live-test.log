@@ -1,30 +1,39 @@
-TESTLIMIT: Nano fehlt lokal. Nur für die Setup-Verfügbarkeitsprüfung wird vi als nano-Pfad bereitgestellt; keine Nano-Bedienung oder Paketinstallation getestet.
-TESTLIMIT: Hostname-Änderung nicht erlaubt; tatsächlicher Plattform-Hostname verwendet.
-Setup-Meldungen: – Moin, telegrafist.
+TESTLIMIT: Nano fehlt lokal. Nur fuer die Setup-Verfuegbarkeitspruefung wird vi als nano-Pfad bereitgestellt; keine Nano-Bedienung oder Paketinstallation getestet.
+TESTLIMIT: Hostname-Aenderung nicht erlaubt; tatsaechlicher Plattform-Hostname verwendet.
+Setup-Meldungen nach clear: - Moin, telegrafist.
+Hinweis: Der Plattform-Hostname bleibt erhalten. Verwende die tatsaechlich angezeigten Werte.
+[?2004h
 Lokale Setup-/Shell-Runde: 0.46 s (keine Paketinstallation).
-PASS 01: Echte Foreground-Ausführung und interaktive Nicht-Root-Shell mit richtigem Arbeitsverzeichnis
-PASS 02: Drei Ausgangsdateien vorhanden
-PASS 03: Frischer Zustand: CHECK fehlgeschlagen
-PASS 04: Arbeitsdokumente für Teilnehmer beschreibbar, Dienstanweisung direkt nur lesbar
-PASS 05: Teilzustand: nur Hostname korrigiert
-PASS 06: Teilnehmerkonto schreibt Register ohne erhöhte Rechte
-PASS 07: Geführtes Übergabeprotokoll tatsächlich als Teilnehmer bearbeitbar
-PASS 08: Vollständig korrekter Live-Zustand (Root-Prüfaufruf)
-PASS 09: Wiederholung: Datei unverändert
-PASS 10: CHECK direkt unter Teilnehmerkonto
-PASS 11: Falsche Live-Adresse
-PASS 12: Unbekannte Schnittstelle
-PASS 13: Adresse mit Präfix abgelehnt
-PASS 14: Doppeltes Feld
-PASS 15: Alternative Feldreihenfolge
-PASS 16: Fehlende Datei
-Setup-Meldungen: – bestehende Arbeitsunterlagen bleiben erhalten.
-Lokale Setup-/Shell-Runde: 0.23 s (keine Paketinstallation).
-PASS 17: Erneuter Setup-Aufruf erhält Fortschritt
-PASS 18: Netzwerkschnittstellen und Adressen unverändert
-TESTLIMIT: Hostname-Änderung nicht erlaubt; tatsächlicher Plattform-Hostname verwendet.
-Setup-Meldungen: – Moin, telegrafist.
-Lokale Setup-/Shell-Runde: 0.36 s (keine Paketinstallation).
-PASS 19: Lokaler frischer Neuaufbau stellt fehlerhafte Vorlage wieder her
-ERGEBNIS: 19 lokale Integrationsprüfungen bestanden.
+PASS 01: Echte Foreground-Ausfuehrung und interaktive Nicht-Root-Shell mit richtigem Arbeitsverzeichnis
+PASS 02: Terminal-Clear vor Begruessung und Prompt im PTY
+PASS 03: ASCII-Arbeitsdateien trotz C-Locale korrekt dargestellt
+PASS 04: Drei Ausgangsdateien vorhanden
+PASS 05: Frischer Zustand: CHECK fehlgeschlagen
+PASS 06: Arbeitsdokumente fuer Teilnehmer beschreibbar, Dienstanweisung direkt nur lesbar
+PASS 07: Teilzustand: nur Hostname korrigiert
+PASS 08: Teilnehmerkonto schreibt Register ohne erhoehte Rechte
+PASS 09: Gefuehrtes Uebergabeprotokoll tatsaechlich als Teilnehmer bearbeitbar
+PASS 10: Vollstaendig korrekter Live-Zustand (Root-Pruefaufruf)
+PASS 11: Wiederholung: Datei unveraendert
+PASS 12: CHECK direkt unter Teilnehmerkonto
+PASS 13: Falsche Live-Adresse
+PASS 14: Unbekannte Schnittstelle
+PASS 15: Adresse mit Praefix abgelehnt
+PASS 16: Doppeltes Feld
+PASS 17: Alternative Feldreihenfolge
+PASS 18: Fehlende Datei
+TESTLIMIT: Hostname-Aenderung nicht erlaubt; tatsaechlicher Plattform-Hostname verwendet.
+Setup-Meldungen nach clear: - bestehende Arbeitsunterlagen bleiben erhalten.
+Hinweis: Der Plattform-Hostname bleibt erhalten. Verwende die tatsaechlich angezeigten Werte.
+[?2004h
+Lokale Setup-/Shell-Runde: 0.33 s (keine Paketinstallation).
+PASS 19: Erneuter Setup-Aufruf erhaelt Fortschritt
+PASS 20: Netzwerkschnittstellen und Adressen unveraendert
+TESTLIMIT: Hostname-Aenderung nicht erlaubt; tatsaechlicher Plattform-Hostname verwendet.
+Setup-Meldungen nach clear: - Moin, telegrafist.
+Hinweis: Der Plattform-Hostname bleibt erhalten. Verwende die tatsaechlich angezeigten Werte.
+[?2004h
+Lokale Setup-/Shell-Runde: 0.44 s (keine Paketinstallation).
+PASS 21: Lokaler frischer Neuaufbau stellt fehlerhafte Vorlage wieder her
+ERGEBNIS: 21 lokale Integrationspruefungen bestanden.
 Cleanup: userdel: telegrafist mail spool (/var/mail/telegrafist) not found

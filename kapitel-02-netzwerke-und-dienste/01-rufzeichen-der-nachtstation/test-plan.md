@@ -1,6 +1,6 @@
 # Testplan – 02.01
 
-Version v1.0-rc1 | Keine Produktionsfreigabe ohne realen FREE-Praxistest und Projektentscheidung.
+Version v1.0-rc3 | Keine Produktionsfreigabe ohne realen FREE-Praxistest und Projektentscheidung.
 
 ## 1. Lokale statische Prüfung und Regression
 
@@ -35,18 +35,19 @@ Optional: `python3 tests/integration-local.py --disposable` ausschließlich auf 
 | T21 | Fehlendes Pflichtwerkzeug | Begrenzter Installationsversuch oder verständlicher Abbruch |
 | T22 | Ausführung als root bzw. Teilnehmer | Verifier liest als Teilnehmer; keine Zustandsänderung |
 | T23 | Netzwerkzustand vor/nach Lernweg | Interfaces, Adressen und Routen nicht absichtlich verändert |
+| T24 | Start mit C-Locale | Arbeitsdateien und eigene CHECK-Meldungen ASCII; Terminal vor Begrüßung geleert |
 
 ## 3. Reale Killercoda-FREE-Abnahme (noch offen)
 
 1. Szenario in einer frischen kostenlosen Sitzung über die vorgesehene Repository-Integration oder Testveröffentlichung öffnen. Zeitmessung sofort starten.
-2. Setup-Ausgabe, Hostname, `whoami`, `pwd`, Prompt, Nano-Verfügbarkeit und `ip address` tatsächlich prüfen. Bei Setup-Fallback die Meldung kontrollieren. Prüfen, ob Foreground-Start und interaktive Bash sauber funktionieren, insbesondere Anklickbefehle und Terminal-Fokus.
+2. Leeres Terminal nach Setup, ASCII-Darstellung aller drei Arbeitsdateien und CHECK-Meldungen, Hostname, `whoami`, `pwd`, Prompt, Nano-Verfügbarkeit und `ip address` tatsächlich prüfen. Bei Setup-Fallback die Meldung kontrollieren. Prüfen, ob Foreground-Start und interaktive Bash sauber funktionieren, insbesondere Anklickbefehle und Terminal-Fokus.
 3. Alle sichtbaren Schritte in Reihenfolge lesen und bearbeiten; Hilfen und Selbstkontrollen auf- und zuklappen. Ausgaben und Text vergleichen. Geführtes Protokoll mit Nano speichern und erneut lesen.
 4. CHECK zuerst am unbearbeiteten Register, dann mit Teilzustand und falscher Zuordnung, schließlich mit vollständiger Lösung ausführen. Prüfe, dass die Dateien nicht verändert werden. Wenn möglich gültige Alternative testen.
 5. Prüfen, ob Finish nach erfolgreichem CHECK sinnvoll erreicht wird und der Cliffhanger korrekt dargestellt ist; Verhalten bei übersprungenen Schritten dokumentieren.
 6. Neue Sitzung: prüfen, ob alle ursprünglichen Fehler wieder vorhanden sind. Falls die Plattform denselben Setup-Aufruf wiederholt, darf die bestehende Arbeitsdatei nicht überschrieben werden.
 7. Dauer inklusive Setup, Lesen, Bearbeiten, Fehlerkorrektur, CHECK erfassen. Kein Rückschluss aus einem reinen Speedrun auf Anfängerzeit. Offene Plattform-/UI-Befunde dokumentieren.
 
-Es gibt keine Traffic-Links, Portfreigaben, externen Dienste oder Bildreferenzen; diese Tests sind für 02.01 nicht anwendbar.
+Es gibt keine Traffic-Links, Portfreigaben oder externen Dienste; diese Tests sind für 02.01 nicht anwendbar. Die sieben relativen WebP-Bildreferenzen müssen im realen Killercoda-Browser geladen werden. Lesbarkeit bei 300–400 Pixeln prüfen; Stationsregister vor den Abschlussfragen, Leitung Zwei unmittelbar vor der Xebico-Meldung.
 
 ## 4. Pilotprotokoll
 

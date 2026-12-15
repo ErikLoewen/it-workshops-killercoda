@@ -16,6 +16,8 @@ In der Ausgabe erkennst du die Schnittstelle am Abschnitt mit der Kennzeichnung 
 
 Ein anderer Rechner kann ebenfalls `127.0.0.1` verwenden. Beide sprechen jeweils ihre eigene Umgebung an.
 
+![Zwei getrennte Stationen mit jeweils eigenem Loopback-Kreislauf und derselben Adresse 127.0.0.1.](./assets/0201-loopback.webp)
+
 ## Dein Auftrag
 
 Ermittle mit dem bekannten Netzwerkbefehl, welcher Schnittstelle deiner Station `127.0.0.1` zugeordnet ist.
