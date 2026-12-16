@@ -6,7 +6,7 @@ case "${1:-}" in
   *) printf 'Verwendung: ./validate-package.sh [--static-only]\n' >&2; exit 64 ;;
 esac
 [[ "$#" -le 1 ]] || exit 64
-for path in setup.sh verify.sh validate-package.sh; do
+for path in setup.sh foreground.sh verify.sh validate-package.sh; do
   bash -n "$path"
   test -x "$path"
 done
@@ -16,7 +16,7 @@ p=pathlib.Path(".")
 d=json.loads((p/"index.json").read_text())
 assert d["backend"]["imageid"]=="ubuntu"
 details=d["details"]
-assert details["intro"]=={"text":"intro.md","foreground":"setup.sh"}
+assert details["intro"]=={"text":"intro.md","background":"setup.sh","foreground":"foreground.sh"}
 assert details["finish"]=={"text":"finish.md"}
 expected_steps=["step1-client-und-server.md","step2-http-dienst.md","step3-erreichbarkeit.md","step4-bind-adressen.md","challenge.md"]
 assert [s["text"] for s in details["steps"]]==expected_steps
@@ -69,7 +69,7 @@ for marker in ("PY","RELAY","LAUNCHER","BASHRC"):
 ver=(p/"verify.sh").read_text().split("<<'PYTHON'\n",1)[1].rsplit("\nPYTHON",1)[0]
 compile(ver,"verify.sh:embedded","exec")
 print("Paketstruktur, JSON, Referenzen, Markdown, Bash-/Python-Syntax, Rechte: OK")
-print("Bildmodus:", "7 vollstaendige Bildreferenzen" if images else "bildlos (RC1), keine offenen Referenzen")
+print("Bildmodus:", "7 vollstaendige Bildreferenzen" if images else "bildlos (vor Illustration), keine offenen Referenzen")
 PY
 if [[ "${1:-}" != --static-only ]]; then
   PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v

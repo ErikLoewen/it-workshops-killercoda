@@ -10,12 +10,29 @@ state=/var/lib/labforge-0204
 station=lf0204-nacht
 gateway=lf0204-dach
 relay=lf0204-hafen
-version=0204-v1.0-rc1
+version=0204-v1.0-rc2
 launcher=/usr/local/bin/hafen-curl
 sudoers_file=/etc/sudoers.d/labforge-0204
 
-fail() { printf 'Setup-Fehler: %s\n' "$*" >&2; exit 1; }
-[[ $EUID -eq 0 ]] || fail 'Die Vorbereitung benoetigt root in einer Wegwerf-VM.'
+[[ $EUID -eq 0 ]] || { printf 'Setup-Fehler: Die Vorbereitung benoetigt root in einer Wegwerf-VM.\n' >&2; exit 1; }
+# The background job must terminate; the foreground job alone owns the TTY.
+status=/run/labforge-0204-rc2.status
+failure_reason='Unerwarteter Setup-Fehler; Creator Debug pruefen.'
+status_write() {
+  local tmp
+  tmp=$(mktemp /run/.labforge-0204-rc2.XXXXXX)
+  printf '%s\n' "$1" >"$tmp"
+  chmod 0644 "$tmp"
+  mv -f -- "$tmp" "$status"
+}
+fail() { failure_reason="$*"; printf 'Setup-Fehler: %s\n' "$*" >&2; exit 1; }
+status_write running
+early_exit() {
+  local rc=$?
+  if ((rc != 0)); then status_write "error: $failure_reason" || true; fi
+}
+trap early_exit EXIT
+trap 'failure_reason="Unerwarteter Setup-Fehler in Zeile $LINENO"; printf "%s\n" "$failure_reason" >&2' ERR
 
 # No network or user modification before checking prerequisites.
 missing=()
@@ -47,19 +64,22 @@ namespace_exists() { [[ -e "/run/netns/$1" ]]; }
 lab_as_user() {
   timeout --kill-after=1s 5s /usr/sbin/ip netns exec "$1" /usr/sbin/runuser -u "$lab_user" -- "${@:2}"
 }
-enter_lab() {
-  exec /usr/sbin/ip netns exec "$station" /usr/sbin/runuser -u "$lab_user" -- /usr/bin/env HOME="$lab_home" LABFORGE_NOTICE="$1" /bin/bash --rcfile "$lab_home/.labforge-bashrc" -i
-}
 check_ready() {
   local entry name ignored uid gid home shell
+  ready_stage="Teilnehmerkonto"
   entry=$(getent passwd "$lab_user") || return 1
   IFS=: read -r name ignored uid gid ignored home shell <<< "$entry"
   [[ "$name" == "$lab_user" && "$uid" != 0 && "$home" == "$lab_home" && "$shell" == /bin/bash ]] || return 1
+  ready_stage="Network Namespaces"
   for ns in "$station" "$gateway" "$relay"; do namespace_exists "$ns" || return 1; done
+  ready_stage="Dateien und Client-Rechte"
   [[ -r "$lab_home/.labforge-bashrc" && -x "$launcher" && -x "$state/relay-curl" && -f "$sudoers_file" ]] || return 1
   [[ $(stat -c '%u:%a' "$state/relay-curl") == 0:755 && $(stat -c '%u:%a' "$sudoers_file") == 0:440 ]] || return 1
+  ready_stage="ICMP Nachtstation zum Hafenrelais"
   lab_as_user "$station" /usr/bin/ping -n -c 1 -W 1 10.26.2.20 >/dev/null 2>&1 || return 1
+  ready_stage="ICMP Hafenrelais zur Nachtstation"
   lab_as_user "$relay" /usr/bin/ping -n -c 1 -W 1 10.26.1.10 >/dev/null 2>&1 || return 1
+  ready_stage="Stationsroute, Listener 4272 oder Arbeitsdateien"
   lab_as_user "$station" /usr/bin/python3 -I - <<'PY' || return 1
 import json, pathlib, re, subprocess
 def run(*args):
@@ -79,6 +99,7 @@ for d, content in (("pruefdienst","NACHTSTATION // PRUEFDIENST BEREIT\n"),("frei
     if f.read_text()!=content:
         raise SystemExit(1)
 PY
+  ready_stage="Rueckroute vom Hafenrelais"
   lab_as_user "$relay" /usr/bin/python3 -I - <<'PY' || return 1
 import json, subprocess
 route = json.loads(subprocess.check_output(["/usr/sbin/ip","-j","-4","route","get","10.26.1.10","from","10.26.2.20"],text=True,timeout=3))[0]
@@ -86,12 +107,15 @@ if (route.get("dev"),route.get("gateway")) != ("relais0","10.26.2.1"):
     raise SystemExit(1)
 PY
   # Query sudo policy, not a network request. Existing participant HTTP jobs are left alone.
-  lab_as_user "$station" /usr/bin/sudo -n -l -- "$state/relay-curl" http://10.26.1.10:4280/status.txt >/dev/null 2>&1 || return 1
+  ready_stage="sudo-Clientfreigabe auf Port 4280"
+  lab_as_user "$station" /usr/bin/sudo -n -l -- "$state/relay-curl" http://10.26.1.10:4280/status.txt >/dev/null || return 1
 }
 if [[ -f "$state/ready" ]]; then
   [[ $(<"$state/ready") == "$version" ]] || fail 'Andere Setup-Version vorhanden. Starte eine frische Sitzung.'
   check_ready || fail 'Vorbereitetes Uebungsnetz nicht mehr bereit. Starte eine frische Sitzung.'
-  enter_lab 'Nachtstation bereit - bestehende Dienste bleiben unveraendert. Pruefe ss vor einem Neustart.'
+  status_write ready
+  trap - EXIT ERR
+  exit 0
 fi
 if getent passwd "$lab_user" >/dev/null || getent group "$lab_user" >/dev/null || [[ -e "$lab_home" || -L "$lab_home" || -e "$state" || -L "$state" ]]; then
   fail 'Vorgesehenes Konto oder Verzeichnis ist bereits anderweitig vorhanden.'
@@ -109,6 +133,7 @@ created_sudoers=0
 cleanup_failed_setup() {
   local rc=$? ns pid
   if ((rc != 0)); then
+    status_write "error: $failure_reason" || true
     printf 'Vorbereitung abgebrochen (Status %s). Nur neue Lab-Ressourcen werden entfernt.\n' "$rc" >&2
     if ((created_sudoers)); then rm -f -- "$sudoers_file"; fi
     if ((created_launcher)); then rm -f -- "$launcher"; fi
@@ -125,7 +150,7 @@ cleanup_failed_setup() {
   fi
 }
 trap cleanup_failed_setup EXIT
-trap 'printf "Setup-Fehler in Zeile %s.\n" "$LINENO" >&2' ERR
+trap 'failure_reason="Unerwarteter Setup-Fehler in Zeile $LINENO"; printf "%s\n" "$failure_reason" >&2' ERR
 
 printf 'Das abgeschlossene Uebungsnetz wird eingerichtet.\n'
 for ns in "$station" "$gateway" "$relay"; do
@@ -293,7 +318,7 @@ for _ in {1..20}; do
   if check_ready; then ready=true; break; fi
   sleep 0.25
 done
-[[ "$ready" == true ]] || fail 'Netzwerk-, Dienst- oder Client-Vorpruefung fehlgeschlagen.'
+[[ "$ready" == true ]] || fail "Vorpruefung fehlgeschlagen: ${ready_stage:-unbekannter Schritt}. Creator Debug pruefen."
 # A fresh session must have neither of the participant-owned HTTP listeners.
 # Exercise the exact unprivileged client path; refusal proves the target
 # responds at TCP level but does NOT prove application success.
@@ -315,5 +340,6 @@ ready_tmp=$(mktemp "$state/.ready.XXXXXX")
 printf '%s\n' "$version" >"$ready_tmp"
 chmod 0644 "$ready_tmp"
 mv -f -- "$ready_tmp" "$state/ready"
+status_write ready
 trap - EXIT ERR
-enter_lab 'Nachtstation bereit.'
+exit 0

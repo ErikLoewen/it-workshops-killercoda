@@ -1,4 +1,4 @@
-# Testplan – 02.04 v1.0-rc1
+# Testplan – 02.04 v1.0-rc2
 
 ## Lokal
 
@@ -10,6 +10,7 @@ Nur in wegwerfbarer VM, nie auf produktivem Rechner. Vor/nach Setup Plattformint
 
 | Fall | Soll |
 |---|---|
+| Background/Foreground | Setup läuft verborgen; Vordergrund wartet auf atomaren RC2-Bereitschaftsstatus; kein Root-Prompt als Erfolgszustand, Startmeldungen und Fehlerstatus prüfen |
 | Frischer Start | Drei getrennte Namespaces mit bekannten Interfaces/Adressen, Konto telegrafist, Bereit-Meldung; keinerlei HTTP-Listener 4280/4281 |
 | Bestehender Empfangsdienst | 127.0.0.1:4272, Prozess leitung-zwei.py, keine dauerhafte Verbindung; kein HTTP |
 | Reale Hin-/Rückroute | Ping Nachtstation zum Hafenrelais und umgekehrt erfolgreich; Quelle des Hafen-Clients 10.26.2.20 |

@@ -1,8 +1,8 @@
-# Prüfbericht – v1.0-rc1
+# Prüfbericht – v1.0-rc2
 
 Datum: 16.12.2026. Implementierungsentwurf, keine Produktionsfreigabe.
 
-## Tatsächlich durchgeführt
+## Tatsächlich durchgeführt (RC1)
 
 Umgebung: Linux-Scratch-Executor, unprivilegiertes Konto agent (UID 1000), Bash, Python, curl, iproute2.
 
@@ -24,7 +24,19 @@ Paketstruktur, JSON, Rechte, Dateireferenzen, Markdown, Bash-/Python-Syntax, She
 - 30-minütiges Zeitbudget im Pilot, tatsächliche Lernwirkung nicht gemessen.
 - Illustrationen erst nach RC1-Stabilisierung generieren und in der Killercoda-Oberfläche prüfen.
 
-## Repository-Integration am 16.12.2026
+## RC2 – Korrektur des Teilnehmerstarts
+
+Angaben aus dem gelieferten RC2-Paket:
+
+Praxishinweis aus Eriks Screenshot: Der gesamte Setup-Code wurde im Vordergrundterminal angezeigt, danach blieb root@ubuntu sichtbar; die erwartete Teilnehmer-Shell erschien nicht. Die genaue Ursache ist ohne Plattformprotokoll nicht nachgewiesen.
+
+- Setup als offizielles Killercoda-Background-Skript; es beendet sich nach Vorbereitung und schreibt atomar running/ready/error. Ein separates einzeiliges Foreground-Skript wartet maximal 240 Sekunden, prüft zusätzlich die RC2-Bereitschaftskennung und startet erst dann die interaktive Teilnehmer-Shell.
+- Fehlerstatus mit Hinweis auf den fehlgeschlagenen Vorbereitungsschritt statt stiller Rückkehr. Die Teilnehmer werden ausdrücklich aufgefordert, nicht am Root-Prompt zu arbeiten.
+- Netzwerk, Ports, Helper-Rechte, Challenge und Verify-Prüfkriterien unverändert; Verify-Kennung auf RC2 aktualisiert. Keine Bilder.
+- 66 lokale Tests bestanden (60 bisherige Tests und 6 neue Starterprotokoll-Tests mit temporären Testpfaden/Stub). Paketvalidator erneut bestanden; Setup-/Verify-Negativtest ohne Root bzw. Lab weiterhin erfolgreich. Beide Startskripte mit Bash-Syntaxprüfung.
+- Keine echte Killercoda-VM-Ausführung; insbesondere tatsächlichen Wechsel zu telegrafist, Netz-Namespaces und sudo-Policy im neuen Praxistest kontrollieren.
+
+## Repository-Integration am 16.12.2026 (RC1)
 
 Auf Benutzerauftrag als viertes Szenario in Kapitel 02 eingebunden.
 Kapitelstruktur sowie Repository- und Kapitelübersicht wurden ergänzt.
@@ -55,3 +67,25 @@ Erneut durchgeführt:
 Das vollständige Setup wurde auf dem Entwicklungsrechner nicht ausgeführt.
 Die praktische Killercoda-Abnahme einschließlich sudo-/Namespace-Prüfung,
 Reconnect und Zeitmessung sowie die Illustrationen bleiben offen.
+
+## Repository-Aktualisierung auf RC2 am 16.12.2026
+
+Hintergrund-Setup, separaten Vordergrund-Launcher und sechs Starttests
+übernommen. Versionsangaben und Kapitelübersicht wurden aktualisiert.
+Die Git-Anpassung für `assets/.gitkeep` und die RC1-Integrationsnotizen
+bleiben erhalten.
+
+Erneut bestanden: Paketvalidator mit 66/66 Tests sowie `git diff --check`.
+JSON- und Skriptreferenzen, Bash-/Python-Syntax und Ausführungsrechte
+werden vom Paketvalidator geprüft. Die neuen Tests prüfen Bereitschaft,
+Fehlerstatus, Timeout und veraltete Kennungen mit kontrollierten Testpfaden,
+nicht mit echten Netzwerk-Namespaces.
+
+Lernziele und Aufgabenprogression bleiben unverändert. Die Warteanweisung
+verhindert, dass Lernende vor dem Teilnehmerstart am Root-Prompt arbeiten.
+Background-/Foreground-Zuordnung entspricht dem in dieser Integrationsserie
+geprüften offiziellen Muster: https://killercoda.com/creators
+
+Die praktische Killercoda-Abnahme des Teilnehmerstarts und der sudo-Policy
+sowie die Illustrationen bleiben offen. Das vollständige Setup wurde
+auf dem Entwicklungsrechner nicht gestartet.
