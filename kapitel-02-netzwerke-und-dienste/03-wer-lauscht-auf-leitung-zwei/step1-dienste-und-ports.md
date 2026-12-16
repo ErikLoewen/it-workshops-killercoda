@@ -52,7 +52,7 @@ Vereinfachtes Beispiel (keine Werte deiner Sitzung):
 
 Die Programme können über dieselbe Adresse unterschiedliche Dienste anbieten. Ein Rechner kann auch mehrere IP-Adressen besitzen.
 
-![Beispiel: Ein Rechner mit IP-Adresse 192.0.2.10 bietet Webdienst auf TCP-Port 8080, Nachrichtendienst auf 9000 und Statusdienst auf 9100 an.](assets/0203-02-ip-und-ports.webp)
+![Beispiel: Ein Rechner mit IP-Adresse 192.0.2.10 bietet Webdienst auf TCP-Port 8080, Nachrichtendienst auf 9000 und Statusdienst auf 9100 an.](./assets/0203-02-ip-und-ports.webp)
 
 ## Zwei Arten der Kommunikation
 
@@ -63,7 +63,7 @@ Ein **Protokoll** legt Regeln fest, nach denen Systeme miteinander kommunizieren
 | Baut eine Verbindung auf. | Sendet einzelne Datengramme ohne vorherigen TCP-artigen Verbindungsaufbau. |
 | Überträgt einen geordneten, zuverlässigen Datenstrom oder meldet einen Verbindungsfehler. | Garantiert selbst weder Zustellung noch Reihenfolge. |
 
-![TCP baut eine Verbindung auf und bestätigt Datenempfang. UDP sendet einzelne Datengramme ohne vorherigen Verbindungsaufbau und ohne eigene Empfangsbestätigung.](assets/0203-03-tcp-und-udp.webp)
+![TCP baut eine Verbindung auf und bestätigt Datenempfang. UDP sendet einzelne Datengramme ohne vorherigen Verbindungsaufbau und ohne eigene Empfangsbestätigung.](./assets/0203-03-tcp-und-udp.webp)
 
 Das Schaubild vereinfacht die TCP-Empfangsbestätigungen; sie müssen nicht für jedes einzelne Segment separat erfolgen.
 

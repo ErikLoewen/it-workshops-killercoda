@@ -1,4 +1,4 @@
-# Illustrationen – 02.03 (v1.0-rc2)
+# Illustrationen – 02.03 (v1.0-rc3)
 
 Alle Bilder sind optional. Technische Informationen bleiben vollständig im Text. Stil: 1920er-Nachtstation, Nebel, Messing, dezentes Jadegrün, analoge Filmästhetik; keine Logos, keine eingebetteten Pflichtanweisungen. Breitbild ungefähr 16:9. Technische Schaubilder mit eindeutigen lesbaren Labels, keine Lösung von Leitung Zwei in den vorherigen Schritten.
 
@@ -12,4 +12,4 @@ Alle Bilder sind optional. Technische Informationen bleiben vollständig im Text
 | 0203-06-dienstregister.webp | challenge.md nach Titel | Altes Dienstregister neben Telegraphenempfänger |
 | 0203-07-blick-zum-hafen.webp | finish.md vor Fortsetzung | Blick durch verregnetes Fenster zur nebelverhangenen Hafenstadt |
 
-Alle sieben WebP-Dateien sind unter `assets/` eingebunden, mit deutschen Alt-Texten und relativen Markdown-Pfaden. Die Bildwerte sind illustrative Beispiele, keine Lösungswerte. Die Darstellung in einer realen Killercoda-Sitzung ist noch zu prüfen.
+Alle sieben WebP-Dateien sind unter `assets/` eingebunden, mit deutschen Alt-Texten und relativen Markdown-Pfaden mit dem zwingenden Präfix `./assets/` wie in 02.02. Die Bildwerte sind illustrative Beispiele, keine Lösungswerte. Die Darstellung in einer realen Killercoda-Sitzung ist noch zu prüfen.

@@ -1,6 +1,6 @@
 # Wer lauscht auf Leitung Zwei?
 
-![Historische Telegraphenstation bei Nacht mit Papierstreifen, Kontrollleuchten und Hafenblick.](assets/0203-01-nachtstation.webp)
+![Historische Telegraphenstation bei Nacht mit Papierstreifen, Kontrollleuchten und Hafenblick.](./assets/0203-01-nachtstation.webp)
 
 Du legst das Verbindungsprotokoll neben den Empfänger. Draußen liegt noch immer dichter Nebel über den Dächern der Hafenstadt.
 

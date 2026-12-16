@@ -1,4 +1,4 @@
-# Prüfbericht – v1.0-rc2
+# Prüfbericht – v1.0-rc3
 Datum: 16.12.2026. Lokale Prüfung; reale FREE-Abnahme offen.
 
 ## Tatsächlich durchgeführt (RC1)
@@ -21,6 +21,16 @@ Angaben aus dem gelieferten RC2-Paket:
 - Bildmotive und Beschriftungen visuell kontrolliert; Beispielwerte im Text an das Schaubild angepasst.
 - Shellskripte, Python-Tests und index.json bytegenau unverändert gegenüber RC1.
 - Reale Darstellung in Killercoda noch nicht getestet.
+
+## Ergänzung RC3 – Korrektur der Bildpfade (16.12.2026)
+
+Angaben aus dem gelieferten RC3-Paket:
+
+- Fehlerbefund aus dem Praxistest: RC2 zeigte Bilder nicht an. Vergleich mit dem funktionierenden Archiv 02.02 RC3: Dort beginnen alle Bildpfade in Markdown mit `./assets/`; in 02.03 RC2 fehlte das führende `./`.
+- Alle sieben Pfade nach diesem vorhandenen Muster korrigiert.
+- Paketvalidator wie in 02.02 verschärft: Präfix, Endung, Alt-Text, Dateiexistenz, WebP-Header, Vollständigkeit und Eindeutigkeit. Positivtest sowie gezielter Negativtest ohne führendes `./`.
+- 38/38 Python-Tests erneut bestanden. Bilddateien, Setup, Verify und index.json unverändert.
+- Erneuter realer Killercoda-Darstellungstest steht noch aus.
 
 ## Ausstehend
 
@@ -68,3 +78,18 @@ Tests, sieben eindeutige Bildreferenzen mit Alt-Text und WebP-Dateikennungen
 sowie `git diff --check`. Eine erneute visuelle Bildprüfung und ein
 Killercoda-Lauf wurden dabei nicht durchgeführt. Keine neue Webrecherche,
 da nur Illustrationen und zugehörige Texte übernommen wurden.
+
+## Repository-Aktualisierung auf RC3 am 16.12.2026
+
+Bildpfade und verschärften Paketvalidator übernommen, Versionsangaben
+aktualisiert und bestehende Integrationsnotizen erhalten. Lernziele,
+Aufgabenprogression und technische Dienstskripte bleiben unverändert.
+
+Erneut bestanden: Paketvalidator mit 38/38 Python-Tests sowie
+`git diff --check`. Ein gezielter Negativtest in einer temporären Paketkopie
+bestätigt, dass der Validator einen Bildpfad ohne führendes `./` zurückweist.
+Die offizielle Creator-Dokumentation zeigt das verwendete Muster
+`![From subdirectory](./assets/image1.png)`:
+https://killercoda.com/creators
+
+Der erneute Darstellungstest in Killercoda bleibt offen.

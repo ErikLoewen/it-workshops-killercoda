@@ -11,7 +11,7 @@ Ein Listener wartet auf eingehende TCP-Verbindungen. Ob schon eine Verbindung au
 | LISTEN | Der Endpunkt wartet auf eingehende TCP-Verbindungen. |
 | ESTAB | Eine TCP-Verbindung zwischen zwei Endpunkten ist aufgebaut. |
 
-![LISTEN: Ein TCP-Listener wartet auf Verbindungen. ESTAB: Eine TCP-Verbindung zwischen zwei Endpunkten ist aufgebaut.](assets/0203-05-listen-und-estab.webp)
+![LISTEN: Ein TCP-Listener wartet auf Verbindungen. ESTAB: Eine TCP-Verbindung zwischen zwei Endpunkten ist aufgebaut.](./assets/0203-05-listen-und-estab.webp)
 
 Ein Dienst kann auf weitere Verbindungen warten, obwohl bereits eine besteht. Deshalb kann derselbe lokale Port mehrmals vorkommen. Bei einer aufgebauten Verbindung zeigt `Peer Address:Port` den anderen Endpunkt.
 

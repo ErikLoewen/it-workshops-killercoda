@@ -1,6 +1,6 @@
 # Kapitel 02 – Workshop 02.03: Wer lauscht auf Leitung Zwei?
 
-Version v1.0-rc2, Implementierungsentwurf mit sieben integrierten Illustrationen. Keine Produktionsfreigabe.
+Version v1.0-rc3, Implementierungsentwurf mit sieben integrierten Illustrationen. Keine Produktionsfreigabe.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/03-wer-lauscht-auf-leitung-zwei/.
 
