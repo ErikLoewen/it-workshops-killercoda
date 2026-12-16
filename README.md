@@ -37,6 +37,18 @@ Die [Wurzelstruktur](structure.json) bindet das Kapitel ein. Die Reihenfolge
 der acht Szenarien wird in der
 [Kapitelstruktur](kapitel-01-linux-grundlagen/structure.json) festgelegt.
 
+## Kapitel 02 – Netzwerke und Dienste
+
+Die ersten drei Szenarien sind als Release Candidates eingebunden. Die praktische
+Killercoda-Abnahme steht noch aus:
+
+1. [**02.01 – Das Rufzeichen der Nachtstation**](kapitel-02-netzwerke-und-dienste/01-rufzeichen-der-nachtstation/) – IPv4-Adressen und Loopback untersuchen
+2. [**02.02 – Der Weg über die Dächer**](kapitel-02-netzwerke-und-dienste/02-weg-ueber-die-daecher/) – Netzwerkwege und Erreichbarkeit prüfen
+3. [**02.03 – Wer lauscht auf Leitung Zwei?**](kapitel-02-netzwerke-und-dienste/03-wer-lauscht-auf-leitung-zwei/) – Dienste, Ports und Prozesse zuordnen sowie TCP-Verbindungszustände unterscheiden
+
+Versionen und offene Arbeiten stehen in der
+[Kapitelübersicht](kapitel-02-netzwerke-und-dienste/README.md).
+
 ## Repository-Struktur
 
 Jedes Szenario besitzt eine `index.json` mit den Killercoda-Metadaten sowie
@@ -48,19 +60,24 @@ validieren die Ergebnisse.
 .
 ├── structure.json
 ├── README.md
-└── kapitel-01-linux-grundlagen/
+├── kapitel-01-linux-grundlagen/
+│   ├── structure.json
+│   ├── workshop-0101-terminal-sicher-bedienen/
+│   ├── workshop-0102-navigation-und-pfade/
+│   ├── workshop-0103-dateien-und-verzeichnisse/
+│   ├── workshop-0104-dateien-kopieren-und-sicher-loeschen/
+│   ├── workshop-0105-dateirechte-und-ausfuehrbarkeit/
+│   ├── workshop-0106-serverressourcen-untersuchen/
+│   ├── workshop-0107-prozesse-und-dienste/
+│   └── workshop-0108-linux-grundlagen-praxistransfer/
+└── kapitel-02-netzwerke-und-dienste/
     ├── structure.json
-    ├── workshop-0101-terminal-sicher-bedienen/
-    ├── workshop-0102-navigation-und-pfade/
-    ├── workshop-0103-dateien-und-verzeichnisse/
-    ├── workshop-0104-dateien-kopieren-und-sicher-loeschen/
-    ├── workshop-0105-dateirechte-und-ausfuehrbarkeit/
-    ├── workshop-0106-serverressourcen-untersuchen/
-    ├── workshop-0107-prozesse-und-dienste/
-    └── workshop-0108-linux-grundlagen-praxistransfer/
+    ├── 01-rufzeichen-der-nachtstation/
+    ├── 02-weg-ueber-die-daecher/
+    └── 03-wer-lauscht-auf-leitung-zwei/
 ```
 
 > **Status: Kapitel 01 abgeschlossen**
 >
 > Alle acht Workshops sind ausgearbeitet, technisch geprüft und in der
-> vorgesehenen Reihenfolge veröffentlicht. Weitere Kapitel sind geplant.
+> vorgesehenen Reihenfolge veröffentlicht. Kapitel 02 wird schrittweise ergänzt.

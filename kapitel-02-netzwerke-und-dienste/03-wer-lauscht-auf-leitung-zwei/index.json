@@ -1,0 +1,16 @@
+{
+  "title": "02.03 – Wer lauscht auf Leitung Zwei?",
+  "description": "Untersuche Netzwerkdienste, TCP und UDP, Ports und Prozesse und identifiziere den Empfänger von Leitung Zwei.",
+  "details": {
+    "intro": {"text": "intro.md", "foreground": "setup.sh"},
+    "steps": [
+      {"title": "Die Empfänger der Nachtstation", "text": "step1-dienste-und-ports.md"},
+      {"title": "Wer wartet auf eine Verbindung?", "text": "step2-listener.md"},
+      {"title": "Der Prozess hinter dem Port", "text": "step3-prozesse.md"},
+      {"title": "Bereit oder bereits verbunden?", "text": "step4-verbindungen.md"},
+      {"title": "Wer lauscht auf Leitung Zwei?", "text": "challenge.md", "verify": "verify.sh"}
+    ],
+    "finish": {"text": "finish.md"}
+  },
+  "backend": {"imageid": "ubuntu"}
+}

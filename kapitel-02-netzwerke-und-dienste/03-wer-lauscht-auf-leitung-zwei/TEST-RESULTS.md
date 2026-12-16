@@ -1,0 +1,48 @@
+# Prüfbericht – v1.0-rc1
+Datum: 16.12.2026. Lokale Prüfung; reale FREE-Abnahme offen.
+
+## Tatsächlich durchgeführt
+
+Umgebung: Linux-Scratch-Executor als unprivilegierter Benutzer (UID 1000), Python 3, Bash, iproute2.
+
+- Paketvalidator bestanden: JSON, fünf Schritte, abschließender CHECK, Dateireferenzen, Markdown-Grundstruktur, Bash-Syntax der drei Shellskripte und ausführbare Rechte.
+- 35 Tests des tatsächlich eingebetteten Verifier-Codes bestanden (kontrollierte ss-Fixtures und reale lokale Testdateien, einschließlich FIFO, Symlink, ungültigem Encoding, Übergröße, wiederholtem Lesen, dynamischer PID und falscher Zuordnung).
+- Drei Tests der tatsächlich eingebetteten Dienstquellen bestanden: Client-Syntax, reale TCP-Verbindung mit Empfangsfunktion auf einem flüchtigen Loopback-Port sowie reale TCP-/UDP-Sockets mit derselben flüchtigen Portnummer und UDP-Datengramm. Kein vollständiger Dienstprozess-/Namespace-Test.
+- Summe: 38/38 Python-Tests.
+- Zwei Shell-Negativtests: setup.sh als Nicht-root und verify.sh ohne vorbereitetes Lab, jeweils Status 1 mit verständlicher Fehlermeldung.
+- Unshare-Probe: ip link/address im neuen Namespace scheitern mit "Cannot open netlink socket: Operation not permitted". Die produktive Plattformkonfiguration wurde nicht verändert. ss konnte lokal keine vollständigen Prozessinformationen liefern. Deshalb wurde das vollständige Setup nicht gestartet.
+
+## Ausstehend
+
+- Realer Namespace-Aufbau, Routing und Archiv-Verbindung über das Dachrelais.
+- Echte Prozesssichtbarkeit mit ss -p unter telegrafist, ps-Ausgabe und kompletter CHECK in Killercoda.
+- Wiederholtes Setup, frische Sitzung, Abschlussdarstellung, Terminal-Reconnect, tatsächliche Teilnehmerzeit.
+- Sieben Illustrationen nach inhaltlicher Überarbeitung generieren und integrieren.
+- Kapitel 02.02 praktische FREE-Abnahme weiterhin ausstehend gemäß dessen Repository-Prüfbericht. Vor Veröffentlichung Projektfreigabe einholen.
+
+Kein Szenario auf GitHub verändert oder veröffentlicht. Keine empirische Lernwirkung behauptet.
+
+## Repository-Integration am 16.12.2026
+
+Auf Benutzerauftrag aus `kapitel-02-workshop-0203-leitung-zwei-v1.0-rc1.zip`
+übernommen und als drittes Szenario in Kapitel 02 eingebunden.
+
+- `./validate-package.sh` erneut bestanden: Paketstruktur, JSON, Dateireferenzen,
+  Markdown-Grundstruktur, Bash-Syntax, Ausführungsrechte und 38/38 Python-Tests.
+- Alle drei `structure.json`-Dateien im Repository auf gültiges JSON und
+  vorhandene Szenario- beziehungsweise Kapitelziele geprüft.
+- Didaktische Sichtprüfung: Abruf und Vorhersage, angeleitete Listener- und
+  Prozessanalyse, selbstständige Übertragung in der Challenge sowie Reflexion
+  bleiben erhalten. Die Geschichte schließt an das Finish von 02.02 an.
+- Offizielle Killercoda-Beispiele für Gruppen, Foreground-Skripte und das
+  Ubuntu-Backend erneut geprüft. Die verwendeten `ss`-Optionen mit dem
+  iproute2-Handbuch abgeglichen:
+  - https://github.com/killercoda/scenario-examples-groups/blob/main/structure.json
+  - https://github.com/killercoda/scenario-examples/blob/main/foreground-background-scripts/index.json
+  - https://github.com/killercoda/scenario-examples/blob/main/ubuntu-simple/index.json
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+
+Das vollständige Setup wurde auf dem Entwicklungsrechner bewusst nicht
+ausgeführt. Die oben genannten praktischen Prüfungen in einer frischen
+Killercoda-VM, der Anfängerpilot und die Illustrationen bleiben offen.
+Kapitel 01 und die Szenarien 02.01/02.02 wurden nicht verändert.
