@@ -1,0 +1,16 @@
+{
+  "title": "02.05 – Meldung an Xebico",
+  "description": "Untersuche HTTP-Anfragen und -Antworten, unterscheide Verbindungs- und Anwendungsfehler und übermittle eine Meldung an die Gegenstelle.",
+  "details": {
+    "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
+    "steps": [
+      {"title": "Die Gegenstelle", "text": "step1-die-gegenstelle.md"},
+      {"title": "Eine Anfrage, eine Antwort", "text": "step2-request-und-response.md"},
+      {"title": "Wenn die Gegenstelle nicht antwortet", "text": "step3-http-fehler.md"},
+      {"title": "Das richtige Format", "text": "step4-methode-header-und-body.md"},
+      {"title": "Meldung an Xebico", "text": "challenge.md", "verify": "verify.sh"}
+    ],
+    "finish": {"text": "finish.md"}
+  },
+  "backend": {"imageid": "ubuntu"}
+}
