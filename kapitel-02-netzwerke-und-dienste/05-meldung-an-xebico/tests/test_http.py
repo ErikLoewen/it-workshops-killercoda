@@ -11,7 +11,7 @@ import time
 import unittest
 from common import heredoc, load_module
 
-VERSION="0205-v1.0-rc1"
+VERSION="0205-v1.0-rc2"
 SESSION="ab"*16
 MSG="NACHTSTATION EMPFAENGT."
 REPLY=b"NACHTSTATION // MORGAN\n\nMELDUNG EMPFANGEN.\n\nBITTE BLEIBEN SIE AUF DER LEITUNG.\n"

@@ -15,6 +15,8 @@ dach0               nacht0
                                          10.26.2.26/24
 ```
 
+![Nachtstation 10.26.1.10 über Dachrelais 10.26.1.1 und 10.26.2.1 zum HTTP-Endpunkt 10.26.2.26:4282 in zwei Subnetzen.](./assets/0205-02-kommunikationsweg.webp)
+
 Die Anwendung für Xebico wartet unter 10.26.2.26 auf TCP-Port 4282. Leitung Zwei bleibt ein separater TCP-Empfänger an 127.0.0.1:4272. Er ist kein HTTP-Server.
 
 ## Dein Auftrag

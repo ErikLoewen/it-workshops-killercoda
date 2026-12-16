@@ -41,6 +41,8 @@ Content-Length: 12
 PRUEFMELDUNG
 ```
 
+![POST /probe mit Host, Content-Type text/plain, Content-Length 12 und Body PRUEFMELDUNG.](./assets/0205-06-post-anfrage.webp)
+
 curl erzeugt die Request-Zeile und die notwendigen Header wie Content-Length für dich. Die HTTP-Anwendung verarbeitet den Inhalt nach ihren eigenen Regeln.
 
 Erwartete Antwort:

@@ -5,7 +5,7 @@ export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 state=/var/lib/labforge-0205
 station=lf0205-nacht
 fail() { printf 'Technischer Prueffehler: %s\n' "$*" >&2; exit 1; }
-[[ -f "$state/ready" && $(<"$state/ready") == 0205-v1.0-rc1 ]] || fail 'Uebungsnetz nicht vorbereitet.'
+[[ -f "$state/ready" && $(<"$state/ready") == 0205-v1.0-rc2 ]] || fail 'Uebungsnetz nicht vorbereitet.'
 [[ -e "/run/netns/$station" && -e /run/netns/lf0205-hafen ]] || fail 'Uebungsnetz fehlt.'
 if [[ $EUID -ne 0 ]]; then
   [[ $(id -un) == telegrafist ]] || fail 'Falscher Pruefbenutzer.'
@@ -24,7 +24,7 @@ import os
 from pathlib import Path
 import sys
 
-VERSION = "0205-v1.0-rc1"
+VERSION = "0205-v1.0-rc2"
 CLIENT = "10.26.1.10"
 ERROR_HINTS = {
     "path": "Ressource nicht gefunden. Vergleiche den Pfad mit dem Uebermittlungsauftrag.",

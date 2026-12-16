@@ -1,6 +1,6 @@
 # Trainerleitfaden – 02.05
 
-Stand: 16.12.2026 | v1.0-rc1 | FREE-Praxistest ausstehend.
+Stand: 16.12.2026 | v1.0-rc2 | FREE-Praxistest ausstehend.
 
 ## Anschluss, Zeit und Nachweise
 

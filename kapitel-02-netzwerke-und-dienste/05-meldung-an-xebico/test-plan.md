@@ -1,4 +1,4 @@
-# Testplan – 02.05 v1.0-rc1
+# Testplan – 02.05 v1.0-rc2
 
 ## Lokal
 
@@ -48,4 +48,4 @@ Gezielte negative Rechteprüfung nur in der Wegwerf-VM durch die Kursleitung: al
 |---|---:|---:|---:|---|---:|---:|---|
 | P01 | | | | | | | |
 
-30 Minuten Planungsziel inklusive Setup und CHECK, 15 Minuten individuelle Reserve, 15 Minuten technischer Puffer. Tatsächliche Zeiten, typische Fehlvorstellungen und Hilfenutzung erfassen. Bei Überlastung zusätzliche Experimente/Texte kürzen, keine neuen Pflichtkonzepte. Erst nach fachlicher Stabilisierung Bilder planen und danach Darstellung prüfen. Keine Veröffentlichung oder praktische Freigabe allein aufgrund lokaler Tests.
+30 Minuten Planungsziel inklusive Setup und CHECK, 15 Minuten individuelle Reserve, 15 Minuten technischer Puffer. Tatsächliche Zeiten, typische Fehlvorstellungen und Hilfenutzung erfassen. Bei Überlastung zusätzliche Experimente/Texte kürzen, keine neuen Pflichtkonzepte. Acht Bilder eingebunden; Darstellung in Killercoda prüfen. Keine Veröffentlichung oder praktische Freigabe allein aufgrund lokaler Tests.

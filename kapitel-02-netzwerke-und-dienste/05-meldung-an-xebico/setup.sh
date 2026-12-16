@@ -11,14 +11,14 @@ state=/var/lib/labforge-0205
 station=lf0205-nacht
 gateway=lf0205-dach
 relay=lf0205-hafen
-version=0205-v1.0-rc1
-status=/run/labforge-0205-rc1.status
+version=0205-v1.0-rc2
+status=/run/labforge-0205-rc2.status
 [[ $EUID -eq 0 ]] || { printf 'Setup-Fehler: Vorbereitung benoetigt root in einer Wegwerf-VM.\n' >&2; exit 1; }
 
 failure_reason='Unerwarteter Setup-Fehler; Creator Debug pruefen.'
 status_write() {
   local tmp
-  tmp=$(mktemp /run/.labforge-0205-rc1.XXXXXX)
+  tmp=$(mktemp /run/.labforge-0205-rc2.XXXXXX)
   printf '%s\n' "$1" >"$tmp"
   chmod 0644 "$tmp"
   mv -f -- "$tmp" "$status"
@@ -303,7 +303,7 @@ import tempfile
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "0205-v1.0-rc1"
+VERSION = "0205-v1.0-rc2"
 STATUS = "XEBICO // LEITUNG BEREIT\n"
 PROBE = "XEBICO // PRUEFMELDUNG EMPFANGEN\n"
 ORDER = ("XEBICO // UEBERMITTLUNGSAUFTRAG\n\n"

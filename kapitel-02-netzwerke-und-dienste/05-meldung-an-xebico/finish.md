@@ -36,6 +36,8 @@ MELDUNG EMPFANGEN.
 BITTE BLEIBEN SIE AUF DER LEITUNG.
 ```
 
+![Telegraphenempfänger mit Papierstreifen im nächtlichen Stationsbüro.](./assets/0205-08-morgans-antwort.webp)
+
 Du weißt nun, welche Anwendung im Übungsnetz deine Meldung angenommen hat. Aber eine Adresse und eine Signatur allein verraten dir nicht, wer die Antwort verfasst hat.
 
 **Fortsetzung: 02.06 – Der Name im Register**

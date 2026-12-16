@@ -17,12 +17,12 @@ class StartupTests(unittest.TestCase):
         self.stub.write_text("#!/bin/bash\n"+"printf '%s\\n' \"$@\" > "+str(self.launch)+"\n")
         self.stub.chmod(0o755)
         self.script=self.root/"foreground.sh"
-        data=(ROOT/"foreground.sh").read_text().replace("/run/labforge-0205-rc1.status",str(self.status)).replace("/var/lib/labforge-0205/ready",str(self.ready)).replace("/usr/sbin/ip",str(self.stub)).replace("i<240","i<3").replace("sleep 1","sleep 0.02")
+        data=(ROOT/"foreground.sh").read_text().replace("/run/labforge-0205-rc2.status",str(self.status)).replace("/var/lib/labforge-0205/ready",str(self.ready)).replace("/usr/sbin/ip",str(self.stub)).replace("i<240","i<3").replace("sleep 1","sleep 0.02")
         self.script.write_text(data)
     def run_fg(self):
         return subprocess.run(["bash",str(self.script)],capture_output=True,timeout=3,text=True)
     def test_ready_enters_correct_context(self):
-        self.status.write_text("ready\n"); self.ready.write_text("0205-v1.0-rc1\n")
+        self.status.write_text("ready\n"); self.ready.write_text("0205-v1.0-rc2\n")
         r=self.run_fg()
         self.assertEqual(r.returncode,0,r.stderr)
         args=self.launch.read_text().splitlines()

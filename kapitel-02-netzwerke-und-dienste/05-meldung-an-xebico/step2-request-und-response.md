@@ -27,6 +27,8 @@ Der Pfad benennt hier eine Funktion der Anwendung. Er muss keine tatsächlich ge
 
 Ein HTTP-Client sendet eine **Request** (Anfrage) an einen HTTP-Server. Der Server verarbeitet sie und liefert eine **Response** (Antwort).
 
+![Client sendet HTTP-Anfrage an Server; Server sendet HTTP-Antwort zurück.](./assets/0205-03-request-response.webp)
+
 curl zeigt normalerweise nur den Inhalt der Antwort. Mit **-v** (verbose, ausführlich) sehen wir zusätzlich Informationen über die Verbindung und die ausgetauschten HTTP-Header.
 
 `curl -v --max-time 3 http://10.26.2.26:4282/status`{{exec}}
@@ -59,6 +61,10 @@ Die mit > gekennzeichneten HTTP-Zeilen gehören zur Anfrage; die mit < gekennzei
 Header enthalten zusätzliche Angaben zur Anfrage oder Antwort. Eine Leerzeile trennt in HTTP/1.1 den Headerbereich von einem eventuell folgenden Body.
 
 Bei dieser GET-Anfrage wird kein Request-Body gesendet. GET dient dem Abruf einer Ressource. Der Body der Antwort enthält hier die Statusmeldung.
+
+Das Schaubild zeigt nur ausgewählte Header; die tatsächliche Antwort enthält weitere Angaben, darunter Content-Length und die Zeichencodierung.
+
+![GET-Anfrage an /status ohne Body und HTTP-200-Antwort mit ausgewählten Headern und Statusmeldung.](./assets/0205-04-http-aufbau.webp)
 
 ## Dein Auftrag
 

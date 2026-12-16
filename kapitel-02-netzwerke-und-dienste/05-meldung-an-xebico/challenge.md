@@ -2,6 +2,8 @@
 
 Die Prüfmeldung ist angekommen. Nun folgt Morgans eigentlicher Übermittlungsauftrag.
 
+![Telegraphengerät und Telegrammstreifen auf einem Schreibtisch vor dem nebligen Hafen.](./assets/0205-07-meldung-an-xebico.webp)
+
 ## Dein Auftrag
 
 Rufe die Übermittlungsanweisungen der Anwendung unter /auftrag ab. Sie enthalten die benötigte Methode, die Ressource, das Datenformat und den Text der Meldung.

@@ -1,4 +1,13 @@
-# Prüfbericht – v1.0-rc1
+# Prüfbericht – v1.0-rc2
+
+## RC2 – Angaben aus dem gelieferten Paket
+
+- Acht bereitgestellte WebP-Dateien unverändert übernommen, vollständig dekodiert und visuell zugeordnet.
+- Alle acht Referenzen mit relativen Pfaden `./assets/...`, deutschen Alt-Texten und eindeutigen Dateinamen geprüft. Die Abbildung des HTTP-GET-Aufbaus ist als gekürzte Darstellung erläutert.
+- Paketvalidator und sämtliche 72/72 automatisierten Tests erneut bestanden. Die Lab-Logik ist bis auf die konsistente RC2-Versionskennung unverändert.
+- Die tatsächliche Darstellung und der vollständige geroutete Praxistest in Killercoda FREE bleiben offen.
+
+## Historischer Prüfbericht – v1.0-rc1
 
 Datum: 16.12.2026. Bildloser Implementierungsentwurf, keine Produktionsfreigabe.
 
@@ -66,3 +75,21 @@ Das vollständige Setup wurde auf dem Entwicklungsrechner nicht ausgeführt.
 Praktische Killercoda-Abnahme einschließlich Namespace-/Kontorechten,
 gerouteter Kommunikation, Reconnect und Zeitmessung sowie Illustrationen
 bleiben offen.
+
+## Repository-Aktualisierung auf RC2 am 16.12.2026
+
+Acht Illustrationen und zugehörige Teilnehmertexte übernommen,
+Versionskennungen und Kapitelübersicht aktualisiert. Bestehende
+Integrationsnotizen bleiben erhalten. Lernziele, Aufgabenprogression und
+Lab-Logik bleiben bis auf die Versionskennung unverändert.
+
+Erneut bestanden: Paketvalidator mit 72/72 Tests, acht vollständige
+Bildreferenzen einschließlich Alt-Text und WebP-Header-/Längenprüfung sowie
+`git diff --check`. Alle acht Bilder wurden mit `ffmpeg` erfolgreich
+dekodiert. Keine erneute visuelle Inhaltsprüfung durchgeführt.
+
+Die Bildpfade entsprechen dem bereits anhand der offiziellen Dokumentation
+geprüften Muster: https://killercoda.com/creators
+Keine neue Webrecherche. Vollständiges Setup auf dem Entwicklungsrechner
+nicht ausgeführt; Bilddarstellung und praktische Killercoda-Abnahme bleiben
+offen.

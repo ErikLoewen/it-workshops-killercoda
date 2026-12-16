@@ -1,5 +1,7 @@
 # Meldung an Xebico
 
+![Nächtliche Telegraphenstation mit Blick auf den nebligen Hafen.](./assets/0205-01-nachtstation.webp)
+
 Das Fenster ist wieder geschlossen. Draußen hängt der Nebel über dem Hafen. Der Prüfdienst hat seine Aufgabe erfüllt, doch Leitung Zwei ist nicht verstummt.
 
 Auf dem Tisch liegt noch Morgans letzte Nachricht.

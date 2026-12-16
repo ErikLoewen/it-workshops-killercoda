@@ -1,6 +1,6 @@
 # Kapitel 02 – Workshop 02.05: Meldung an Xebico
 
-Version v1.0-rc1, bildloser Implementierungsentwurf. Keine praktische Produktionsfreigabe.
+Version v1.0-rc2, illustrierter Release Candidate. Keine praktische Produktionsfreigabe.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/05-meldung-an-xebico/.
 
@@ -16,6 +16,6 @@ Die Nachtstation ruft eine vorbereitete HTTP-Anwendung unter 10.26.2.26:4282 im 
 Der TCP-Empfänger Leitung Zwei bleibt unverändert erhalten. Der vorherige Freigabedienst auf 4281 ist nicht Bestandteil der neuen Aufgabe; sein Befund steht im Übergabeauftrag. Keine echte DNS-Konfiguration, keine Docker-Aufgabe.
 
 Auf Benutzerauftrag als neues, fünftes Szenario in Kapitel 02 eingebunden.
-Die vorhandenen Szenarien bleiben unverändert. Erst nach fachlicher
-Stabilisierung Bilder einfügen. Siehe TEST-RESULTS.md und test-plan.md;
+Die vorhandenen Szenarien bleiben unverändert. Acht Illustrationen sind
+eingebunden. Siehe TEST-RESULTS.md und test-plan.md;
 praktische FREE-Abnahme offen.

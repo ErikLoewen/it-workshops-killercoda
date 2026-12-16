@@ -16,7 +16,7 @@ class PackageTests(unittest.TestCase):
     def test_current_package(self):
         r=self.validate()
         self.assertEqual(r.returncode,0,r.stderr)
-        self.assertIn("bildlos",r.stdout)
+        self.assertIn("8 vollstaendige Bildreferenzen",r.stdout)
     def append(self,p,text):
         with (p/"intro.md").open("a") as f: f.write("\n"+text+"\n")
     def test_wrong_image_prefix(self):

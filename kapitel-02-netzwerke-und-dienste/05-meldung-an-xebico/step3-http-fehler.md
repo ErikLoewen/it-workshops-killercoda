@@ -86,6 +86,8 @@ Erwartet: HTTP/1.1 405 Method Not Allowed und Allow: POST. Die Ressource existie
 | 405 Method Not Allowed | Anwendung antwortet; Methode ist für diese Ressource nicht zugelassen |
 | 200 OK und erwarteter Inhalt | Die konkrete Anfrage wurde erfolgreich verarbeitet |
 
+![Verbindungsfehler ohne HTTP-Antwort im Vergleich zu empfangenen Antworten 404 Not Found und 200 OK.](./assets/0205-05-http-fehler.webp)
+
 curl betrachtet HTTP-Fehlerstatuscodes standardmäßig nicht als eigene Übertragungsfehler. Eine empfangene Antwort kann also eine Fehlermeldung sein. Lies deshalb immer Status **und** Inhalt.
 
 **Erkläre:** Warum ist eine HTTP-404-Antwort trotzdem ein Hinweis darauf, dass der HTTP-Dienst erreichbar ist?
