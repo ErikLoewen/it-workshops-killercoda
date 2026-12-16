@@ -99,8 +99,13 @@ Der Listener lautet 10.26.1.10:4280. Loopback liefert keine Antwort des Dienstes
 | 10.26.1.10 | nein | ja | ja |
 
 Die Tabelle gilt für den vorbereiteten IPv4-Netzweg und die verwendeten Ports. Eine Bindung an 10.26.1.10 erlaubt auch einem lokalen Client den Zugriff an genau diese Adresse. Eine konkrete Bind-Adresse ist keine Liste zugelassener Clients und ersetzt keine Firewall.
+
+![Vergleich der drei IPv4-Bind-Adressen: Loopback nur lokal, konkrete Netzwerkadresse lokal und vom Hafenrelais, Wildcard über alle drei Prüfwege erreichbar.](./assets/0204-05-bind-adressen.webp)
+
 </details>
 
 **Erkläre:** Warum wäre 0.0.0.0 für den gezielt an dach0 gebundenen Dienst eine unnötig breite Wahl?
+
+![Vier Aspekte der Dienstprüfung: laufender Prozess, TCP-Listener, Bind-Adresse und tatsächliche HTTP-Antwort.](./assets/0204-06-prozess-und-erreichbarkeit.webp)
 
 Beende zum Schluss den Übungsdienst auf Port 4280 wie zuvor mit jobs und kill %+ (nur beim eigenen aktuellen Serverjob). Kontrolliere, dass dieser Listener verschwunden ist. Nun bist du bereit für die Abschlussaufgabe.

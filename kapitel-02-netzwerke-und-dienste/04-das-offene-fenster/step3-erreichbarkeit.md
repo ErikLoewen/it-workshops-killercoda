@@ -1,5 +1,7 @@
 # Der Blick vom Hafenrelais
 
+![Ein beleuchtetes Telegraphenrelais am nebligen Hafen.](./assets/0204-04-hafenrelais.webp)
+
 Der Prüfdienst antwortet innerhalb der Nachtstation. Morgan möchte allerdings wissen, ob er auch vom Hafenrelais aus erreichbar ist.
 
 Der Dienst aus dem vorherigen Schritt muss noch laufen.
@@ -68,6 +70,8 @@ Die erste HTTP-Anfrage liefert den erwarteten Text. Die beiden Anfragen an 10.26
 Die Nachtstation besitzt sowohl die Loopback-Adresse 127.0.0.1 als auch die Netzwerkadresse 10.26.1.10. Der Dienst lauscht aber ausschließlich an Loopback.
 
 Darum kann selbst ein Client innerhalb der Nachtstation diesen Listener nicht über 10.26.1.10 erreichen. Die Anfrage vom Hafenrelais ist aus demselben Grund nicht erfolgreich.
+
+![Der HTTP-Dienst lauscht an 127.0.0.1:4280. Der lokale Client erreicht ihn über Loopback, die Anfrage des Hafenrelais an 10.26.1.10:4280 scheitert.](./assets/0204-03-loopback-bindung.webp)
 
 Eine fehlgeschlagene Verbindung allein beweist diese Ursache nicht. Auch ein falscher Port, ein Filter oder ein nicht laufender Dienst können ähnliche Symptome erzeugen. In unserem Lab stützen der Listener-Befund und die erfolgreiche Loopback-Anfrage gemeinsam die Diagnose.
 

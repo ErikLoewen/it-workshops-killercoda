@@ -4,8 +4,6 @@ Der Empfänger von Leitung Zwei ist kein HTTP-Server. Er bleibt unverändert. Wi
 
 ## Einen HTTP-Dienst starten
 
-Bleibe im vorbereiteten Teilnehmerterminal (Tab 1, Prompt telegrafist). Öffne keinen weiteren Tab: Er startet möglicherweise in der Root-Umgebung außerhalb des Übungsnetzes. Server, ss und curl nutzen dasselbe Terminal. Mit hafen-curl kannst du später aus dem anderen Netzwerkkontext testen.
-
 Wechsle ins Arbeitsverzeichnis und schau dir zunächst die vorbereitete Datei an:
 
 `cd ~/nachtstation`{{exec}}
@@ -27,7 +25,7 @@ HTTP ist ein Protokoll, mit dem beispielsweise ein Client Dateien von einem Webs
 
 Die **Bind-Adresse** legt hier fest, für welche lokalen Zieladressen der TCP-Dienst Verbindungen annimmt. Sie ist keine Adresse eines bestimmten Clients.
 
-Es erscheint eine Jobnummer in eckigen Klammern und eine Prozessnummer. Der Prompt bleibt frei. Die Startmeldung und weitere Serverausgaben stehen nun in der Logdatei.
+Es erscheint eine Jobnummer in eckigen Klammern und eine Prozessnummer. Die Startmeldung und weitere Serverausgaben stehen nun in der Logdatei.
 
 `cat pruefdienst.log`{{exec}}
 
@@ -70,7 +68,7 @@ Erwartete Antwort:
 NACHTSTATION // PRUEFDIENST BEREIT
 ```
 
-Die Anfrage erscheint im Serverlog. Mit cat pruefdienst.log kannst du sie bei Bedarf ansehen. Der Prüfdienst soll vorerst weiterlaufen; das Terminal bleibt für deine Eingaben frei.
+Die Anfrage erscheint im Serverlog. Mit cat pruefdienst.log kannst du sie bei Bedarf ansehen. Der Prüfdienst soll vorerst weiterlaufen.
 
 ## Dein Auftrag
 

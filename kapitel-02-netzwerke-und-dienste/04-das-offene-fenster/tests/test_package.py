@@ -14,7 +14,7 @@ class ValidatorTests(unittest.TestCase):
             shutil.copytree(ROOT,path,ignore=shutil.ignore_patterns("__pycache__"))
             if change:
                 # The negative fixtures are explicitly bildlos, also after
-                # later integration of the real seven assets.
+                # later integration of the real eight assets.
                 for asset in (path/"assets").iterdir():
                     if asset.is_file(): asset.unlink()
                 for md in path.glob("*.md"):

@@ -49,13 +49,12 @@ for f in sorted(p.glob("*.md")):
         images.append(asset.name)
 expected={"0204-01-offenes-fenster.webp","0204-02-client-und-server.webp","0204-03-loopback-bindung.webp",
           "0204-04-hafenrelais.webp","0204-05-bind-adressen.webp","0204-06-prozess-und-erreichbarkeit.webp",
-          "0204-07-ausstehende-meldung.webp"}
+          "0204-07-ausstehende-meldung.webp","0204-08-blick-aus-dem-fenster.webp"}
 assets=p/"assets"
 assert assets.is_dir() and not assets.is_symlink(),"assets-Verzeichnis fehlt"
-asset_files=[f for f in assets.iterdir() if f.name != ".gitkeep"]
-files={f.name for f in asset_files}
-assert all(f.is_file() and not f.is_symlink() and f.suffix==".webp" for f in asset_files),"Unerwartete Datei in assets"
-assert not images and not files or len(images)==len(set(images))==7 and set(images)==expected==files,"Unvollstaendige, doppelte oder unpassende Bildreferenzen"
+files={f.name for f in assets.iterdir()}
+assert all(f.is_file() and not f.is_symlink() and f.suffix==".webp" for f in assets.iterdir()),"Unerwartete Datei in assets"
+assert len(images)==len(set(images))==8 and set(images)==expected==files,"Unvollstaendige, doppelte oder unpassende Bildreferenzen"
 # Parse every embedded shell and Python script delivered through foreground / verify.
 setup=(p/"setup.sh").read_text()
 for marker in ("PY","RELAY","LAUNCHER","BASHRC"):
@@ -69,7 +68,7 @@ for marker in ("PY","RELAY","LAUNCHER","BASHRC"):
 ver=(p/"verify.sh").read_text().split("<<'PYTHON'\n",1)[1].rsplit("\nPYTHON",1)[0]
 compile(ver,"verify.sh:embedded","exec")
 print("Paketstruktur, JSON, Referenzen, Markdown, Bash-/Python-Syntax, Rechte: OK")
-print("Bildmodus:", "7 vollstaendige Bildreferenzen" if images else "bildlos (vor Illustration), keine offenen Referenzen")
+print("Bildmodus:", "8 vollstaendige Bildreferenzen")
 PY
 if [[ "${1:-}" != --static-only ]]; then
   PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v

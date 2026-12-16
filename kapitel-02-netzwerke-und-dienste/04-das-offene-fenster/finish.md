@@ -38,4 +38,6 @@ LEITUNG ZWEI EMPFAENGT WEITERHIN.
 BITTE SENDEN SIE EINE MELDUNG AN XEBICO.
 ```
 
+![Ein neuer Papierstreifen am Empfänger, dahinter der neblige Hafen.](./assets/0204-07-ausstehende-meldung.webp)
+
 **Fortsetzung: 02.05 – Meldung an Xebico**

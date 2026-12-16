@@ -1,4 +1,4 @@
-# Prüfbericht – v1.0-rc3
+# Prüfbericht – v1.0-rc5
 
 Datum: 16.12.2026. Implementierungsentwurf, keine Produktionsfreigabe.
 
@@ -47,6 +47,18 @@ Praxishinweis: Eriks Screenshot bestätigt den Teilnehmerprompt telegrafist in R
 - 67 lokale Tests erfolgreich. Der zusätzliche interaktive PTY-Test führt die neue Variante für beide Logdateien mit einem echten Python-HTTP-Server aus, sendet curl im selben Terminal, kontrolliert die protokollierte Anfrage, das Ausbleiben von Serverausgaben am Prompt und die Verbindungsverweigerung nach kill %+. Der bisherige Job-Control-Test bleibt als Regression erhalten.
 - Netzwerkaufbau, Ports, Helper-Rechte und CHECK-Prüfkriterien unverändert; Versionskennung auf RC3 aktualisiert. Keine Illustrationen oder Repository-Änderungen im gelieferten Paket.
 - Vollständiger Killercoda-Praxistest weiterhin offen. Der lokale PTY-Test bestätigt das Bash-Verhalten, nicht die Plattformintegration oder das geroutete Lab-Netz.
+
+## RC4 und RC5 – Angaben aus dem gelieferten RC5-Paket
+
+RC4 entfernt Tab-Vorgaben und redundante Setup-/Prompt-Kommentare aus
+Intro und Schritt 2. Netzwerk, Befehle und CHECK-Logik bleiben unverändert.
+
+RC5 bindet acht bereitgestellte WebP-Dateien ein. Laut Paketbericht wurden
+alle Bilder dekodiert und ihre Aussagen mit den Aufgaben abgeglichen.
+Das Loopback-Schaubild folgt erst nach der Beobachtung in Schritt 3;
+der Bind-Adressvergleich steht in der aufklappbaren Selbstkontrolle.
+Der Paketbericht nennt 67 bestandene lokale Tests. Live-Darstellung,
+vollständige FREE-Abnahme und Pilotierung bleiben offen.
 
 ## Repository-Integration am 16.12.2026 (RC1)
 
@@ -119,3 +131,26 @@ Job-Spezifikationen bei `kill` sowie SIGTERM als Standardsignal:
 https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html
 
 Die vollständige Killercoda-Abnahme und die Illustrationen bleiben offen.
+
+## Repository-Aktualisierung auf RC5 am 16.12.2026
+
+RC5 einschließlich der redaktionellen Änderungen aus RC4 und acht
+Illustrationen übernommen. Kapitelübersicht und Versionsangaben wurden
+aktualisiert. Die bisherigen Integrationsnotizen bleiben erhalten.
+`assets/.gitkeep` entfällt, da das Verzeichnis nun Bilder enthält;
+der Validator prüft die acht Bilddateien ohne Sonderausnahme.
+
+Erneut bestanden: Paketvalidator mit 67/67 Tests, acht vollständige
+Bildreferenzen mit Alt-Text und WebP-Header-/Längenprüfung sowie
+`git diff --check`. Alle acht Bilder wurden mit `ffmpeg` erfolgreich
+dekodiert. Der erste Dekodierversuch mit Python/Pillow war wegen
+`ModuleNotFoundError: No module named 'PIL'` nicht möglich.
+
+Lernziele und CHECK-Kriterien bleiben unverändert. Technische Schaubilder
+folgen der eigenen Beobachtung beziehungsweise stehen in der Selbstkontrolle.
+Bildpfade verwenden das in dieser Integrationsserie anhand der offiziellen
+Dokumentation geprüfte Muster: https://killercoda.com/creators
+Keine neue Webrecherche; keine erneute visuelle Inhaltsprüfung.
+
+Die Illustrationen sind jetzt integriert. Ihre Darstellung in Killercoda
+und die vollständige praktische Abnahme bleiben offen.

@@ -5,7 +5,7 @@ export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 state=/var/lib/labforge-0204
 station=lf0204-nacht
 fail() { printf 'Technischer Prueffehler: %s\n' "$*" >&2; exit 1; }
-[[ -f "$state/ready" && $(<"$state/ready") == '0204-v1.0-rc3' ]] || fail 'Uebungsnetz nicht vorbereitet.'
+[[ -f "$state/ready" && $(<"$state/ready") == '0204-v1.0-rc5' ]] || fail 'Uebungsnetz nicht vorbereitet.'
 [[ -e "/run/netns/$station" && -e /run/netns/lf0204-hafen && -x "$state/relay-curl" ]] || fail 'Netzwerkumgebung oder Client-Wechsel fehlt.'
 if [[ $EUID -ne 0 ]]; then
   [[ $(id -un) == telegrafist ]] || fail 'Falscher Pruefbenutzer.'

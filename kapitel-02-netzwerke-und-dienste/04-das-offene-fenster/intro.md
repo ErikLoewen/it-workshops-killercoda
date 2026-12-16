@@ -1,5 +1,7 @@
 # Das offene Fenster
 
+![Historische Telegraphenstation bei Nacht mit Blick auf den nebligen Hafen.](./assets/0204-01-offenes-fenster.webp)
+
 Der Papierstreifen liegt noch immer neben dem Empfänger.
 
 ```text
@@ -9,6 +11,8 @@ VOM HAFENRELAIS AUS.
 ```
 
 Draußen steht der Nebel so hoch zwischen den Häusern, dass selbst die Lichter des Dachrelais kaum noch zu erkennen sind. Du öffnest das Fenster einen Spalt. Kalte Luft dringt herein.
+
+![Eine Hand öffnet das Fenster zum nebligen Industriehafen.](./assets/0204-08-blick-aus-dem-fenster.webp)
 
 Im Dienstprotokoll der Nachtstation steht der Befund deiner letzten Untersuchung: Der TCP-Empfänger auf Port 4272 lauschte auf 127.0.0.1. Zu diesem Zeitpunkt bestand zu ihm keine aufgebaute TCP-Verbindung.
 
@@ -33,6 +37,6 @@ Am Ende kannst du:
 
 Ein laufender Dienst ist noch lange kein erreichbarer Dienst. Das wirst du später auch bei Docker benötigen.
 
-**Zeit:** ca. 30 Minuten. Warte auf `Nachtstation bereit` im Terminal und den Prompt des Kontos `telegrafist`. Die Vorbereitung läuft im Hintergrund. Fahre erst fort, wenn der Teilnehmerprompt zu sehen ist, nicht am Root-Prompt. Verwende für die gesamte Übung nur Tab 1; Server laufen im Hintergrund und schreiben in Logdateien. Es gibt nur eine Sitzung, deren Übungsnetz neu eingerichtet wird. Du brauchst keine Dateien aus früheren Workshops.
+**Zeit:** ca. 30 Minuten. Sobald im Terminal `Nachtstation bereit` erscheint, kannst du beginnen.
 
 Ändere keine Netzwerkeinstellungen und lass Leitung Zwei unverändert. Starte ausschließlich die in den Aufgaben beschriebenen HTTP-Dienste. Wenn die Vorbereitung ausdrücklich fehlschlägt, starte eine frische Sitzung; bei erneutem Fehler melde dich bei der Kursleitung.

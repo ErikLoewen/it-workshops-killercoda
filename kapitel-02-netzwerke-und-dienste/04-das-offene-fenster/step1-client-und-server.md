@@ -43,6 +43,8 @@ dach0 hat die Adresse 10.26.1.10/24. Linux wählt das Dachrelais 10.26.1.1 als n
 
 Ein **Server** stellt eine Funktion bereit, zum Beispiel den Abruf einer Datei. Ein **Client** verwendet diese Funktion, indem er eine Anfrage sendet. Der Server verarbeitet die Anfrage und liefert gegebenenfalls eine Antwort.
 
+![Ein Client sendet eine Anfrage an den Server, der eine Antwort zurücksendet.](./assets/0204-02-client-und-server.webp)
+
 ```text
 Client              Server
    | ---- Anfrage ----> |
