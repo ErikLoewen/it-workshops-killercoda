@@ -39,12 +39,13 @@ der acht Szenarien wird in der
 
 ## Kapitel 02 – Netzwerke und Dienste
 
-Die ersten drei Szenarien sind als Release Candidates eingebunden. Die praktische
+Die ersten vier Szenarien sind als Release Candidates eingebunden. Die praktische
 Killercoda-Abnahme steht noch aus:
 
 1. [**02.01 – Das Rufzeichen der Nachtstation**](kapitel-02-netzwerke-und-dienste/01-rufzeichen-der-nachtstation/) – IPv4-Adressen und Loopback untersuchen
 2. [**02.02 – Der Weg über die Dächer**](kapitel-02-netzwerke-und-dienste/02-weg-ueber-die-daecher/) – Netzwerkwege und Erreichbarkeit prüfen
 3. [**02.03 – Wer lauscht auf Leitung Zwei?**](kapitel-02-netzwerke-und-dienste/03-wer-lauscht-auf-leitung-zwei/) – Dienste, Ports und Prozesse zuordnen sowie TCP-Verbindungszustände unterscheiden
+4. [**02.04 – Das offene Fenster**](kapitel-02-netzwerke-und-dienste/04-das-offene-fenster/) – einen HTTP-Dienst bereitstellen, Bind-Adressen vergleichen und Erreichbarkeit prüfen
 
 Versionen und offene Arbeiten stehen in der
 [Kapitelübersicht](kapitel-02-netzwerke-und-dienste/README.md).
@@ -74,7 +75,8 @@ validieren die Ergebnisse.
     ├── structure.json
     ├── 01-rufzeichen-der-nachtstation/
     ├── 02-weg-ueber-die-daecher/
-    └── 03-wer-lauscht-auf-leitung-zwei/
+    ├── 03-wer-lauscht-auf-leitung-zwei/
+    └── 04-das-offene-fenster/
 ```
 
 > **Status: Kapitel 01 abgeschlossen**

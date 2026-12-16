@@ -1,0 +1,16 @@
+{
+  "title": "02.04 – Das offene Fenster",
+  "description": "Stelle einen HTTP-Dienst bereit, vergleiche Bind-Adressen und prüfe seine Erreichbarkeit aus der Nachtstation und dem Hafenrelais.",
+  "details": {
+    "intro": {"text": "intro.md", "foreground": "setup.sh"},
+    "steps": [
+      {"title": "Wer fragt, wer antwortet?", "text": "step1-client-und-server.md"},
+      {"title": "Ein Dienst für die Nachtstation", "text": "step2-http-dienst.md"},
+      {"title": "Der Blick vom Hafenrelais", "text": "step3-erreichbarkeit.md"},
+      {"title": "Das offene Fenster", "text": "step4-bind-adressen.md"},
+      {"title": "Die Freigabe", "text": "challenge.md", "verify": "verify.sh"}
+    ],
+    "finish": {"text": "finish.md"}
+  },
+  "backend": {"imageid": "ubuntu"}
+}

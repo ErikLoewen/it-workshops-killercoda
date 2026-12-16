@@ -1,0 +1,57 @@
+# Prüfbericht – v1.0-rc1
+
+Datum: 16.12.2026. Implementierungsentwurf, keine Produktionsfreigabe.
+
+## Tatsächlich durchgeführt
+
+Umgebung: Linux-Scratch-Executor, unprivilegiertes Konto agent (UID 1000), Bash, Python, curl, iproute2.
+
+- 60 automatisierte Python-Tests erfolgreich, darunter 36 Verifier-/Parser-Fixture-Prüfungen, 10 Helper-/Argument- und Shell-Tests, 5 echte HTTP-Prozess-/curl-Loopback-Tests, 1 echter Bash-PTY-/Job-Control-Test und 8 Paketvalidator-Regressionstests.
+- Die HTTP-Tests verwenden ausschließlich flüchtige Ports an 127.0.0.1 und 127.0.0.2 und führen das reale Python-HTTP-Modul sowie curl aus. Sie prüfen echte inhaltsgleiche Antworten, falsche Ressource (HTTP 404), falschen Inhalt, adressspezifische Verbindungsverweigerung und wiederholte Antwort.
+- Ein echtes lokales interaktives Bash-Terminal (PTY) startet den temporären Loopback-Server im Hintergrund, prüft die HTTP-Antwort, holt ihn mit fg zurück in den Vordergrund und beendet ihn mit Strg+C. Anschließend wird die Verbindungsverweigerung nachgewiesen. Das ist kein Killercoda-UI-Test. Eine erste Gesamtausführung traf eine Timing-Lücke im PTY-Test (Ctrl+C vor dem tatsächlichen Wechsel der Vordergrund-Prozessgruppe). Der Test wartet jetzt auf den bestätigten TTY-Prozessgruppenwechsel; fünf Wiederholungen und die abschließende Gesamtausführung bestanden. Teilnehmeranleitung: nach fg die Vordergrundausgabe abwarten, dann Strg+C.
+- Paketvalidator: positiver bildloser Modus; Negativtests für fehlendes ./, fehlende Bilddatei, leeren Alt-Text, syntaktisch defekte Bildreferenz, unreferenzierte Datei, ungültigen WebP-Header und fehlenden Schritt. Keine Bilddateien erzeugt; ausschließlich temporäre Testdaten ohne Bildinhalt.
+- Der Argumentparser des tatsächlich eingebetteten Relay-Helfers wird direkt ausgeführt. Zusätzliche Argumente, Optionen und falsche URLs werden abgelehnt. sudoers-Regeltext, nicht die tatsächliche Root-Policy, wird lokal geprüft.
+- Der in setup.sh eingebettete rohe TCP-Empfängercode entspricht bytegenau dem aus 02.03 RC3; gestartet wird nur die Rolle leitung-zwei.py.
+- Netlink-Probe (ip address und unshare): Cannot open netlink socket: Operation not permitted. Keine vollständige Namespace-Erstellung, kein Setup als Root, kein sudo-/visudo-Live-Test und keine geroutete HTTP-Verbindung durchgeführt. Auf dem lokalen Executor ist sudo nicht installiert.
+
+Paketstruktur, JSON, Rechte, Dateireferenzen, Markdown, Bash-/Python-Syntax, Shell- und Python-Testcode erfolgreich geprüft. Setup als Nicht-root und Verify ohne vorbereitetes Lab verweigern die Ausführung mit konkretem Fehler, Status 1. Keine Repository-Dateien geändert, keine Bilder generiert.
+
+## Noch offen
+
+- Praktische FREE-Sitzung mit drei Namespaces, Rückroute und tatsächlichem Client-Quellkontext.
+- visudo, sudoers-Policy, root-eigener Helper, Rechte, unprivilegierte Ausführung, positiver und negativer Zugriff auf beiden Ports.
+- Alle drei Bindungen im realen Lab (insbesondere 0.0.0.0), tatsächliches ss -p, Teilnehmer-Terminal, Job-Control, Reconnect, CHECK sowie Reset.
+- 30-minütiges Zeitbudget im Pilot, tatsächliche Lernwirkung nicht gemessen.
+- Illustrationen erst nach RC1-Stabilisierung generieren und in der Killercoda-Oberfläche prüfen.
+
+## Repository-Integration am 16.12.2026
+
+Auf Benutzerauftrag als viertes Szenario in Kapitel 02 eingebunden.
+Kapitelstruktur sowie Repository- und Kapitelübersicht wurden ergänzt.
+Die vorhandenen Szenarien bleiben unverändert.
+
+Der leere Ordner `assets/` wird durch `assets/.gitkeep` in Git erhalten.
+Der Paketvalidator ignoriert diese Verwaltungsdatei bei der Bildprüfung,
+damit der bildlose RC1-Modus auch nach einem frischen Checkout funktioniert.
+
+Erneut durchgeführt:
+
+- Paketvalidator mit 60/60 erfolgreichen Tests, einschließlich echter
+  HTTP-Loopback-Anfragen und Bash-PTY-Jobsteuerung.
+- Gültige JSON-Strukturen und vorhandene Kapitel-/Szenarioreferenzen.
+- Bytevergleich des eingebetteten Leitung-Zwei-Dienstcodes mit 02.03 RC3.
+- `git diff --check`.
+- Didaktische Sichtprüfung: Vorwissen aus 02.03 wird abgerufen,
+  Bind-Adressen werden mit Vorhersage und kontrollierten Änderungen verglichen.
+  Die Challenge überträgt die geübten Schritte auf Port 4281.
+- Primärquellen erneut geprüft: Python dokumentiert `--bind`, `--directory`
+  und die Beschränkung von `http.server` auf Testzwecke. Das sudoers-Handbuch
+  bestätigt exakte Argumentvorgaben und das Escaping von Doppelpunkten.
+  - https://docs.python.org/3/library/http.server.html
+  - https://man7.org/linux/man-pages/man5/sudoers.5.html
+  - Killercoda-Struktur und Ubuntu-Backend entsprechen der in dieser
+    Integrationsserie geprüften Dokumentation: https://killercoda.com/creators
+
+Das vollständige Setup wurde auf dem Entwicklungsrechner nicht ausgeführt.
+Die praktische Killercoda-Abnahme einschließlich sudo-/Namespace-Prüfung,
+Reconnect und Zeitmessung sowie die Illustrationen bleiben offen.
