@@ -1,0 +1,16 @@
+{
+  "title": "02.02 – Der Weg über die Dächer",
+  "description": "Untersuche IPv4-Subnetze, Gateways, Routen und Erreichbarkeit auf dem Weg zum Hafenrelais.",
+  "details": {
+    "intro": {"text": "intro.md", "foreground": "setup.sh"},
+    "steps": [
+      {"title": "Die eigene Station", "text": "step1-subnetz.md"},
+      {"title": "Der Leitungsplan", "text": "step2-routing.md"},
+      {"title": "Wohin geht die Nachricht?", "text": "step3-routenauswahl.md"},
+      {"title": "Antwort vom Dachrelais", "text": "step4-ping.md"},
+      {"title": "Die Verbindung zum Hafen", "text": "challenge.md", "verify": "verify.sh"}
+    ],
+    "finish": {"text": "finish.md"}
+  },
+  "backend": {"imageid": "ubuntu"}
+}
