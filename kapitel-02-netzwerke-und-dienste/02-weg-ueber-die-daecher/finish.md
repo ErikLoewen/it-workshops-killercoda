@@ -1,27 +1,25 @@
 # Leitung geprüft
 
-Moin, das sieht ordentlich aus.
-
-Du hast deine Netzwerkumgebung untersucht, unterschiedliche IPv4-Subnetze erkannt, die Routenauswahl geprüft und echte ICMP-Echo-Anfragen gesendet. Der CHECK bestätigt die dokumentierten technischen Befunde, nicht deine selbstständige Vorgehensweise.
+Die Netzwerkuntersuchung ist abgeschlossen. Du hast gelernt, wie Linux zwischen direkt erreichbaren Zielen und Zielen in anderen Netzwerken unterscheidet. Außerdem hast du den gewählten Weg und die tatsächlichen Antworten getrennt untersucht.
 
 ## Was ist hängen geblieben?
 
 Beantworte die Fragen zuerst aus dem Gedächtnis.
 
-1. Welcher Befehl zeigt die IPv4-Routingtabelle?
-2. Was unterscheidet die Zieladresse vom nächsten Hop?
-3. Du kannst eine Route ermitteln, erhältst aber keine Ping-Antwort. Muss die Zielstation ausgeschaltet sein?
+1. Warum benötigt die Nachtstation das Dachrelais, um das Hafenrelais zu erreichen?
+2. Welcher Befehl zeigt Linux' gewählten Weg zu einer bestimmten IP-Adresse?
+3. Was weißt du, wenn eine Route vorhanden ist, aber ein Ping keine Antwort liefert?
 
 <details>
 <summary>Antworten zur Selbstkontrolle</summary>
 
-1. ip route.
-2. Die Zieladresse bezeichnet das beabsichtigte Ziel des IP-Pakets; der nächste Hop ist die Adresse des Routers, an den das Paket in diesem Schritt zur Weiterleitung übergeben wird.
-3. Nein. Eine Route ist noch kein Beweis erfolgreicher Übertragung. In unserem Lab ist die Kontrolladresse absichtlich nicht belegt; in anderen Netzen können zum Beispiel ICMP-Filter oder fehlende Rückrouten eine Antwort verhindern.
+1. Das Hafenrelais liegt in einem anderen Subnetz. Das Dachrelais verbindet beide Netze und leitet die Pakete weiter.
+2. `ip route get`, gefolgt von der Zieladresse.
+3. Linux kennt einen vorgesehenen Weg, aber im Test kam keine Echo-Antwort zurück. Das beweist keinen ausgeschalteten Rechner. Die Kontrolladresse in diesem Lab ist absichtlich nicht belegt.
 
 </details>
 
-Du kannst die gleiche Denkweise später bei Containern verwenden: Zuerst klären, welche Netzwerkumgebung ein Programm verwendet. Dann den Weg und die tatsächliche Kommunikation prüfen.
+Auch bei Docker-Containern wirst du später zwischen dem vorgesehenen Netzwerkweg und einer tatsächlich funktionierenden Verbindung unterscheiden müssen.
 
 ---
 
@@ -39,5 +37,7 @@ BITTE LASSEN SIE LEITUNG ZWEI GEOEFFNET.
 Dein Blick wandert zum Umschalter.
 
 Leitung Zwei ist bereits geöffnet.
+
+![Zwei mechanische Schalter am Telegraphenpult; am zweiten leuchtet die grüne Kontrolllampe.](./assets/0202-08-leitung-zwei.webp)
 
 **Fortsetzung: 02.03 – Wer lauscht auf Leitung Zwei?**

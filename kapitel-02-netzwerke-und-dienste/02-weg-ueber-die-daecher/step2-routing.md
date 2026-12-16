@@ -1,56 +1,78 @@
 # Der Leitungsplan
 
-Die Nachtstation ist mit dem Dachrelais verbunden. Das Dachrelais besitzt einen Anschluss an ein zweites Netz, in dem das Hafenrelais liegt.
+In der Geschichte ist ein **Relais** eine Zwischenstation, die Nachrichten weiterleitet. Das Hafenrelais ist unser Prüfziel. Das Dachrelais übernimmt im Linux-Übungsnetz eine besondere Aufgabe: Es verbindet zwei getrennte Netzwerke.
 
-Ein **Router** leitet IP-Pakete zwischen Netzwerken weiter. Als **Gateway** dient hier die Adresse des Routers, an die die Nachtstation Pakete für Ziele außerhalb ihres direkt verbundenen Netzes übergibt.
+```text
+       Netzwerk 10.26.1.0/24
+       Nachtstation: 10.26.1.10
+            | dach0
+            |
+       +----+-----------------+
+       | Dachrelais (Router)  |
+       | oben:  10.26.1.1     |
+       | unten: 10.26.2.1     |
+       +----+-----------------+
+            |
+       Hafenrelais: 10.26.2.20
+       Netzwerk 10.26.2.0/24
+```
 
-## Neuer Befehl: ip route
+Ein **Router** ist ein Gerät oder System, das Daten zwischen unterschiedlichen Netzwerken weiterleitet. Das Dachrelais hat deshalb in jedem der beiden Netze eine eigene IP-Adresse.
+
+Ein **Gateway** ist hier die Gegenstelle, über die du ein anderes Netzwerk erreichen kannst. Für die Nachtstation ist das die ihr zugewandte Adresse des Dachrelais, `10.26.1.1`.
+
+Daten werden im Netzwerk in kleinen Einheiten, den **Paketen**, übertragen. Linux verwendet eine **Route**, also eine Regel, um zu entscheiden, wohin es ein Paket schickt. Alle diese Regeln stehen in der **Routingtabelle**.
+
+![Das Dachrelais verbindet zwei Subnetze. Links die Nachtstation 10.26.1.10 über dach0 mit dem Gateway 10.26.1.1, rechts der Routeranschluss 10.26.2.1 mit dem Hafenrelais 10.26.2.20.](./assets/0202-04-router-und-gateway.webp)
+
+## Den Weg nachschlagen
+
+Mit diesem Befehl zeigst du die Routingtabelle an. Er verändert nichts:
 
 `ip route`{{exec}}
 
-Linux zeigt seine IPv4-Routingtabelle. Der Befehl in dieser Form verändert keine Einstellungen.
-
-Eine gekürzte Ausgabe aus der vorgesehenen Lab-Topologie:
+Eine typische, gekürzte Ausgabe sieht so aus:
 
 ```text
 default via 10.26.1.1 dev dach0
 10.26.1.0/24 dev dach0 proto kernel scope link src 10.26.1.10
 ```
 
-| Bestandteil | Bedeutung |
-|---|---|
-| 10.26.1.0/24 | Zielnetz der direkt verbundenen Route |
-| default | Ausweichroute, wenn keine spezifischere passende Route existiert |
-| via 10.26.1.1 | Adresse des nächsten Gateways |
-| dev dach0 | Ausgangsschnittstelle |
-| src 10.26.1.10 | Bevorzugte Quelladresse dieser Route |
+So liest du die beiden Zeilen:
 
-Der Rechner sendet Pakete für direkt verbundene Ziele über die zugehörige Schnittstelle, ohne sie erst an ein Gateway weiterzugeben. Für andere Ziele verwendet er in diesem Lab die Standardroute. Ein Gateway ist nicht automatisch ein Zugang zum Internet.
+- `default via 10.26.1.1`: Der Standardweg führt über das Dachrelais, wenn keine passendere Route vorhanden ist. Das ist unsere **Standardroute**.
+- `10.26.1.0/24 dev dach0`: Dieses Netzwerk ist direkt über den Anschluss `dach0` erreichbar, ohne einen Router zur Weiterleitung zu benötigen.
+
+Merke dir zunächst `via` (über welches Gateway?) und `dev` (über welchen Netzwerkanschluss?). Die übrigen Angaben brauchst du hier noch nicht. Ein Gateway kann Netze verbinden, ohne Zugang zum Internet zu haben.
 
 ## Dein Auftrag
 
-Führe den Befehl erneut selbst aus. Ermittle anhand der tatsächlichen Ausgabe das direkt verbundene Netz, die Ausgangsschnittstelle und die Standard-Gateway-Adresse.
+Führe `ip route` selbst aus und finde in deiner Ausgabe:
 
-Überlege: Muss ein Paket mit dem Ziel 10.26.1.1 zuerst über einen zusätzlichen Router weitergeleitet werden?
+1. Das direkt verbundene Netzwerk.
+2. Den Namen des Anschlusses, über den Linux Daten dorthin sendet.
+3. Die Adresse des Standard-Gateways.
+
+Überlege: Braucht die Nachtstation einen weiteren Router, um das Dachrelais selbst unter `10.26.1.1` zu erreichen?
 
 <details>
-<summary>Hinweis 1 – Welche Route?</summary>
+<summary>Hinweis 1 – Welche Adresse gehört wohin?</summary>
 
-Vergleiche das Ziel mit dem direkt verbundenen Netz.
+Vergleiche die ersten drei Zahlen des Ziels mit dem eigenen /24-Netz.
 
 </details>
 
 <details>
-<summary>Hinweis 2 – Was steht in der Routingtabelle?</summary>
+<summary>Hinweis 2 – Welcher Befehl?</summary>
 
-Die Zeile mit default nennt das Gateway. Die Zeile ohne via zum direkt verbundenen Netz nennt das Interface.
+Zeige die Routingtabelle mit `ip route` an.
 
 </details>
 
 <details>
-<summary>Hinweis 3 – Ausgabestelle</summary>
+<summary>Hinweis 3 – Welche Wörter sind wichtig?</summary>
 
-Suche hinter via die Gateway-Adresse und hinter dev den Schnittstellennamen.
+`default via` zeigt den Standardweg; `dev` nennt den Anschluss.
 
 </details>
 
@@ -61,6 +83,6 @@ Suche hinter via die Gateway-Adresse und hinter dev den Schnittstellennamen.
 ip route
 ```
 
-Das direkt verbundene Netz ist 10.26.1.0/24, die Schnittstelle dach0 und das Standard-Gateway 10.26.1.1. Das Gateway liegt selbst im direkt verbundenen Netz. Für ein Paket an seine eigene Adresse ist kein weiterer Router als nächster Hop notwendig.
+Dein direkt verbundenes Netz ist `10.26.1.0/24`, dein Anschluss `dach0`. Das Standard-Gateway hat die Adresse `10.26.1.1`. Es liegt selbst im selben Subnetz wie die Nachtstation. Für die Kommunikation mit dieser Adresse ist daher kein weiterer Router zur Weiterleitung nötig.
 
 </details>

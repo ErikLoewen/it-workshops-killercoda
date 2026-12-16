@@ -2,21 +2,25 @@
 
 Der Leitungsplan sieht ordentlich aus. Aber Papier ist geduldig.
 
-## Neuer Befehl: ping
+![Oben: Echo-Anfrage und zurückkehrende Echo-Antwort. Unten: gesendete Anfrage ohne empfangene Echo-Antwort; die Ursache bleibt offen.](./assets/0202-06-ping-anfrage-und-antwort.webp)
 
-Mit ping sendest du eine ICMP-Echo-Anfrage an eine Zieladresse. Wenn dort eine Echo-Antwort zurückkommt, weißt du, dass dieser Test erfolgreich war.
+## Eine Antwort anfordern
+
+Der Befehl `ping` sendet kleine Testpakete an eine IP-Adresse und wartet auf Antworten. Diese Art von Anfrage heißt **ICMP-Echo-Anfrage**. ICMP ist ein Netzwerkprotokoll, das unter anderem solche Tests ermöglicht. Wir müssen seinen Aufbau heute nicht kennen.
+
+Teste zunächst, ob das Dachrelais antwortet:
 
 `ping -n -c 3 -W 1 10.26.1.1`{{exec}}
 
 | Option | Bedeutung |
 |---|---|
-| -n | Numerische Ausgabe, keine Namensauflösung |
-| -c 3 | Drei Anfragen senden |
-| -W 1 | Bei ausbleibender Antwort begrenzt auf eine Sekunde warten |
+| `-n` | Adressen als Zahlen anzeigen |
+| `-c 3` | Genau drei Anfragen senden |
+| `-W 1` | Die Wartezeit auf eine Antwort begrenzen (bei fehlender Antwort hier auf eine Sekunde) |
 
-Ohne eine Begrenzung läuft ping üblicherweise weiter. Du kannst einen laufenden Befehl wie gewohnt mit Strg+C beenden.
+Bei späteren Tests kannst du dieselben Optionen beibehalten und nur das Ziel ändern. Einen laufenden Ping kannst du mit Strg+C beenden.
 
-Beispiel einer gekürzten Erfolgsausgabe:
+## Die Antwort lesen
 
 ```text
 64 bytes from 10.26.1.1: icmp_seq=1 ttl=64 time=0.052 ms
@@ -24,30 +28,36 @@ Beispiel einer gekürzten Erfolgsausgabe:
 3 packets transmitted, 3 received, 0% packet loss
 ```
 
-Die Antwortzeit enthält Hin- und Rückweg. Der Paketverlust bezeichnet den Anteil gesendeter Anfragen, für die keine Echo-Antwort eingegangen ist. Die konkreten Zeitwerte können abweichen.
+Uns interessiert zunächst vor allem die letzte Zeile:
+
+- `3 packets transmitted`: Drei Anfragen wurden gesendet.
+- `3 received`: Drei Echo-Antworten wurden empfangen.
+- `0% packet loss`: Keine Anfrage blieb unbeantwortet.
+
+Die gemessenen Antwortzeiten und weitere Angaben können sich unterscheiden. Für unsere Prüfung reicht mindestens eine Echo-Antwort.
 
 ## Dein Auftrag
 
-Teste jetzt selbstständig die Adresse 10.26.2.20 des Hafenrelais mit drei Anfragen. Vergleiche die Routingausgabe aus Schritt 3 mit dem neuen Befund. Notiere dir, ob eine Echo-Antwort empfangen wurde.
+Prüfe nun selbst, ob das Hafenrelais unter `10.26.2.20` antwortet. Sende genau drei Testanfragen. Wie viele Echo-Antworten kommen zurück?
 
 <details>
-<summary>Hinweis 1 – Welcher Test?</summary>
+<summary>Hinweis 1 – Was wird diesmal geprüft?</summary>
 
-Wir brauchen diesmal einen tatsächlichen Netzwerktest, nicht nur den ausgewählten Weg.
+Nicht nur der ausgewählte Weg, sondern ob auch eine Antwort von der Zieladresse zurückkommt.
 
 </details>
 
 <details>
 <summary>Hinweis 2 – Werkzeug</summary>
 
-Verwende ping mit einer begrenzten Anzahl von Anfragen.
+Verwende `ping` und begrenze die Anzahl der Anfragen.
 
 </details>
 
 <details>
 <summary>Hinweis 3 – Struktur</summary>
 
-Nutze die Optionen des Beispiels und ersetze die Zieladresse.
+Übernimm die Optionen aus dem ersten Test und ersetze die IP-Adresse.
 
 </details>
 
@@ -58,14 +68,14 @@ Nutze die Optionen des Beispiels und ersetze die Zieladresse.
 ping -n -c 3 -W 1 10.26.2.20
 ```
 
-Mindestens eine Echo-Antwort sollte vom Hafenrelais zurückkommen. Damit ist die ICMP-Kommunikation zu dieser Adresse im Test nachgewiesen. Das ist mehr als die Routenauswahl, beweist aber noch nicht, dass dort ein bestimmter Dienst läuft.
+Das Hafenrelais sollte mindestens eine Echo-Antwort liefern. Eine Zahl größer als null bei `received` bedeutet hier, dass eine Antwort zurückgekommen ist.
 
 </details>
 
 ## Wenn keine Antwort kommt
 
-Mögliche Gründe sind eine nicht belegte Adresse, ein Leitungsproblem, eine fehlende Rückroute oder gefilterte ICMP-Pakete. Auch eine Fehlermeldung eines Routers ist noch keine Echo-Antwort der Zieladresse.
+Bei `0 received` ist keine Echo-Antwort eingetroffen. Auch eine Fehlermeldung wie `Destination Host Unreachable` ist keine Echo-Antwort vom Ziel.
 
-Du darfst also nicht allein aus einem erfolglosen Ping schließen, dass die Gegenstation ausgeschaltet ist. Und ein erfolgreicher Ping verrät dir nicht, wer eine Nachricht verfasst hat.
+Vielleicht ist die Adresse unbenutzt, vielleicht ist der Weg unterbrochen oder das Ziel erlaubt keine Ping-Antworten. Daraus allein können wir nicht ableiten, dass ein Computer ausgeschaltet ist. Und selbst ein erfolgreicher Ping verrät uns nicht, ob dort eine bestimmte Anwendung läuft.
 
-Sollte das vorbereitete Hafenrelais hier dauerhaft nicht antworten, obwohl du die korrekte Adresse verwendest, ist das ein möglicher Setup-Fehler. Prüfe einmal erneut; ändere keine Routen.
+Das vorbereitete Hafenrelais unter `10.26.2.20` sollte antworten. Falls nicht, prüfe die Adresse und wiederhole den Test einmal. Bleibt die Antwort aus, kann ein Fehler in der Lab-Vorbereitung vorliegen. Verändere keine Netzwerkeinstellungen.

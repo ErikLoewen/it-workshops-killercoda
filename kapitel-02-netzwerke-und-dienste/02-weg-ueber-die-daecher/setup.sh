@@ -76,7 +76,7 @@ enter_lab() {
   exec ip netns exec "$station" runuser -u "$lab_user" -- env HOME="$lab_home" LABFORGE_NOTICE="$1" /bin/bash --rcfile "$lab_home/.labforge-bashrc" -i
 }
 if [[ -f "$state/ready" ]]; then
-  [[ $(<"$state/ready") == '0202-v1.0-rc1' ]] || fail 'Andere Setup-Version vorhanden. Starte eine frische Sitzung.'
+  [[ $(<"$state/ready") == '0202-v1.0-rc3' ]] || fail 'Andere Setup-Version vorhanden. Starte eine frische Sitzung.'
   check_ready || fail 'Vorbereitetes Uebungsnetz ist nicht mehr funktionsbereit. Starte eine frische Sitzung.'
   enter_lab 'Nachtstation bereit - bestehende Arbeitsunterlagen bleiben erhalten.'
 fi
@@ -140,8 +140,9 @@ cat > "$workdir/leitungsplan.txt" <<'TEXT'
 NACHTSTATION - LEITUNGSPLAN
 
 Nachtstation: Anschluss an das Dachrelais.
-Dachrelais: Router zwischen zwei Uebungsnetzen.
-Hafenrelais: erste Pruefadresse 10.26.2.20.
+Relais: Zwischenstation, die Nachrichten weiterleitet.
+Das Dachrelais verbindet als Router zwei Uebungsnetze.
+Hafenrelais: Gegenstation, erste Pruefadresse 10.26.2.20.
 Die zweite Pruefadresse des Hafenrelais und eine Kontrolladresse
 stehen im abschliessenden Arbeitsauftrag.
 
@@ -168,7 +169,7 @@ PS1='\u@\h:\w\$ '
 if [[ -t 1 ]]; then
   clear 2>/dev/null || printf '\033[H\033[2J\033[3J'
 fi
-printf '%s\n' "${LABFORGE_NOTICE:-Nachtstation bereit - Moin, telegrafist.}"
+printf '%s\n' "${LABFORGE_NOTICE:-Nachtstation bereit.}"
 unset LABFORGE_NOTICE
 printf 'Du arbeitest im abgeschlossenen Uebungsnetz.\n'
 BASHRC
@@ -178,8 +179,8 @@ chmod 0644 "$lab_home/.labforge-bashrc"
 lab_as_user test -w "$workdir/verbindungsprotokoll.txt" || fail 'Protokoll nicht beschreibbar.'
 check_ready || fail 'Netzwerk-Vorpruefung fehlgeschlagen (Namespace, Route oder ICMP).'
 ready_tmp=$(mktemp "$state/.ready.XXXXXX")
-printf '0202-v1.0-rc1\n' >"$ready_tmp"
+printf '0202-v1.0-rc3\n' >"$ready_tmp"
 chmod 0644 "$ready_tmp"
 mv -f -- "$ready_tmp" "$state/ready"
 trap - EXIT ERR
-enter_lab 'Nachtstation bereit - Moin, telegrafist.'
+enter_lab 'Nachtstation bereit.'

@@ -1,18 +1,18 @@
 # Trainerleitfaden – 02.02
 
-Stand: 16.12.2026 | Implementierungsentwurf v1.0-rc1 | FREE-Praxistest und Illustration ausstehend.
+Stand: 16.12.2026 | Implementierungsentwurf v1.0-rc3 | Illustrationen integriert, FREE-Praxistest ausstehend.
 
 ## Anschluss und Zeit
 
 Vorausgesetzt: Kapitel 01 (Terminal, Dateien, Texteditor, Rechte), 02.01 (hostname, ip address, IPv4, Loopback).
-Nicht vorausgesetzt: sudo, ip netns, Router-Konfiguration, DNS, HTTP, Docker. Setup stellt die Netzwerktopologie bereit. Die Teilnehmer bleiben unprivilegiert. Der angezeigte Hostname der VM darf variieren; die Rolle Nachtstation bezeichnet hier den isolierten Netzwerkkontext.
+Nicht vorausgesetzt: Netzwerkkenntnisse über 02.01 hinaus (insbesondere Subnetz, Relais, Router, Gateway, Route, Hop und ICMP), sudo, ip netns, Router-Konfiguration, DNS, HTTP, Docker. Setup stellt die Netzwerktopologie bereit. Die Teilnehmer bleiben unprivilegiert. Der angezeigte Hostname der VM darf variieren; die Rolle Nachtstation bezeichnet hier den isolierten Netzwerkkontext.
 
 | Phase | Min. | Lernhandlung |
 |---|---:|---|
 | Intro und Setup | 2 | Leitungsauftrag erfassen |
-| 1 Subnetz | 4 | Vorwissen abrufen, /24 vergleichen, Vermutung |
-| 2 Routing | 5 | Routingtabelle lesen, Gateway erkennen |
-| 3 Routenauswahl | 5 | Vorhersage, konkretes Ziel vergleichen |
+| 1 Subnetz | 5 | Vorwissen abrufen, Netzwerk und /24 verstehen, Vermutung |
+| 2 Routing | 5 | Leitungsplan lesen, Router/Gateway unterscheiden, Routingtabelle lesen |
+| 3 Routenauswahl | 4 | Vorhersage, konkretes Ziel vergleichen |
 | 4 Ping | 5 | Echten ICMP-Test anwenden und interpretieren |
 | 5 Challenge | 6 | Selbstständige Transferanwendung |
 | CHECK und Finish | 3 | Dokumentation prüfen, Abruf und Reflexion |
@@ -48,6 +48,8 @@ Der CHECK prüft den Dokumentinhalt und die aktuelle Referenzsituation im Lab. E
 
 Retrieval Practice: ip address und vertraute Linux-Befehle zunächst ohne offene Befehlsfolge. Worked Examples: ip route, ip route get und ping mit kurzer Syntax und relevanten Ausgabestellen modellieren. Scaffolding/Fading: von direkter Demonstration zur selbstständigen Zielvariation. ICAP und Self-Explanation: Vorhersagen und kausale Erklärungen statt reinen Klickens. Formative Assessment: klare, erneute Prüfung mit feldspezifischem Feedback. Das Kontrastpaar 10.26.2.26 und 10.26.2.99 trennt Routenauswahl von beobachteter ICMP-Antwort. Die didaktische Wirkung ist noch nicht empirisch gemessen.
 
+Fachbegriffe werden vor der Verwendung in Aufgaben eingeführt und an den drei Stationen verankert. Textgrafik vor ip route, Kontrast von direkter Verbindung und Weiterleitung, Ausgabeanalyse zunächst nur via/dev; src folgt im Beispiel zu ip route get. Die Optionen von ping werden einmal erklärt und dann wiederverwendet. Begriffe wie Broadcast, Metrik, dynamische Routingprotokolle und ICMP-Paketaufbau bleiben ausgeklammert.
+
 Keine binären Subnetzberechnungen, ARP-Details, Traceroute, IPv6-Vertiefung oder Routing-Konfiguration als Pflichtstoff.
 
 ## Typische Missverständnisse
@@ -64,7 +66,7 @@ Keine binären Subnetzberechnungen, ARP-Details, Traceroute, IPv6-Vertiefung ode
 
 ## Story-Kontinuität
 
-Anschluss an Xebico-Meldung von 02.01; Morgan wird ohne ungewöhnliche persönliche Details eingeführt. Meldungen sind fiktionale Arbeitsanlässe, keine echte Chat-/Telegraphenverbindung. IP-Adressen bezeichnen Übungsrelais, nicht Xebico oder Morgans Identität. Keine Flag, kein Watcher. Keine neue Handlungsentwicklung außerhalb der vorgeschlagenen Nachrichten. Illustrationen werden in einer späteren Phase erzeugt.
+Anschluss an Xebico-Meldung von 02.01; Morgan wird ohne ungewöhnliche persönliche Details eingeführt. Meldungen sind fiktionale Arbeitsanlässe, keine echte Chat-/Telegraphenverbindung. IP-Adressen bezeichnen Übungsrelais, nicht Xebico oder Morgans Identität. Keine Flag, kein Watcher. Keine neue Handlungsentwicklung außerhalb der vorgeschlagenen Nachrichten. Vier narrative Illustrationen und vier fachliche Schaubilder sind eingebunden. Das Subnetz-Schaubild visualisiert nur die Adresszugehörigkeit; das Gateway-Schaubild erklärt die tatsächliche Topologie. Die Kontrastgrafik zur Route folgt der Vorhersageaufgabe.
 
 ## Quellen
 

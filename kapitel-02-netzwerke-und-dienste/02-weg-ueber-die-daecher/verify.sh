@@ -5,7 +5,7 @@ station=lf0202-nacht
 lab_user=telegrafist
 state=/var/lib/labforge-0202
 fail() { printf 'Technischer Prueffehler: %s\n' "$*" >&2; exit 1; }
-[[ -f "$state/ready" && $(<"$state/ready") == '0202-v1.0-rc1' ]] || fail 'Uebungsnetz nicht vorbereitet.'
+[[ -f "$state/ready" && $(<"$state/ready") == '0202-v1.0-rc3' ]] || fail 'Uebungsnetz nicht vorbereitet.'
 [[ -e "/run/netns/$station" ]] || fail 'Netzwerkumgebung fehlt.'
 # A platform CHECK may run independently as root, outside the learner shell.
 # Enter the same network namespace, then inspect the environment as learner.

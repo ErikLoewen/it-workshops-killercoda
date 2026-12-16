@@ -1,6 +1,6 @@
 # Testplan – 02.02
 
-Version v1.0-rc1. Keine Produktionsfreigabe ohne realen FREE-Praxistest und Projektentscheidung.
+Version v1.0-rc3. Keine Produktionsfreigabe ohne realen FREE-Praxistest und Projektentscheidung.
 
 ## 1. Lokale statische Prüfung und Unit-Tests
 
@@ -34,7 +34,7 @@ Im Szenarioordner ./validate-package.sh starten. Prüft index.json, Dateireferen
 1. Szenario zur Prüfung in den vorgesehenen Repository-/Creator-Testprozess einfügen, noch nicht in die öffentliche Kapitelstruktur aufnehmen. Zeitmessung mit Sitzungsbeginn starten.
 2. Start, Leerung des Terminals, ASCII-Arbeitsdateien, Begrüßung und unprivilegierte interaktive Bash prüfen. Prüfen, dass Terminal-Neuöffnung bzw. Reconnect den vorgesehenen Kontext erhält; falls nicht, Bedienhinweis oder technische Korrektur vor Freigabe.
 3. In der Teilnehmer-Shell whoami, pwd, ip address, ip route, beide Route-get-Fälle und alle Ping-Ziele prüfen. Ziel .99 darf keine Echo-Antwort liefern; ICMP-Fehlermeldungen des Gateways nicht als Zielantwort werten.
-4. Teilnehmerweg inklusive anklickbarer erster Befehle, restlicher selbstständiger Eingaben, Nano, Hilfen und Finish durchführen. Vergleich der tatsächlichen Ausgabe mit den Beispielen.
+4. Teilnehmerweg inklusive anklickbarer erster Befehle, restlicher selbstständiger Eingaben, Nano, Hilfen und Finish durchführen. Vergleich der tatsächlichen Ausgabe mit den Beispielen. Prüfen, ob Anfänger Netz, Subnetz, Relais, Router, Gateway, Route, nächsten Hop und Echo-Antwort allein aus den Teilnehmertexten erklären können. Textlichen Leitungsplan und alle acht WebP-Illustrationen auch bei schmaler Killercoda-Ansicht kontrollieren; relative Bildpfade, Lesbarkeit und Alt-Texte prüfen.
 5. CHECK mit leerer, teilweise und vollständig ausgefüllter Datei durchführen. Zusätzliche Negativfälle und alternative valide Lösung testen. Prüfen, dass CHECK aus dem richtigen Namespace liest und nicht die Datei verändert.
 6. Neuaufruf in derselben Umgebung sowie frische FREE-Sitzung überprüfen. Keine tatsächlichen externen Verbindungen aus dem isolierten Lab.
 7. Setup-Zeit, Lesezeit, Eingaben, Rückfragen, Korrekturen, CHECK und Abschluss erfassen. Zeiten aus Unit-Tests gelten nicht als Teilnehmerzeit.
@@ -52,4 +52,4 @@ Sicherheitsprüfung vor Freigabe: Nur in ausdrücklich entbehrlicher VM mit root
 
 ## 5. Freigabe
 
-Statische und funktionale Prüfung, echter FREE-Praxistest, Zeitmessung, Illustration, finaler Repository-Review und Projektfreigabe. Erst dann structure.json ergänzen. Kapitel 01 bleibt unverändert. Kein Beginn von 02.03.
+Statische und funktionale Prüfung, echter FREE-Praxistest, Zeitmessung, Prüfung der Bilddarstellung, finaler Repository-Review und Projektfreigabe. Erst dann structure.json ergänzen. Kapitel 01 bleibt unverändert. Kein Beginn von 02.03.

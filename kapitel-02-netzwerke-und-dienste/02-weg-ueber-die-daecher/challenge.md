@@ -1,56 +1,63 @@
 # Die Verbindung zum Hafen
 
-Morgan meldet sich wieder. Neben der bereits geprüften Adresse besitzt das Hafenrelais noch eine zweite Prüfadresse. Ob über den vorgesehenen Weg eine Antwort eintrifft, sollst du im Stationsprotokoll festhalten.
+![Eine kleine Backstein-Relaisstation am menschenleeren Hafen bei Nacht.](./assets/0202-07-hafenrelais-im-nebel.webp)
+
+Morgan meldet sich wieder. Neben der bereits geprüften Adresse besitzt das Hafenrelais eine zweite Prüfadresse. Du sollst den Weg dorthin und die Antwort im Verbindungsprotokoll festhalten. Eine weitere Adresse dient zum Vergleich.
 
 ## Deine Abschlussaufgabe
 
-Untersuche die **Prüfadresse 10.26.2.26**. Ermittle die ausgewählte Route zu dieser Adresse und erfasse den nächsten Hop, die verwendete Schnittstelle und die Quelladresse. Teste die Erreichbarkeit mit drei ICMP-Echo-Anfragen.
+Untersuche zwei Adressen:
 
-Vergleiche das Ergebnis mit der **Kontrolladresse 10.26.2.99**: Ermittle auch dafür die Route und führe einen begrenzten Ping-Test aus.
+- **Prüfadresse:** `10.26.2.26`
+- **Kontrolladresse:** `10.26.2.99`
 
-Lies das vorbereitete Verbindungsprotokoll in `~/nachtstation/verbindungsprotokoll.txt`. Ergänze oder korrigiere alle sieben Pflichtfelder.
+Ermittle für beide Adressen die von Linux ausgewählte Route. Führe für beide einen Ping mit genau drei Anfragen aus. Die Kontrolladresse hilft dir zu beurteilen, ob eine vorhandene Route allein schon ausreicht, um eine Antwort zu erhalten.
 
-| Feldname | Einzutragender Befund |
+Öffne die vorbereitete Datei `~/nachtstation/verbindungsprotokoll.txt`. Trage deine tatsächlichen Befunde in die sieben vorhandenen Felder ein.
+
+| Feldname | Was trägst du ein? |
 |---|---|
 | Zieladresse | Die Prüfadresse |
-| Ausgangsschnittstelle | Name der ausgewählten Schnittstelle für das Ziel |
-| Naechster Hop | Gateway-Adresse aus der ausgewählten Route |
-| IPv4-Quelladresse | Gewählte Quelladresse |
-| ICMP-Antwort | ja bei mindestens einer Echo-Antwort, sonst nein |
+| Ausgangsschnittstelle | Der Anschluss für die Prüfadresse (`dev`) |
+| Naechster Hop | Die Gateway-Adresse für die Prüfadresse (`via`) |
+| IPv4-Quelladresse | Die eigene IP für diesen Weg (`src`) |
+| ICMP-Antwort | `ja`, wenn die Prüfadresse mindestens einmal antwortet, sonst `nein` |
 | Kontrolladresse | Die Kontrolladresse |
-| ICMP-Kontrollantwort | ja bei mindestens einer Echo-Antwort, sonst nein |
+| ICMP-Kontrollantwort | `ja`, wenn die Kontrolladresse mindestens einmal antwortet, sonst `nein` |
 
-**Randbedingungen:** Adressen ohne Präfix, Schnittstellenname ohne Zusatz hinter @, Antworten ausschließlich ja oder nein. Jedes Feld steht genau einmal im Format Feldname: Wert. Nutze beliebigen Editor und beliebige Reihenfolge. Die Datei bleibt eine normale UTF-8-Textdatei (maximal 32 KiB). Ändere ausschließlich das Protokoll, nicht die Netzwerkeinstellungen.
+Lass die sieben Feldnamen unverändert. Schreibe jeweils genau einen Wert hinter den Doppelpunkt. Verwende IP-Adressen ohne `/24` oder anderes Präfix, Schnittstellennamen ohne Zusatz hinter `@` und bei den Antworten nur `ja` oder `nein`.
 
-Lies die gespeicherte Datei zur Kontrolle und klicke anschließend auf **CHECK**. Ist etwas falsch, korrigiere den Befund.
+Du kannst einen beliebigen Texteditor und eine beliebige Reihenfolge der Felder verwenden. Belasse die Datei als normale UTF-8-Textdatei (maximal 32 KiB). Ändere nur das Protokoll, nicht die Netzwerkeinstellungen.
+
+Lies die gespeicherte Datei zur Kontrolle und klicke dann auf **CHECK**. Ist etwas falsch, korrigiere den Befund.
 
 ## Hinweise
 
 <details>
-<summary>Hinweis 1 – Was soll ich unterscheiden?</summary>
+<summary>Hinweis 1 – Was muss ich herausfinden?</summary>
 
-Eine Route beschreibt, welchen Weg das Betriebssystem auswählt. Erst ein Netzwerktest zeigt, ob auf die Anfrage eine Echo-Antwort zurückkommt. Beides untersuchen.
+Erst den ausgewählten Weg zu jeder Adresse feststellen, danach prüfen, ob von ihr eine Echo-Antwort zurückkommt.
 
 </details>
 
 <details>
 <summary>Hinweis 2 – Welche Werkzeuge helfen?</summary>
 
-ip route get für eine Zieladresse, ping für den begrenzten Erreichbarkeitstest, cat und ein Editor wie nano für das Protokoll.
+`ip route get` für den gewählten Weg, `ping` für die Antwort, `cat` und einen Editor wie `nano` für das Protokoll.
 
 </details>
 
 <details>
 <summary>Hinweis 3 – Wo finde ich die Werte?</summary>
 
-In der Routenausgabe stehen das Gateway hinter via, die Schnittstelle hinter dev und die Quelladresse hinter src. Suche im Ping-Ergebnis die empfangenen Echo-Antworten (received).
+Lies bei der Route zur Prüfadresse die Werte hinter `via`, `dev` und `src` ab. Beim Ping bedeutet eine Zahl größer als null bei `received`, dass mindestens eine Echo-Antwort angekommen ist. Eine Fehlermeldung allein zählt nicht als Echo-Antwort.
 
 </details>
 
 <details>
 <summary>Hinweis 4 – Fast vollständiger Arbeitsablauf</summary>
 
-Lies das Protokoll. Ermittle nacheinander die Route und den Ping-Befund für beide vorgegebenen Adressen. Trage für die Prüfadresse die Route sowie den Ping-Befund und für die Kontrolladresse den Ping-Befund ein. Speichere und kontrolliere das Protokoll.
+Lies das Protokoll. Ermittle zuerst den Weg zur Prüfadresse und teste sie mit den Ping-Optionen aus Schritt 4. Wiederhole beides für die Kontrolladresse. Trage die Befunde in die Datei ein, speichere sie und überprüfe den Inhalt.
 
 </details>
 
@@ -67,18 +74,30 @@ ping -n -c 3 -W 1 10.26.2.99
 nano verbindungsprotokoll.txt
 ```
 
-Übertrage die tatsächlichen Befunde: Ziel und Kontrolladresse wie im Auftrag, Ausgangsschnittstelle aus dev, Gateway aus via, Quelladresse aus src. In der vorgesehenen Topologie antwortet die Prüfadresse, die Kontrolladresse nicht. Auch für die Kontrolladresse existiert eine ausgewählte Route.
+Vergleiche deine Ergebnisse mit dieser erwarteten Fassung:
 
-Speichere mit Strg+O, Enter und verlasse Nano mit Strg+X.
+```text
+Zieladresse: 10.26.2.26
+Ausgangsschnittstelle: dach0
+Naechster Hop: 10.26.1.1
+IPv4-Quelladresse: 10.26.1.10
+ICMP-Antwort: ja
+Kontrolladresse: 10.26.2.99
+ICMP-Kontrollantwort: nein
+```
+
+Die Prüfadresse sollte antworten, die Kontrolladresse nicht. Linux wählt trotzdem für beide Ziele den Weg über das Dachrelais.
+
+Speichere in Nano mit Strg+O und Enter. Verlasse den Editor mit Strg+X.
 
 ```bash
 cat verbindungsprotokoll.txt
 ```
 
-Vergleiche alle Angaben. Dann starte CHECK. Der Erfolg beruht auf einer korrekten Dokumentation des tatsächlichen Systemzustands, nicht auf einer bestimmten Befehlsreihenfolge.
+Prüfe alle Angaben noch einmal und starte den CHECK. Entscheidend ist dein dokumentierter Befund, nicht deine genaue Befehlsreihenfolge.
 
 </details>
 
 ## Eine letzte Frage
 
-Beide Adressen nutzen den gleichen nächsten Hop. Weshalb empfängst du trotzdem nicht unbedingt von beiden eine Antwort? Erkläre das in eigenen Worten, bevor du den Workshop abschließt.
+Linux zeigt für beide Ziele das gleiche Gateway an. Warum bedeutet das nicht, dass beide Adressen antworten? Erkläre den Unterschied zwischen Route und Antwort in eigenen Worten.

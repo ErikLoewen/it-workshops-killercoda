@@ -1,50 +1,54 @@
 # Wohin geht die Nachricht?
 
-Wir kennen jetzt die Routingtabelle. Doch welche Route wählt Linux für eine bestimmte Adresse?
+Wir haben den Leitungsplan und die Routingtabelle gesehen. Was passiert, wenn wir eine Nachricht an das Hafenrelais senden wollen?
 
-## Neuer Befehl: ip route get
+## Eine Route für ein bestimmtes Ziel finden
+
+Mit `ip route get` fragst du Linux, welche Route es zu einer bestimmten IP-Adresse auswählt. Der Befehl schickt selbst noch keine Nachricht.
 
 `ip route get 10.26.2.20`{{exec}}
 
-Der Befehl fragt den Kernel nach der Routenauswahl zu genau diesem Ziel. Er sendet dabei kein Testpaket.
-
-Beispiel für die erwartete Ausgabe (weitere Angaben können hinzukommen):
+Eine mögliche gekürzte Ausgabe:
 
 ```text
 10.26.2.20 via 10.26.1.1 dev dach0 src 10.26.1.10
 ```
 
-- 10.26.2.20 ist das Ziel.
-- via 10.26.1.1 bezeichnet den nächsten Hop, nicht die Zieladresse.
-- dev dach0 bezeichnet die Ausgangsschnittstelle.
-- src 10.26.1.10 bezeichnet die gewählte Quelladresse.
+Lies sie wie eine Wegbeschreibung:
 
-Das Gateway entscheidet anschließend anhand seiner eigenen Routingtabelle über die Weiterleitung. Wir können aus dieser Ausgabe nicht sämtliche Stationen des Weges ablesen.
+| Teil der Ausgabe | Was bedeutet das? |
+|---|---|
+| 10.26.2.20 | Ziel: Wohin soll das Paket? |
+| via 10.26.1.1 | Gateway: An welchen Router wird es als Nächstes übergeben? |
+| dev dach0 | Anschluss: Wo verlässt es die Nachtstation? |
+| src 10.26.1.10 | Quelladresse: Von welcher IP-Adresse der Nachtstation wird es gesendet? |
+
+Das Gateway ist hier der **nächste Hop** (die nächste Station, die das Paket weiterleitet). Es ist nicht das eigentliche Ziel. Das Dachrelais entscheidet selbst, wie es das Paket weiterleitet. Linux zeigt hier also nicht den vollständigen Weg über alle Stationen.
 
 ## Dein Auftrag
 
-Sage voraus, ob bei einer Anfrage zur Adresse des Dachrelais (10.26.1.1) ebenfalls ein via erscheint. Passe danach den neuen Befehl selbstständig an.
+Überlege zuerst: Wenn wir direkt das Dachrelais unter `10.26.1.1` erreichen möchten, brauchen wir dann ebenfalls ein Gateway zur Weiterleitung?
 
-Vergleiche beide Ausgaben. Was unterscheidet den direkten Weg zum Dachrelais von der Route zum Hafenrelais?
+Passe den Befehl aus dem Beispiel an. Vergleiche die Ausgabe für das Dachrelais mit der für das Hafenrelais. Siehst du den Unterschied bei `via`?
 
 <details>
 <summary>Hinweis 1 – Vorhersage</summary>
 
-Liegt das Ziel im Netz der Nachtstation?
+Liegt das Ziel im gleichen Subnetz wie deine Nachtstation?
 
 </details>
 
 <details>
 <summary>Hinweis 2 – Werkzeug</summary>
 
-Verwende ip route get.
+Verwende `ip route get` für die Zieladresse.
 
 </details>
 
 <details>
-<summary>Hinweis 3 – Struktur</summary>
+<summary>Hinweis 3 – Welche Stelle?</summary>
 
-Ersetze nur die Zieladresse im Beispiel. Suche nach via, dev und src.
+Ersetze nur die IP-Adresse im Beispiel und achte darauf, ob `via` vorhanden ist.
 
 </details>
 
@@ -56,17 +60,19 @@ ip route get 10.26.2.20
 ip route get 10.26.1.1
 ```
 
-Die Route zum Hafenrelais enthält via 10.26.1.1. Beim direkten Ziel 10.26.1.1 steht kein via. Beide Wege nutzen dach0, aber nur der erste übergibt das Paket an einen Router zur Weiterleitung.
+Zum Hafenrelais wird das Paket über `via 10.26.1.1` weitergeleitet. Zum Dachrelais selbst gibt es kein `via`, da diese Adresse direkt im eigenen Netzwerk liegt. Beide Wege nutzen `dach0`.
 
 </details>
 
+![Vergleich: Das Dachrelais ist direkt erreichbar; zum Hafenrelais führt die Route über das Gateway 10.26.1.1.](./assets/0202-05-direkte-und-indirekte-route.webp)
+
 ## Kurz nachgedacht
 
-Beweist eine Ausgabe von ip route get, dass die Gegenstation tatsächlich antwortet?
+Du kennst nun den vorgesehenen Weg zum Hafenrelais. Weißt du deshalb auch, ob es tatsächlich antwortet?
 
 <details>
 <summary>Selbstkontrolle</summary>
 
-Nein. Sie beschreibt die gewählte Route, nicht den erfolgreichen Transport oder die Antwort eines Empfängers. Dafür benötigen wir einen tatsächlichen Test.
+Nein. Eine Route ist eine Wegregel. Ob ein Paket ankommt und eine Antwort zurückkommt, müssen wir mit einem echten Netzwerktest prüfen.
 
 </details>

@@ -1,10 +1,10 @@
 # Kapitel 02 – Workshop 02.02: Der Weg über die Dächer
 
-Version v1.0-rc1 – erster vollständiger Implementierungsentwurf, nicht freigegeben.
+Version v1.0-rc3 – didaktisch überarbeiteter Implementierungsentwurf, nicht freigegeben.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/02-weg-ueber-die-daecher.
 
-Dieses Paket enthält Teilnehmertexte, Setup, CHECK, Musterlösung, Trainerleitfaden, Testplan und lokale Prüfroutine. Das neue Lab besitzt eine eigene isolierte IPv4-Topologie und benötigt keine vorangegangene Sitzung. Illustrationen fehlen bewusst bis zur technischen und didaktischen Freigabe des Entwurfs.
+Dieses Paket enthält Teilnehmertexte, Setup, CHECK, Musterlösung, Trainerleitfaden, Testplan und lokale Prüfroutine. Das neue Lab besitzt eine eigene isolierte IPv4-Topologie und benötigt keine vorangegangene Sitzung. Ein textlicher Leitungsplan erklärt die Topologie bereits ohne Bilder. Acht WebP-Illustrationen sind lokal unter assets/ integriert; alle fachlichen Informationen bleiben auch im Text erhalten.
 
 ## Verwendung
 
