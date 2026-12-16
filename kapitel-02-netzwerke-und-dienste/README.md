@@ -10,7 +10,7 @@ Release Candidates für den praktischen Killercoda-Test eingebunden:
 - [02.03 – Wer lauscht auf Leitung Zwei?](03-wer-lauscht-auf-leitung-zwei/)
   (v1.0-rc3, mit Illustrationen, praktische Abnahme ausstehend)
 - [02.04 – Das offene Fenster](04-das-offene-fenster/)
-  (v1.0-rc2, praktische Abnahme und Illustrationen ausstehend)
+  (v1.0-rc3, praktische Abnahme und Illustrationen ausstehend)
 
 Die neuen Workshops werden in ChatGPT konzipiert und als vollständige ZIP-Pakete
 bereitgestellt. OpenCode übernimmt die Repository-Integration, die technische

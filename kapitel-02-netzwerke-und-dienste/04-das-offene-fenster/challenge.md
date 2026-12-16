@@ -21,7 +21,7 @@ Die Datei ist vorbereitet. Die erwartete Antwort lautet:
 NACHTSTATION // FREIGABE BEREIT
 ```
 
-Lies zunächst die Datei. Wähle die Bind-Adresse selbst. Starte den Dienst mit dem neuen Port und dem vorgesehenen Verzeichnis. Prüfe den tatsächlichen Listener und sende die drei Anfragen aus den vorherigen Schritten mit den neuen Parametern. Die angeforderte Ressource muss die erwartete Meldung liefern.
+Lies zunächst die Datei. Wähle die Bind-Adresse selbst. Starte den Dienst mit dem neuen Port und dem vorgesehenen Verzeichnis als Hintergrundjob. Leite seine Ausgaben wie zuvor in eine separate Logdatei außerhalb des bereitgestellten Verzeichnisses um (freigabedienst.log). Prüfe den tatsächlichen Listener und sende die drei Anfragen aus den vorherigen Schritten mit den neuen Parametern. Die angeforderte Ressource muss die erwartete Meldung liefern.
 
 Lass den Freigabedienst auf Port 4281 laufen und klicke auf **CHECK**. Die Prüfung kontrolliert die Socket-Bindung und echte Anfragen aus beiden Netzwerkbereichen. Ein fehlgeschlagener CHECK verändert deinen Dienst nicht; korrigiere den Befund und prüfe erneut.
 
@@ -36,13 +36,13 @@ Wähle die lokale Zieladresse so, dass die Anfrage an der Netzwerkadresse angeno
 <details>
 <summary>Hinweis 2 – Werkzeuge</summary>
 
-ip address, cat, python3 -m http.server, ss -ltnp, curl und hafen-curl helfen dir bei der Aufgabe.
+ip address, cat, python3 -u -m http.server, ss -ltnp, curl und hafen-curl helfen dir bei der Aufgabe.
 </details>
 
 <details>
 <summary>Hinweis 3 – Struktur</summary>
 
-Verwende das bekannte HTTP-Server-Modul mit Port 4281, dem Verzeichnis freigabedienst und der konkreten IPv4-Adresse hinter --bind. Starte es wie zuvor als Hintergrundjob.
+Verwende das bekannte HTTP-Server-Modul mit Port 4281, dem Verzeichnis freigabedienst und der konkreten IPv4-Adresse hinter --bind. Starte ihn wie zuvor mit Ausgabeumleitung in freigabedienst.log und & als Hintergrundjob.
 </details>
 
 <details>
@@ -58,10 +58,10 @@ Der Listener muss auf der IPv4-Adresse von dach0 und Port 4281 stehen. Teste die
 cd ~/nachtstation
 cat freigabedienst/status.txt
 ip address
-python3 -m http.server 4281 --bind 10.26.1.10 --directory freigabedienst &
+python3 -u -m http.server 4281 --bind 10.26.1.10 --directory freigabedienst > freigabedienst.log 2>&1 &
 ```
 
-Warte auf die Startmeldung. Dann:
+Kontrolliere die Startmeldung mit cat freigabedienst.log. Dann:
 
 ```bash
 ss -ltnp

@@ -8,13 +8,13 @@ Bei einer Bindung an **0.0.0.0** lauscht der IPv4-Dienst an allen lokalen IPv4-A
 
 0.0.0.0 ist in dieser Verwendung eine Wildcard-Bind-Adresse. Anfragen sendest du weiterhin an eine konkrete Zieladresse – nicht an 0.0.0.0.
 
-Beende zuerst deinen bisherigen Prüfdienst: `fg`{{exec}} und danach Strg+C. Kontrolliere mit ss, ob Port 4280 nicht mehr in der Liste der Listener auftaucht. Leitung Zwei auf Port 4272 bleibt erhalten.
+Beende zuerst deinen bisherigen Prüfdienst: Prüfe mit jobs, ob dein einzelner HTTP-Server auf Port 4280 der aktuelle Job ist. Führe dann `kill %+` aus. Kontrolliere mit ss, ob Port 4280 nicht mehr in der Liste der Listener auftaucht. Leitung Zwei auf Port 4272 bleibt erhalten.
 
 Starte dann den Prüfdienst neu:
 
-`python3 -m http.server 4280 --bind 0.0.0.0 --directory pruefdienst &`{{exec}}
+`python3 -u -m http.server 4280 --bind 0.0.0.0 --directory pruefdienst > pruefdienst.log 2>&1 &`{{exec}}
 
-Warte wieder auf die Serving-HTTP-Meldung.
+Lies mit cat pruefdienst.log die Startmeldung. Falls sie noch nicht da ist, warte kurz.
 
 **Vorhersage:** Welche der drei Anfragen aus Schritt 3 werden jetzt antworten?
 
@@ -37,15 +37,15 @@ Der Listener lautet 0.0.0.0:4280. Im vorbereiteten Lab sollten jetzt alle drei A
 
 Für die Freigabe soll der Dienst nicht an sämtlichen IPv4-Adressen lauschen, sondern gezielt an der Adresse des Netzwerkanschlusses dach0.
 
-Beende den bisherigen Server wieder mit fg und Strg+C. Starte anschließend einen neuen Server mit demselben Port und demselben Verzeichnis, aber mit einer Bindung nur an die IPv4-Adresse von dach0.
+Beende den bisherigen Server wieder wie zuvor mit jobs und kill %+ (nur beim eigenen aktuellen Serverjob). Kontrolliere mit ss, dass Port 4280 frei ist. Starte anschließend einen neuen Server mit demselben Port und demselben Verzeichnis, aber mit einer Bindung nur an die IPv4-Adresse von dach0.
 
 Ermittle die Adresse selbst, ergänze den fehlenden Parameter und führe den Befehl aus:
 
 ```bash
-python3 -m http.server 4280 --bind ADRESSE --directory pruefdienst &
+python3 -u -m http.server 4280 --bind ADRESSE --directory pruefdienst > pruefdienst.log 2>&1 &
 ```
 
-Warte, bis der Dienst bereit ist. Prüfe den Listener und führe die drei Anfragen noch einmal aus.
+Prüfe mit cat pruefdienst.log, ob der Dienst bereit ist. Prüfe den Listener und führe die drei Anfragen noch einmal aus.
 
 <details>
 <summary>Hinweis 1 – Konzept</summary>
@@ -72,10 +72,10 @@ Nachdem der vorige Server beendet ist:
 
 ```bash
 ip address
-python3 -m http.server 4280 --bind 10.26.1.10 --directory pruefdienst &
+python3 -u -m http.server 4280 --bind 10.26.1.10 --directory pruefdienst > pruefdienst.log 2>&1 &
 ```
 
-Warte auf die Startmeldung, dann:
+Kontrolliere die Startmeldung in pruefdienst.log, dann:
 
 ```bash
 ss -ltnp
@@ -103,4 +103,4 @@ Die Tabelle gilt für den vorbereiteten IPv4-Netzweg und die verwendeten Ports. 
 
 **Erkläre:** Warum wäre 0.0.0.0 für den gezielt an dach0 gebundenen Dienst eine unnötig breite Wahl?
 
-Beende zum Schluss den Übungsdienst auf Port 4280 mit fg und Strg+C. Kontrolliere, dass dieser Listener verschwunden ist. Nun bist du bereit für die Abschlussaufgabe.
+Beende zum Schluss den Übungsdienst auf Port 4280 wie zuvor mit jobs und kill %+ (nur beim eigenen aktuellen Serverjob). Kontrolliere, dass dieser Listener verschwunden ist. Nun bist du bereit für die Abschlussaufgabe.

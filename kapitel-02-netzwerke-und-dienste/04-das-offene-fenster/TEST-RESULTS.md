@@ -1,4 +1,4 @@
-# Prüfbericht – v1.0-rc2
+# Prüfbericht – v1.0-rc3
 
 Datum: 16.12.2026. Implementierungsentwurf, keine Produktionsfreigabe.
 
@@ -35,6 +35,18 @@ Praxishinweis aus Eriks Screenshot: Der gesamte Setup-Code wurde im Vordergrundt
 - Netzwerk, Ports, Helper-Rechte, Challenge und Verify-Prüfkriterien unverändert; Verify-Kennung auf RC2 aktualisiert. Keine Bilder.
 - 66 lokale Tests bestanden (60 bisherige Tests und 6 neue Starterprotokoll-Tests mit temporären Testpfaden/Stub). Paketvalidator erneut bestanden; Setup-/Verify-Negativtest ohne Root bzw. Lab weiterhin erfolgreich. Beide Startskripte mit Bash-Syntaxprüfung.
 - Keine echte Killercoda-VM-Ausführung; insbesondere tatsächlichen Wechsel zu telegrafist, Netz-Namespaces und sudo-Policy im neuen Praxistest kontrollieren.
+
+## RC3 – Ein Terminal für alle Aufgaben
+
+Angaben aus dem gelieferten RC3-Paket:
+
+Praxishinweis: Eriks Screenshot bestätigt den Teilnehmerprompt telegrafist in RC2. Der Python-Prüfdienst wurde mit & erfolgreich als Hintergrundjob gestartet, seine asynchrone Startmeldung überlagerte jedoch optisch den Prompt. Weitere Killercoda-Tabs können außerhalb des Stations-Namespace als Root starten.
+
+- Alle Serverstarts in Anleitung, Challenge und Musterlösung jetzt mit -u und > LOGDATEI 2>&1 &. Start- und Zugriffsprotokoll bleiben sichtbar über cat; Logdateien befinden sich außerhalb der bereitgestellten Verzeichnisse. Nur Tab 1 erforderlich; hafen-curl stellt den entfernten Client-Kontext unverändert bereit.
+- jobs und gezieltes kill %+ beim verifizierten eigenen Job ersetzen den bisherigen fg-/Strg+C-Pfad. ss kontrolliert anschließend, dass der Listener verschwunden ist. Bei mehreren Jobs konkrete Jobnummer wählen.
+- 67 lokale Tests erfolgreich. Der zusätzliche interaktive PTY-Test führt die neue Variante für beide Logdateien mit einem echten Python-HTTP-Server aus, sendet curl im selben Terminal, kontrolliert die protokollierte Anfrage, das Ausbleiben von Serverausgaben am Prompt und die Verbindungsverweigerung nach kill %+. Der bisherige Job-Control-Test bleibt als Regression erhalten.
+- Netzwerkaufbau, Ports, Helper-Rechte und CHECK-Prüfkriterien unverändert; Versionskennung auf RC3 aktualisiert. Keine Illustrationen oder Repository-Änderungen im gelieferten Paket.
+- Vollständiger Killercoda-Praxistest weiterhin offen. Der lokale PTY-Test bestätigt das Bash-Verhalten, nicht die Plattformintegration oder das geroutete Lab-Netz.
 
 ## Repository-Integration am 16.12.2026 (RC1)
 
@@ -89,3 +101,21 @@ geprüften offiziellen Muster: https://killercoda.com/creators
 Die praktische Killercoda-Abnahme des Teilnehmerstarts und der sudo-Policy
 sowie die Illustrationen bleiben offen. Das vollständige Setup wurde
 auf dem Entwicklungsrechner nicht gestartet.
+
+## Repository-Aktualisierung auf RC3 am 16.12.2026
+
+Anleitung, Challenge und Musterlösung verwenden nun Logdateien und das
+gezielte Beenden eigener Hintergrundjobs. Versionskennungen, Starttests
+und Kapitelübersicht wurden aktualisiert. Integrationsnotizen und die
+Git-Anpassung für den leeren Bildordner bleiben erhalten.
+
+Erneut bestanden: Paketvalidator mit 67/67 Tests und `git diff --check`.
+Der neue PTY-Test prüft beide Logdateien, HTTP-Anfragen im selben Terminal
+und das Beenden des eigenen Jobs. Lernziele und CHECK-Kriterien bleiben
+unverändert; die Ausgabeumleitung wird vor der Challenge erklärt.
+
+Primärquelle erneut geprüft: Das Bash-Handbuch beschreibt `jobs` und
+Job-Spezifikationen bei `kill` sowie SIGTERM als Standardsignal:
+https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html
+
+Die vollständige Killercoda-Abnahme und die Illustrationen bleiben offen.

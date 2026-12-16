@@ -20,10 +20,10 @@ dach0 10.26.1.10/24; via 10.26.1.1; ICMP-Antworten. Leitung Zwei lauscht auf 127
 ```bash
 cd ~/nachtstation
 cat pruefdienst/status.txt
-python3 -m http.server 4280 --bind 127.0.0.1 --directory pruefdienst &
+python3 -u -m http.server 4280 --bind 127.0.0.1 --directory pruefdienst > pruefdienst.log 2>&1 &
 ```
 
-Warte auf die Startmeldung. Dann:
+Lies die Startmeldung mit cat pruefdienst.log. Dann:
 
 ```bash
 ss -ltnp
@@ -36,23 +36,23 @@ Erste Anfrage: NACHTSTATION // PRUEFDIENST BEREIT. Zweite und dritte: Verbindung
 
 ## 4. Bind-Adresse ändern
 
-fg ausführen und Strg+C drücken. Mit ss kontrollieren, dass der eigene Listener 4280 verschwunden ist.
+Mit jobs sicherstellen, dass der eigene Server der einzige laufende Job ist, dann kill %+ ausführen. Mit ss kontrollieren, dass der eigene Listener 4280 verschwunden ist.
 
 ```bash
-python3 -m http.server 4280 --bind 0.0.0.0 --directory pruefdienst &
+python3 -u -m http.server 4280 --bind 0.0.0.0 --directory pruefdienst > pruefdienst.log 2>&1 &
 ```
 
-Startmeldung abwarten; ss -ltnp und dieselben drei curl-Tests wiederholen. Alle drei liefern die erwartete Datei. Listener 0.0.0.0:4280.
+Startmeldung mit cat pruefdienst.log prüfen; ss -ltnp und dieselben drei curl-Tests wiederholen. Alle drei liefern die erwartete Datei. Listener 0.0.0.0:4280.
 
-fg und Strg+C; danach erneut starten:
+jobs und kill %+ beim eigenen Serverjob; freien Port mit ss prüfen, danach erneut starten:
 
 ```bash
-python3 -m http.server 4280 --bind 10.26.1.10 --directory pruefdienst &
+python3 -u -m http.server 4280 --bind 10.26.1.10 --directory pruefdienst > pruefdienst.log 2>&1 &
 ```
 
-Startmeldung abwarten; ss -ltnp und dieselben drei curl-Tests wiederholen. Loopback scheitert, beide Anfragen an 10.26.1.10 antworten. Listener 10.26.1.10:4280. Bindung an eine konkrete lokale Adresse ist keine Beschränkung auf einen bestimmten Client.
+Startmeldung mit cat pruefdienst.log prüfen; ss -ltnp und dieselben drei curl-Tests wiederholen. Loopback scheitert, beide Anfragen an 10.26.1.10 antworten. Listener 10.26.1.10:4280. Bindung an eine konkrete lokale Adresse ist keine Beschränkung auf einen bestimmten Client.
 
-Vor Challenge: fg / Strg+C und ss zur Kontrolle des entfernten Übungslisteners 4280.
+Vor Challenge: jobs / kill %+ beim eigenen Serverjob und ss zur Kontrolle des entfernten Übungslisteners 4280.
 
 ## 5. Freigabedienst
 
@@ -60,10 +60,10 @@ Vor Challenge: fg / Strg+C und ss zur Kontrolle des entfernten Übungslisteners 
 cd ~/nachtstation
 cat freigabedienst/status.txt
 ip address
-python3 -m http.server 4281 --bind 10.26.1.10 --directory freigabedienst &
+python3 -u -m http.server 4281 --bind 10.26.1.10 --directory freigabedienst > freigabedienst.log 2>&1 &
 ```
 
-Startmeldung abwarten.
+Startmeldung mit cat freigabedienst.log prüfen.
 
 ```bash
 ss -ltnp
@@ -80,4 +80,4 @@ Selbst-Erklärung: Die konkrete Adresse ist eine lokale Zieladresse und keine Cl
 
 ## Wiederherstellung
 
-Wenn der Serverstart scheitert, mit jobs und ss den eigenen Prozess auf 4280 bzw. 4281 feststellen. Nur den selbst gestarteten Server mit fg und Strg+C beenden; niemals Port 4272. Wenn durch Reconnect ein eigener Server ohne zugehörigen Job zurückgeblieben ist, kann der Trainer die tatsächliche, aktuell geprüfte PID des eigenen Python-HTTP-Servers gezielt mit kill PID beenden. Im Zweifel frische Sitzung; alle Unterlagen werden dann neu eingerichtet.
+Wenn der Serverstart scheitert, mit jobs und ss den eigenen Prozess auf 4280 bzw. 4281 feststellen. Nur den selbst gestarteten Server mit kill %+ (aktueller eigener Job) oder kill %NUMMER (konkrete eigene Jobnummer) beenden; niemals Port 4272. Wenn durch Reconnect ein eigener Server ohne zugehörigen Job zurückgeblieben ist, kann der Trainer die tatsächliche, aktuell geprüfte PID des eigenen Python-HTTP-Servers gezielt mit kill PID beenden. Im Zweifel frische Sitzung; alle Unterlagen werden dann neu eingerichtet.

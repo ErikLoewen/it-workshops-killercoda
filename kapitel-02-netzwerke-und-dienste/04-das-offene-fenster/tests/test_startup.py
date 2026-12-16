@@ -21,10 +21,10 @@ class StartupTests(unittest.TestCase):
             stub=p/"ip"
             stub.write_text('#!/bin/bash\nprintf "LAUNCH %s\\n" "$*"\n')
             stub.chmod(0o755)
-            script=SCRIPT.replace("/run/labforge-0204-rc2.status",str(p/"status")).replace("/var/lib/labforge-0204/ready",str(state/"ready")).replace("/usr/sbin/ip",str(stub)).replace("i<240","i<2").replace("sleep 1","sleep 0.01")
+            script=SCRIPT.replace("/run/labforge-0204-rc3.status",str(p/"status")).replace("/var/lib/labforge-0204/ready",str(state/"ready")).replace("/usr/sbin/ip",str(stub)).replace("i<240","i<2").replace("sleep 1","sleep 0.01")
             return subprocess.run(["bash","-c",script],text=True,capture_output=True,timeout=4)
     def test_ready_enters_correct_context(self):
-        r=self.execute("ready","0204-v1.0-rc2")
+        r=self.execute("ready","0204-v1.0-rc3")
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertIn("LAUNCH netns exec lf0204-nacht /usr/sbin/runuser -u telegrafist",r.stdout)
         self.assertIn("LABFORGE_NOTICE=Nachtstation bereit.",r.stdout)

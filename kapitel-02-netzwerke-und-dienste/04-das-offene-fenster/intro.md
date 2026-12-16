@@ -33,6 +33,6 @@ Am Ende kannst du:
 
 Ein laufender Dienst ist noch lange kein erreichbarer Dienst. Das wirst du später auch bei Docker benötigen.
 
-**Zeit:** ca. 30 Minuten. Warte auf `Nachtstation bereit` im Terminal und den Prompt des Kontos `telegrafist`. Die Vorbereitung läuft im Hintergrund. Fahre erst fort, wenn der Teilnehmerprompt zu sehen ist, nicht am Root-Prompt. Es gibt nur eine Sitzung, deren Übungsnetz neu eingerichtet wird. Du brauchst keine Dateien aus früheren Workshops.
+**Zeit:** ca. 30 Minuten. Warte auf `Nachtstation bereit` im Terminal und den Prompt des Kontos `telegrafist`. Die Vorbereitung läuft im Hintergrund. Fahre erst fort, wenn der Teilnehmerprompt zu sehen ist, nicht am Root-Prompt. Verwende für die gesamte Übung nur Tab 1; Server laufen im Hintergrund und schreiben in Logdateien. Es gibt nur eine Sitzung, deren Übungsnetz neu eingerichtet wird. Du brauchst keine Dateien aus früheren Workshops.
 
 Ändere keine Netzwerkeinstellungen und lass Leitung Zwei unverändert. Starte ausschließlich die in den Aufgaben beschriebenen HTTP-Dienste. Wenn die Vorbereitung ausdrücklich fehlschlägt, starte eine frische Sitzung; bei erneutem Fehler melde dich bei der Kursleitung.

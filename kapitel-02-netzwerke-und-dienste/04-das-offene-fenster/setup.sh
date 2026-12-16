@@ -10,17 +10,17 @@ state=/var/lib/labforge-0204
 station=lf0204-nacht
 gateway=lf0204-dach
 relay=lf0204-hafen
-version=0204-v1.0-rc2
+version=0204-v1.0-rc3
 launcher=/usr/local/bin/hafen-curl
 sudoers_file=/etc/sudoers.d/labforge-0204
 
 [[ $EUID -eq 0 ]] || { printf 'Setup-Fehler: Die Vorbereitung benoetigt root in einer Wegwerf-VM.\n' >&2; exit 1; }
 # The background job must terminate; the foreground job alone owns the TTY.
-status=/run/labforge-0204-rc2.status
+status=/run/labforge-0204-rc3.status
 failure_reason='Unerwarteter Setup-Fehler; Creator Debug pruefen.'
 status_write() {
   local tmp
-  tmp=$(mktemp /run/.labforge-0204-rc2.XXXXXX)
+  tmp=$(mktemp /run/.labforge-0204-rc3.XXXXXX)
   printf '%s\n' "$1" >"$tmp"
   chmod 0644 "$tmp"
   mv -f -- "$tmp" "$status"

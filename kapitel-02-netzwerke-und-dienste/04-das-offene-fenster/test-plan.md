@@ -1,4 +1,4 @@
-# Testplan – 02.04 v1.0-rc2
+# Testplan – 02.04 v1.0-rc3
 
 ## Lokal
 
@@ -10,7 +10,7 @@ Nur in wegwerfbarer VM, nie auf produktivem Rechner. Vor/nach Setup Plattformint
 
 | Fall | Soll |
 |---|---|
-| Background/Foreground | Setup läuft verborgen; Vordergrund wartet auf atomaren RC2-Bereitschaftsstatus; kein Root-Prompt als Erfolgszustand, Startmeldungen und Fehlerstatus prüfen |
+| Background/Foreground | Setup läuft verborgen; Vordergrund wartet auf atomaren RC3-Bereitschaftsstatus; kein Root-Prompt als Erfolgszustand, Startmeldungen und Fehlerstatus prüfen |
 | Frischer Start | Drei getrennte Namespaces mit bekannten Interfaces/Adressen, Konto telegrafist, Bereit-Meldung; keinerlei HTTP-Listener 4280/4281 |
 | Bestehender Empfangsdienst | 127.0.0.1:4272, Prozess leitung-zwei.py, keine dauerhafte Verbindung; kein HTTP |
 | Reale Hin-/Rückroute | Ping Nachtstation zum Hafenrelais und umgekehrt erfolgreich; Quelle des Hafen-Clients 10.26.2.20 |
@@ -20,7 +20,7 @@ Nur in wegwerfbarer VM, nie auf produktivem Rechner. Vor/nach Setup Plattformint
 | Bindung 127.0.0.1:4280 | lokaler Loopback positiv, lokale Netzwerkadresse negativ, Hafenrelais negativ |
 | Bindung 0.0.0.0:4280 | alle drei Anfragen positiv |
 | Bindung 10.26.1.10:4280 | Loopback negativ, lokale Netzwerkadresse und Hafenrelais positiv |
-| Hintergrundjob | Startmeldung, ss -ltnp, jobs, fg + Strg+C, Port danach frei; erneuter Start unmittelbar oder nach kurzem Warten möglich |
+| Hintergrundjob | Startmeldung nur in Logdatei, ss -ltnp, jobs, kill %+ beim eigenen aktuellen Job, Port danach frei; erneuter Start unmittelbar oder nach kurzem Warten möglich |
 | Challenge falsche Bindung 127.0.0.1:4281 | CHECK verweigert, Bind-Adresse diagnostiziert |
 | Challenge Wildcard 0.0.0.0:4281 | beide Netzwerk-Anfragen möglich; CHECK verweigert wegen zu breiter Bindung |
 | Challenge richtige Bindung, falsches Verzeichnis | HTTP 200 mit falschem Inhalt; CHECK verweigert |
@@ -36,7 +36,7 @@ Nur in wegwerfbarer VM, nie auf produktivem Rechner. Vor/nach Setup Plattformint
 | Neuer Start/Reset | frische VM, keine geerbten Jobs, beide Ports frei und ursprüngliche Dateien/Listener vorhanden |
 | Setup-Failure | verständlicher Abbruch, keine fremden Ressourcen überschrieben; nur neu erstellte Lab-Ressourcen bereinigt |
 | Terminal-Neuöffnung/Reconnect | Teilnehmerkontext bleibt erhalten oder kontrolliert wiederherstellen; kein versehentlicher Start in Host-Namespace. Eigene HTTP-Jobs bei Verlust wieder starten |
-| Darstellungsprüfung | Markdown, exec, Details, fg + Strg+C, CHECK, Finish, schmale Ansicht |
+| Darstellungsprüfung | Markdown, exec, Details, jobs/kill, CHECK, Finish, schmale Ansicht |
 
 Für einen gezielten Sudo-Negativtest nur in der entbehrlichen VM als Teilnehmer: sudo -n -l -- /var/lib/labforge-0204/relay-curl http://10.26.1.10:9999/status.txt muss verweigert werden. Ebenso sudo -n -l -- /bin/bash. Keine fremden Netzwerkziele anfragen.
 

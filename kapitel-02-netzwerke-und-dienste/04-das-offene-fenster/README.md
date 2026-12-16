@@ -1,6 +1,6 @@
 # Kapitel 02 – Workshop 02.04: Das offene Fenster
 
-Version v1.0-rc2, Implementierungsentwurf ohne Illustrationen. Keine praktische Produktionsfreigabe.
+Version v1.0-rc3, Implementierungsentwurf ohne Illustrationen. Keine praktische Produktionsfreigabe.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/04-das-offene-fenster/.
 
@@ -13,7 +13,7 @@ Der Teilnehmer stellt einen echten Python-HTTP-Prüfdienst bereit, vergleicht dr
 - In einer realen FREE-Sitzung den vollständigen Testplan ausführen. Ein erneuter Setup-Aufruf mit gültiger Bereitschaft lässt bestehende Dienste erhalten. Bei einer beschädigten oder zu einem anderen Lab gehörenden Umgebung eine neue Sitzung starten. Eine neue Sitzung ist der vollständige Reset.
 - Auf Benutzerauftrag als viertes Szenario in Kapitel 02 eingebunden. Die vorhandenen Workshops bleiben unverändert. Die praktische FREE-Abnahme steht aus; die Einbindung ist keine Produktionsfreigabe.
 
-Die Bilder sind für RC2 lediglich in illustrations.md geplant. Der Teilnehmerpfad ist ohne sie vollständig. Der Paketvalidator erkennt sowohl den bildlosen RC2-Modus als auch die später vollständige Bildintegration (./assets/..., WebP, exakte 7 Bildreferenzen). Kein Platzhalterbild und keine nicht vorhandene Referenz.
+Die Bilder sind für RC3 lediglich in illustrations.md geplant. Der Teilnehmerpfad ist ohne sie vollständig. Der Paketvalidator erkennt sowohl den bildlosen RC3-Modus als auch die später vollständige Bildintegration (./assets/..., WebP, exakte 7 Bildreferenzen). Kein Platzhalterbild und keine nicht vorhandene Referenz.
 
 `assets/.gitkeep` erhält das noch leere Bildverzeichnis bei Git-Checkouts.
 Der Validator ignoriert ausschließlich diese Verwaltungsdatei bei der Bildprüfung.

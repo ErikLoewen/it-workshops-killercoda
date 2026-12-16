@@ -4,6 +4,8 @@ Der Empfänger von Leitung Zwei ist kein HTTP-Server. Er bleibt unverändert. Wi
 
 ## Einen HTTP-Dienst starten
 
+Bleibe im vorbereiteten Teilnehmerterminal (Tab 1, Prompt telegrafist). Öffne keinen weiteren Tab: Er startet möglicherweise in der Root-Umgebung außerhalb des Übungsnetzes. Server, ss und curl nutzen dasselbe Terminal. Mit hafen-curl kannst du später aus dem anderen Netzwerkkontext testen.
+
 Wechsle ins Arbeitsverzeichnis und schau dir zunächst die vorbereitete Datei an:
 
 `cd ~/nachtstation`{{exec}}
@@ -12,21 +14,30 @@ Wechsle ins Arbeitsverzeichnis und schau dir zunächst die vorbereitete Datei an
 
 HTTP ist ein Protokoll, mit dem beispielsweise ein Client Dateien von einem Webserver abrufen kann. Python bringt einen kleinen HTTP-Server für Testzwecke bereits mit. Dieser Server ist nicht für den produktiven Einsatz gedacht.
 
-`python3 -m http.server 4280 --bind 127.0.0.1 --directory pruefdienst &`{{exec}}
+`python3 -u -m http.server 4280 --bind 127.0.0.1 --directory pruefdienst > pruefdienst.log 2>&1 &`{{exec}}
 
 | Bestandteil | Bedeutung |
 |---|---|
-| python3 -m http.server | Startet das mitgelieferte HTTP-Server-Modul. |
+| python3 -u -m http.server | Startet das mitgelieferte HTTP-Server-Modul. -u schreibt Ausgaben sofort ins Log. |
 | 4280 | Legt den TCP-Port fest. |
 | --bind 127.0.0.1 | Bindet den Listener an die lokale Loopback-Adresse. |
 | --directory pruefdienst | Legt das vorbereitete Verzeichnis für die Dateien des Prüfdienstes fest. |
+| > pruefdienst.log 2>&1 | Leitet normale Ausgaben und Fehlermeldungen in die Logdatei außerhalb des bereitgestellten Verzeichnisses um. |
 | & | Startet den Prozess im Hintergrund, sodass dein Terminal weiter benutzbar bleibt. |
 
 Die **Bind-Adresse** legt hier fest, für welche lokalen Zieladressen der TCP-Dienst Verbindungen annimmt. Sie ist keine Adresse eines bestimmten Clients.
 
-Es erscheint eine Jobnummer in eckigen Klammern und eine Prozessnummer. Warte auf die Ausgabe `Serving HTTP on ... port 4280`. Der Server läuft jetzt weiter, auch wenn du wieder Befehle eingeben kannst. Bei einer Fehlermeldung wie Address already in use prüfe zuerst mit ss, ob ein alter Prüfdienst noch läuft.
+Es erscheint eine Jobnummer in eckigen Klammern und eine Prozessnummer. Der Prompt bleibt frei. Die Startmeldung und weitere Serverausgaben stehen nun in der Logdatei.
 
-Mit `jobs` kannst du deine Hintergrundjobs anzeigen. Um den geübten Prüfdienst später zu beenden, holst du ihn mit `fg` zurück in den Vordergrund. Warte, bis der Serverbefehl wieder angezeigt wird, und drücke dann Strg+C. Das ist hier eindeutig, weil du jeweils nur einen eigenen Serverjob laufen lässt. Bei mehreren Jobs nutze jobs und fg %NUMMER mit der passenden Jobnummer. Beende keine fremden oder vorbereiteten Prozesse.
+`cat pruefdienst.log`{{exec}}
+
+Erwartet: Serving HTTP on 127.0.0.1 port 4280. Ist die Logdatei noch leer, warte kurz und lies sie erneut. Bei Address already in use prüfe mit ss, ob ein alter Prüfdienst noch läuft.
+
+Mit `jobs` kannst du deine Hintergrundjobs anzeigen. Der laufende eigene HTTP-Server wird mit seiner Jobnummer als Running angezeigt. Das Pluszeichen kennzeichnet den aktuellen Job.
+
+Wenn du den Prüfdienst später beenden sollst, prüfe zuerst mit jobs, ob genau dein HTTP-Server mit Port 4280 der einzige laufende Job ist. Beende ihn dann mit `kill %+`. Das beendet den aktuellen Hintergrundjob. Falls mehrere Jobs vorhanden sind, verwende stattdessen kill %NUMMER mit der tatsächlich angezeigten Jobnummer des eigenen Servers. Schicke keine Signale an Leitung Zwei oder andere Prozesse.
+
+Kontrolliere nach dem Beenden mit ss, dass der Port frei ist. Wiederhole die Anzeige kurz darauf, falls der Prozess gerade herunterfährt.
 
 ## Den Listener prüfen
 
@@ -59,7 +70,7 @@ Erwartete Antwort:
 NACHTSTATION // PRUEFDIENST BEREIT
 ```
 
-Möglicherweise erscheint zusätzlich eine Protokollzeile des Hintergrundservers. Das ist normal. Der Prüfdienst soll vorerst weiterlaufen.
+Die Anfrage erscheint im Serverlog. Mit cat pruefdienst.log kannst du sie bei Bedarf ansehen. Der Prüfdienst soll vorerst weiterlaufen; das Terminal bleibt für deine Eingaben frei.
 
 ## Dein Auftrag
 

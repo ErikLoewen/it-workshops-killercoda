@@ -1,6 +1,6 @@
 # Trainerleitfaden – 02.04
 
-Stand: 16.12.2026 | Implementierungsentwurf v1.0-rc2 | FREE-Praxistest ausstehend.
+Stand: 16.12.2026 | Implementierungsentwurf v1.0-rc3 | FREE-Praxistest ausstehend.
 
 ## Anschluss und Zeit
 
@@ -58,7 +58,8 @@ Kurzreflexion 0 = falsch/fehlend, 1 = passende Beobachtung, 2 = richtige Beobach
 | HTTP 404 = TCP-Verbindung scheitert | HTTP-Antwort liegt vor; Ressource falsch. Statuscode-Details erst 02.05. |
 | Serverstart blockiert | & wurde vergessen; Strg+C, dann erneut mit &. |
 | Address already in use | jobs, ss, den eigenen Job beenden; nicht Leitung Zwei. |
-| Zusätzliche Serverlogzeile | Hintergrundserver zeigt echte Anfragen; nichts eintippen, wenn Prompt fehlt. |
+| Serverlog | Serverausgaben bleiben in pruefdienst.log oder freigabedienst.log; nur Tab 1 verwenden, kein Kontextwechsel über neue Tabs. |
+| Dienst beenden | jobs, kill %+ nur beim aktuellen eigenen Serverjob, ss zur Kontrolle des freien Ports. |
 
 ## Didaktische und narrative Grenzen
 
