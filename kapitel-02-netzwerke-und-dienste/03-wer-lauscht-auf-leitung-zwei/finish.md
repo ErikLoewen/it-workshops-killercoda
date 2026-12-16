@@ -42,4 +42,6 @@ VOM HAFENRELAIS AUS.
 
 Du blickst zum Fenster.
 
+![Blick aus der Telegraphenstation auf die nächtliche, nebelverhangene Hafenstadt.](assets/0203-07-blick-zum-hafen.webp)
+
 **Fortsetzung: 02.04 – Das offene Fenster**

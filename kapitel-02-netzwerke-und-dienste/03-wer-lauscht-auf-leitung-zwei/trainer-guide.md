@@ -1,6 +1,6 @@
 # Trainerleitfaden – 02.03
 
-Stand 16.12.2026, v1.0-rc1. Konzept v0.2, Implementierungsentwurf.
+Stand 16.12.2026, v1.0-rc2. Konzept v0.2, Implementierungsentwurf.
 
 Vorwissen: Linux-Dateien/Editor, 02.01 (ip address, IPv4, Loopback), 02.02 (Route, Gateway, ICMP). Keine neuen Pflichtbefehle in der Challenge. Kein sudo, nc, HTTP, Docker, systemd oder Socket-Programmierung voraussetzen.
 

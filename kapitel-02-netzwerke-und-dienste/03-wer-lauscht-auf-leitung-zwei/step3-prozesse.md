@@ -4,6 +4,10 @@ Welches Programm betreibt den Empfänger auf Port 4101?
 
 Ein **Prozess** ist ein gerade ausgeführtes Programm. Linux weist ihm eine Kennnummer zu, die **PID**. Mehrere Prozesse können dasselbe Programm ausführen und dennoch unterschiedliche Aufgaben übernehmen.
 
+![Ein laufender Prozess stellt einen Nachrichtendienst bereit und besitzt einen TCP-Listener, der auf mögliche Verbindungsanfragen wartet. Beispielport 9000.](assets/0203-04-dienst-und-prozess.webp)
+
+Der Port 9000 im Schaubild ist nur ein Beispiel, nicht der Port deiner aktuellen Aufgabe.
+
 Ergänze bei ss einen weiteren Buchstaben:
 
 `ss -ltnp`{{exec}}

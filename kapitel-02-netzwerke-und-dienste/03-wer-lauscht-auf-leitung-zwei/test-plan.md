@@ -1,4 +1,4 @@
-# Testplan – 02.03 v1.0-rc1
+# Testplan – 02.03 v1.0-rc2
 
 ## Lokal
 
@@ -39,4 +39,4 @@ Kein HTTP-/Proxy-Test erforderlich, da keine Traffic-Links Bestandteil des Szena
 | P01 | | | | | | | |
 | P02 | | | | | | | |
 
-30 Minuten Planungsziel, 15 Minuten individuelle Reserve, 15 Minuten technischer Puffer. Tatsächlicher FREE-Test, Anfängerpilot und Bildintegration vor finalem RC/Veröffentlichung. Keine Änderungen an anderen Workshops.
+30 Minuten Planungsziel, 15 Minuten individuelle Reserve, 15 Minuten technischer Puffer. Tatsächlicher FREE-Test, Anfängerpilot und Kontrolle der Bilddarstellung vor finalem RC/Veröffentlichung. Keine Änderungen an anderen Workshops.

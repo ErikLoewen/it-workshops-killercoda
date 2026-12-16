@@ -1,10 +1,10 @@
 # Kapitel 02 – Workshop 02.03: Wer lauscht auf Leitung Zwei?
 
-Version v1.0-rc1, Implementierungsentwurf ohne Illustrationen. Keine Produktionsfreigabe.
+Version v1.0-rc2, Implementierungsentwurf mit sieben integrierten Illustrationen. Keine Produktionsfreigabe.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/03-wer-lauscht-auf-leitung-zwei/.
 
-Das Paket enthält den eigenständigen Teilnehmerpfad, reale TCP-/UDP-Dienstprogramme (in setup.sh eingebettet), isoliertes Netz, CHECK, Musterlösung, Trainerleitfaden, Testplan und lokale Prüfroutine. Der Text ist ohne Bilder vollständig. illustrations.md beschreibt die spätere Bildintegration.
+Das Paket enthält den eigenständigen Teilnehmerpfad, reale TCP-/UDP-Dienstprogramme (in setup.sh eingebettet), isoliertes Netz, CHECK, Musterlösung, Trainerleitfaden, Testplan und lokale Prüfroutine. Der Text ist ohne Bilder vollständig. illustrations.md dokumentiert die Bildintegration.
 
 Vor dem echten Test ./validate-package.sh ausführen. Setup ausschließlich in einer wegwerfbaren Killercoda-Ubuntu-VM ausführen, nie auf einem persönlichen oder produktiven Rechner. Nicht als Skript in einer vorhandenen Sitzung anderer Workshops starten.
 

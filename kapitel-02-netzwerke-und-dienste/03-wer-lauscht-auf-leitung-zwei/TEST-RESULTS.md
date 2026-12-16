@@ -1,7 +1,7 @@
-# Prüfbericht – v1.0-rc1
+# Prüfbericht – v1.0-rc2
 Datum: 16.12.2026. Lokale Prüfung; reale FREE-Abnahme offen.
 
-## Tatsächlich durchgeführt
+## Tatsächlich durchgeführt (RC1)
 
 Umgebung: Linux-Scratch-Executor als unprivilegierter Benutzer (UID 1000), Python 3, Bash, iproute2.
 
@@ -12,12 +12,22 @@ Umgebung: Linux-Scratch-Executor als unprivilegierter Benutzer (UID 1000), Pytho
 - Zwei Shell-Negativtests: setup.sh als Nicht-root und verify.sh ohne vorbereitetes Lab, jeweils Status 1 mit verständlicher Fehlermeldung.
 - Unshare-Probe: ip link/address im neuen Namespace scheitern mit "Cannot open netlink socket: Operation not permitted". Die produktive Plattformkonfiguration wurde nicht verändert. ss konnte lokal keine vollständigen Prozessinformationen liefern. Deshalb wurde das vollständige Setup nicht gestartet.
 
+## Ergänzung RC2 – Bildintegration (16.12.2026)
+
+Angaben aus dem gelieferten RC2-Paket:
+
+- Paketvalidator erneut bestanden; alle 38/38 Python-Tests erfolgreich erneut ausgeführt.
+- Sieben unterschiedliche WebP-Dateien dekodiert und sieben eindeutige relative Markdown-Bildreferenzen einschließlich Alt-Text aufgelöst.
+- Bildmotive und Beschriftungen visuell kontrolliert; Beispielwerte im Text an das Schaubild angepasst.
+- Shellskripte, Python-Tests und index.json bytegenau unverändert gegenüber RC1.
+- Reale Darstellung in Killercoda noch nicht getestet.
+
 ## Ausstehend
 
 - Realer Namespace-Aufbau, Routing und Archiv-Verbindung über das Dachrelais.
 - Echte Prozesssichtbarkeit mit ss -p unter telegrafist, ps-Ausgabe und kompletter CHECK in Killercoda.
 - Wiederholtes Setup, frische Sitzung, Abschlussdarstellung, Terminal-Reconnect, tatsächliche Teilnehmerzeit.
-- Sieben Illustrationen nach inhaltlicher Überarbeitung generieren und integrieren.
+- Darstellung aller sieben integrierten Illustrationen im realen Killercoda-Frontend prüfen.
 - Kapitel 02.02 praktische FREE-Abnahme weiterhin ausstehend gemäß dessen Repository-Prüfbericht. Vor Veröffentlichung Projektfreigabe einholen.
 
 Kein Szenario auf GitHub verändert oder veröffentlicht. Keine empirische Lernwirkung behauptet.
@@ -46,3 +56,15 @@ Das vollständige Setup wurde auf dem Entwicklungsrechner bewusst nicht
 ausgeführt. Die oben genannten praktischen Prüfungen in einer frischen
 Killercoda-VM, der Anfängerpilot und die Illustrationen bleiben offen.
 Kapitel 01 und die Szenarien 02.01/02.02 wurden nicht verändert.
+
+## Repository-Aktualisierung auf RC2 am 16.12.2026
+
+RC2 ergänzt sieben Illustrationen mit Alt-Texten und passt die Beispielwerte
+an die Schaubilder an. Lernziele, Challenge-Kriterien und technische Skripte
+bleiben unverändert. Die RC1-Integrationsnotizen bleiben als Historie erhalten.
+
+Bei der Integration erneut geprüft: Paketvalidator mit 38/38 erfolgreichen
+Tests, sieben eindeutige Bildreferenzen mit Alt-Text und WebP-Dateikennungen
+sowie `git diff --check`. Eine erneute visuelle Bildprüfung und ein
+Killercoda-Lauf wurden dabei nicht durchgeführt. Keine neue Webrecherche,
+da nur Illustrationen und zugehörige Texte übernommen wurden.
