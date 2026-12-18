@@ -1,6 +1,6 @@
 # Kapitel 02 – Netzwerke und Dienste
 
-Dieses Kapitel wird vollständig neu aufgebaut. Die ersten fünf Workshops sind als
+Dieses Kapitel wird vollständig neu aufgebaut. Die ersten sechs Workshops sind als
 Release Candidates für den praktischen Killercoda-Test eingebunden:
 
 - [02.01 – Das Rufzeichen der Nachtstation](01-rufzeichen-der-nachtstation/)
@@ -13,6 +13,8 @@ Release Candidates für den praktischen Killercoda-Test eingebunden:
   (v1.0-rc5, mit Illustrationen, praktische Abnahme ausstehend)
 - [02.05 – Meldung an Xebico](05-meldung-an-xebico/)
   (v1.0-rc2, mit Illustrationen, praktische Abnahme ausstehend)
+- [02.06 – Der Name im Register](06-der-name-im-register/)
+  (v1.0-rc1, praktische Abnahme und Illustrationen ausstehend)
 
 Die neuen Workshops werden in ChatGPT konzipiert und als vollständige ZIP-Pakete
 bereitgestellt. OpenCode übernimmt die Repository-Integration, die technische

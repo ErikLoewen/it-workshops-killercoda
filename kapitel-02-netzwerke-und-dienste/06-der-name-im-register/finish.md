@@ -1,0 +1,47 @@
+# Der Mann im Register
+
+Die Namensauflösung ist berichtigt. Beide Namen führen zur vorgesehenen HTTP-Anwendung.
+
+## Was ist hängen geblieben?
+
+Beantworte zuerst aus dem Gedächtnis:
+
+1. Was ist der Unterschied zwischen einem DNS-Namen und einer IP-Adresse?
+2. Warum können dig und getent hosts unterschiedliche Adressen anzeigen?
+3. Was prüfst du, wenn eine Anwendung per IP funktioniert, per Name aber nicht?
+4. Kann eine richtige Namenszuordnung die Identität eines Absenders beweisen?
+
+<details>
+<summary>Antworten zur Selbstkontrolle</summary>
+
+1. Ein Name ist eine Bezeichnung. Eine IP-Adresse wird für die Netzwerkkommunikation verwendet; mehrere Namen können auf dieselbe Adresse zeigen.
+2. Dig fragt DNS direkt ab. Getent verwendet die Systemauflösung nach NSS, die hier zuerst die Hosts-Datei berücksichtigt.
+3. Vergleiche DNS-Abfrage und Systemauflösung, untersuche die lokale Zuordnung und prüfe danach die wirkliche HTTP-Antwort. Das ist auch bei späteren Container-Diensten mit internen Namen hilfreich.
+4. Nein. Eine Namenszuordnung bezeichnet eine Adresse, nicht die tatsächliche Person hinter einer Antwort.
+</details>
+
+Der CHECK weist den funktionierenden Endzustand nach. Deine Erklärung zeigt zusätzlich, ob du den Zusammenhang verstanden hast.
+
+---
+
+Auf dem Schreibtisch liegt noch das Stationsregister. Die Antwort der Gegenstelle enthält eine Personalreferenz. Du vergleichst sie mit den Unterlagen.
+
+`cat stationsregister.txt`{{exec}}
+
+Die Referenz verweist auf einen archivierten Vorfallbericht.
+
+`cat archiv/vorfall-H-26.txt`{{exec}}
+
+Du legst den Vorfallbericht neben die letzte empfangene Meldung.
+
+Noch einmal vergleichst du den Namen.
+
+John Morgan.
+
+Vier Tage zuvor wurde sein Tod bestätigt. Seitdem steht sein Name nicht mehr im Dienstregister.
+
+Dennoch trägt die Nachricht auf deinem Schreibtisch seine Signatur.
+
+Die Adresse stimmt. Die Leitung funktioniert. Wer tatsächlich geantwortet hat, weißt du nicht.
+
+**Ende von 02.06 – Der Name im Register**

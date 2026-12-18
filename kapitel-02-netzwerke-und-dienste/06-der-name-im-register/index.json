@@ -1,0 +1,16 @@
+{
+  "title": "02.06 – Der Name im Register",
+  "description": "Untersuche DNS und lokale Namensauflösung, korrigiere fehlerhafte Zuordnungen und erreiche die Gegenstelle über ihren Namen.",
+  "details": {
+    "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
+    "steps": [
+      {"title": "Eine Adresse, zwei Namen", "text": "step1-eine-adresse-zwei-namen.md"},
+      {"title": "Das Verzeichnis der Namen", "text": "step2-das-verzeichnis-der-namen.md"},
+      {"title": "Das lokale Verzeichnis", "text": "step3-das-lokale-verzeichnis.md"},
+      {"title": "Den Eintrag berichtigen", "text": "step4-den-eintrag-berichtigen.md"},
+      {"title": "Der Name im Register", "text": "challenge.md", "verify": "verify.sh"}
+    ],
+    "finish": {"text": "finish.md"}
+  },
+  "backend": {"imageid": "ubuntu"}
+}
