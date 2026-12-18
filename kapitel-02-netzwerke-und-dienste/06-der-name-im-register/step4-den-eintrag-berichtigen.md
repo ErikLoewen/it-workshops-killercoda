@@ -1,21 +1,92 @@
 # Den Eintrag berichtigen
 
-Der Fehler ist eingegrenzt. Ändere jetzt nur die fehlerhafte lokale Zuordnung für status.xebico.example. Die zweite Zuordnung benötigst du anschließend für die Challenge.
+Jetzt prüfen wir den Statusnamen aus dem Übertragungsvermerk. Der DNS-Server kennt ihn bereits.
 
-Verwende die Adresse, die du selbst per DNS ermittelt hast.
+## Zwei verschiedene Antworten
 
-## Die lokale Datei korrigieren
+`dig @10.26.2.20 status.xebico.example A +short`{{exec}}
+
+`getent hosts status.xebico.example`{{exec}}
+
+Erwarteter Ausgangszustand:
+
+| Abfrage | Ermittelte IP-Adresse |
+|---|---|
+| dig | 10.26.2.26 |
+| getent hosts | 10.26.2.20 |
+
+Warum?
+
+`cat /etc/hosts`{{exec}}
+
+In der Datei steht ein veralteter Eintrag für status.xebico.example. Linux verwendet in unserer Nachtstation zuerst die lokale Zuordnung. Erst wenn dort kein passender Treffer vorhanden ist, verwendet es DNS.
+
+Die Reihenfolge ist in /etc/nsswitch.conf hinterlegt. Sie heißt Name Service Switch (NSS). Sie bestimmt hier, welche Namensquelle Linux zuerst nutzt.
+
+`grep '^hosts:' /etc/nsswitch.conf`{{exec}}
+
+```text
+hosts: files dns
+```
+
+files bedeutet lokale Dateien, dns bedeutet DNS. Andere Linux-Systeme können anders konfiguriert sein.
+
+**Vorhersage:** Wird die HTTP-Anfrage unter dem Statusnamen jetzt funktionieren?
+
+`curl -i --max-time 3 http://status.xebico.example:4282/status`{{exec}}
+
+Die Verbindung schlägt fehl. Der Name wurde aufgelöst, aber auf die falsche IP-Adresse. Auf 10.26.2.20:4282 lauscht kein HTTP-Dienst. Du bekommst deshalb keine HTTP-Statuszeile. Der Dienst selbst funktionierte in Schritt 1.
+
+## Dein Auftrag
+
+Berichtige ausschließlich die lokale Zeile für status.xebico.example. Verwende die bereits per DNS ermittelte richtige Adresse. Lass alle anderen Einträge unverändert.
+
+Bearbeite die Datei nur im vorbereiteten Terminal als telegrafist. Prüfe bei Unsicherheit mit whoami, ob du im Teilnehmerkonto bist. Arbeite nicht als root. Die Hosts-Datei in diesem Lab ist eine isolierte, vorbereitete Kopie; du brauchst kein sudo.
 
 `nano /etc/hosts`{{exec}}
 
-In diesem Lab ist nur die eingebundene Hosts-Datei für dich schreibbar. Auf einem üblichen Linux-System ist sie normalerweise administrativ geschützt. Verwende hier kein sudo.
-
-Ändere die Adresse in der einen Zeile. Speichere mit Strg+O, bestätige mit Enter und beende Nano mit Strg+X.
+Speichere mit Strg+O, bestätige mit Enter und beende Nano mit Strg+X.
 
 <details>
-<summary>Falls der Editor die eingebundene Datei nicht speichern kann</summary>
+<summary>Hinweis 1 – Konzept</summary>
 
-Manche Editoren versuchen, die Datei vollständig zu ersetzen. Bei einer einzeln eingebundenen Datei funktioniert das nicht. Bearbeite in diesem Fall eine Kopie und schreibe sie anschließend in die vorhandene Datei zurück:
+Die lokale Zuordnung muss mit dem richtigen DNS-Eintrag übereinstimmen.
+</details>
+<details>
+<summary>Hinweis 2 – Werkzeug</summary>
+
+Verwende nano zur Korrektur. Prüfe mit getent hosts, danach mit curl.
+</details>
+<details>
+<summary>Hinweis 3 – Struktur</summary>
+
+Ändere die IP-Adresse vor status.xebico.example von 10.26.2.20 auf die per DNS ermittelte Adresse. Verwende anschließend die URL aus Schritt 1.
+</details>
+<details>
+<summary>Vollständiger Lösungsweg</summary>
+
+Die korrigierte Zeile lautet:
+
+```text
+10.26.2.26 status.xebico.example
+```
+
+Prüfe:
+
+```bash
+getent hosts status.xebico.example
+curl -i --max-time 3 http://status.xebico.example:4282/status
+```
+
+Erwartet: 10.26.2.26 sowie HTTP 200 und XEBICO // LEITUNG BEREIT.
+
+Auch das Entfernen ausschließlich der veralteten Zeile wäre möglich, weil der richtige DNS-Eintrag vorhanden ist.
+</details>
+
+<details>
+<summary>Falls Nano die Datei nicht speichern kann</summary>
+
+Bearbeite eine Kopie im Home-Verzeichnis und schreibe sie in die bereits eingebundene Lab-Datei zurück:
 
 ```bash
 cp /etc/hosts ~/hosts-entwurf.txt
@@ -29,52 +100,21 @@ Kontrolliere die Kopie sorgfältig und übertrage sie mit:
 cat ~/hosts-entwurf.txt > /etc/hosts
 ```
 
-Das Zeichen > ersetzt hier den Inhalt der vorbereiteten Lab-Datei. Nutze diesen Weg ausschließlich in der bestätigten Teilnehmer-Shell. Bei erneutem Fehler wende dich an die Kursleitung.
+Das Zeichen > ersetzt hier den Inhalt der vorbereiteten Lab-Datei. Nutze dies nur im bestätigten Teilnehmerkontext. Bei wiederholten Fehlern melde dich bei der Kursleitung.
 </details>
 
-## Kontrolliere deine Änderung
-
-Prüfe zunächst die lokale Namensauflösung und anschließend die HTTP-Anwendung unter demselben Namen. Frage zum Vergleich den DNS-Server nochmals ab.
-
-<details>
-<summary>Hinweis 1 – Konzept</summary>
-
-Der Systemresolver soll die Adresse der richtigen Anwendung liefern. Danach prüfst du die tatsächliche HTTP-Antwort.
-</details>
-<details>
-<summary>Hinweis 2 – Werkzeug</summary>
-
-Nutze getent hosts, curl und dig.
-</details>
-<details>
-<summary>Hinweis 3 – Struktur</summary>
-
-Behalte Port 4282 und die Ressource /status bei. Verwende den Statusnamen anstelle der IP-Adresse.
-</details>
-<details>
-<summary>Vollständiger Lösungsweg</summary>
-
-Die korrigierte Zeile lautet:
-
-```text
-10.26.2.26 status.xebico.example
-```
-
-```bash
-getent hosts status.xebico.example
-curl -i --max-time 3 http://status.xebico.example:4282/status
-dig @10.26.2.20 status.xebico.example A +short
-```
-
-Getent und dig liefern die richtige Adresse. Curl zeigt HTTP 200 und XEBICO // LEITUNG BEREIT.
-
-Auch das Entfernen der falschen lokalen Zeile ist eine gültige Alternative: Ohne lokalen Treffer greift die konfigurierte DNS-Auflösung. Die übrigen Einträge bleiben erhalten.
-</details>
-
-**Erkläre:** Warum hat die Korrektur getent verändert, nicht aber die DNS-Antwort?
+**Kontrolliere:** Liefert dig nach deiner Änderung immer noch dieselbe IP-Adresse? Warum?
 
 <details>
 <summary>Selbstkontrolle</summary>
 
-Getent verwendet die lokale Datei als eine Quelle der Systemauflösung. Dig befragt dagegen den DNS-Server. Dessen Eintrag wurde nicht geändert.
+Ja. Du hast nur die lokale Datei geändert. Die DNS-Daten sind unverändert.
+</details>
+
+<details>
+<summary>Freiwillig: Welchen DNS-Server benutzt Linux?</summary>
+
+`cat /etc/resolv.conf`{{exec}}
+
+Der Eintrag nameserver 10.26.2.20 bezeichnet den voreingestellten DNS-Server des Labs. Bei dig mit @ hast du den Server ausdrücklich selbst angegeben. Ändere diese Datei nicht.
 </details>

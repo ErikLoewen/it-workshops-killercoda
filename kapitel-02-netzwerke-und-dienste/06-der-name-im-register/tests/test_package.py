@@ -12,8 +12,8 @@ class PackageTests(unittest.TestCase):
         d = data["details"]
         self.assertEqual(d["intro"], {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"})
         self.assertEqual([x["text"] for x in d["steps"]], [
-            "step1-eine-adresse-zwei-namen.md", "step2-das-verzeichnis-der-namen.md",
-            "step3-das-lokale-verzeichnis.md", "step4-den-eintrag-berichtigen.md", "challenge.md"])
+            "step1-eine-adresse-zwei-namen.md", "step2-das-lokale-verzeichnis.md",
+            "step3-das-verzeichnis-der-namen.md", "step4-den-eintrag-berichtigen.md", "challenge.md"])
         self.assertEqual(d["steps"][-1]["verify"], "verify.sh")
         self.assertTrue(all("verify" not in x for x in d["steps"][:-1]))
         self.assertEqual(d["finish"], {"text": "finish.md"})
@@ -60,3 +60,24 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn("lf0205-", SETUP)
         self.assertFalse((ROOT / "structure.json").exists())
         self.assertFalse(any(p.name.startswith("07-") for p in ROOT.iterdir()))
+
+    def test_foundations_before_diagnosis(self):
+        intro = (ROOT / "intro.md").read_text()
+        self.assertIn("Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.", intro)
+        s1 = (ROOT / "step1-eine-adresse-zwei-namen.md").read_text()
+        s2 = (ROOT / "step2-das-lokale-verzeichnis.md").read_text()
+        s3 = (ROOT / "step3-das-verzeichnis-der-namen.md").read_text()
+        s4 = (ROOT / "step4-den-eintrag-berichtigen.md").read_text()
+        self.assertIn("Name -> Namensauflösung -> IP-Adresse", s1)
+        self.assertIn("getent hosts nachtstation", s2)
+        self.assertIn("getent hosts localhost", s2)
+        self.assertIn("dig @10.26.2.20 status.xebico.example A +short", s3)
+        self.assertIn("getent hosts hafenrelais.example", s3)
+        self.assertIn("hosts: files dns", s4)
+        self.assertIn("nano /etc/hosts", s4)
+        self.assertNotIn("nano /etc/hosts", s1 + s2 + s3)
+        self.assertIn("Freiwillig: Die ausführliche DNS-Antwort", s3)
+        self.assertIn("Freiwillig: Welchen DNS-Server benutzt Linux?", s4)
+        for text in (intro, s1, s2, s3, s4, (ROOT / "challenge.md").read_text(), (ROOT / "finish.md").read_text()):
+            self.assertNotIn("Docker", text)
+            self.assertNotIn("Container-Netzwerk", text)

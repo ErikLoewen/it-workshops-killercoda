@@ -1,10 +1,12 @@
 # Kapitel 02 – Workshop 02.06: Der Name im Register
 
-Version v1.0-rc1, bildloser Release Candidate. Keine praktische Produktionsfreigabe.
+Version v1.0-rc2, bildloser Release Candidate. Keine praktische Produktionsfreigabe.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/06-der-name-im-register/.
 
 Die HTTP-Anwendung aus 02.05 antwortet weiterhin auf 10.26.2.26:4282/status. Im selben Lab-Hafenrelais läuft ein ausschließlich lokaler DNS-Dienst unter 10.26.2.20:53. Zwei veraltete lokale Hosts-Zuordnungen übersteuern die richtigen DNS-Datensätze. Die Teilnehmer korrigieren beide und prüfen den Zugriff per curl.
+
+RC2: didaktische Revision. Zuerst IP/Name und funktionierende lokale Auflösung, danach DNS, schließlich die gemeinsame Fehlersuche. Vertiefungen zu TTL, NXDOMAIN und Resolver-Konfiguration sind optional. Intro gemäß neuem gemeinsamen Standard. Netzwerkarchitektur, Dienste und CHECK-Kriterien unverändert; Runtime-Versionsmarker auf RC2 angepasst.
 
 ## Verwendung
 

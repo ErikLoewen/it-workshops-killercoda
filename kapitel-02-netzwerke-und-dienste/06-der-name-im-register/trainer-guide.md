@@ -1,17 +1,20 @@
-# Trainerleitfaden – 02.06 v1.0-rc1
+# Trainerleitfaden – 02.06 v1.0-rc2
 
 ## Ausrichtung und Zeit
 
-Voraussetzung: Linux-Grundlagen, Netzwerkidentität, Routing, Listener, Bind-Adressen und HTTP aus 02.01–02.05. Sechs Lernziele nach freigegebener Konzeption: Begriffe unterscheiden, A-Record per dig abfragen, Hosts-Datei interpretieren, NSS gegen DNS vergleichen, lokale Fehlzuordnung korrigieren, HTTP über Namen prüfen. 30 Minuten ab Sitzungsstart (2/4/5/5/5/7/2), plus 15 Minuten individuelle Reserve und 15 Minuten Puffer. Dauer noch nicht empirisch geprüft.
+Voraussetzung: Linux-Grundlagen, Netzwerkidentität, Routing, Listener, Bind-Adressen und HTTP aus 02.01–02.05. Vier reduzierte Lernziele nach didaktischer RC2-Revision: Namen und IP-Adressen unterscheiden, lokale Namenszuordnung und DNS-Abfragen untersuchen, falsche Namenszuordnungen korrigieren, Zugriff per Name überprüfen. NSS ist ein erklärendes Konzept, keine Administration. 30 Minuten ab Sitzungsstart (2/4/4/5/7/6/2), plus 15 Minuten individuelle Reserve und 15 Minuten Puffer. Dauer noch nicht empirisch geprüft.
 
-| Phase | Nachweis |
-|---|---|
-| Schritt 1 | Vorhersage, HTTP-IP erfolgreich und Namenszugriff gescheitert |
-| Schritt 2 | Direkter A-Record für Statusname |
-| Schritt 3 | NSS-Ergebnis widerspricht DNS; Erklärung mit files dns |
-| Schritt 4 | Minimale Korrektur, getent und curl erfolgreich, DNS unverändert |
-| Challenge | Zweite Namenszuordnung selbst diagnostiziert und korrigiert |
-| Finish | Eigene Erklärung, Transfer und unabhängiger narrativer Befund |
+| Phase | Min. | Nachweis |
+|---|---:|---|
+| Intro | 2 | Bereitschaft, Auftrag |
+| Schritt 1 | 4 | HTTP per IP erfolgreich; URL aus Namen, Port und Pfad bilden |
+| Schritt 2 | 4 | Richtige lokale Namen nachtstation und localhost auflösen; Vorhersage prüfen |
+| Schritt 3 | 5 | DNS-Serveradresse von der gesuchten Adresse unterscheiden; DNS-only-Name per dig und getent |
+| Schritt 4 | 7 | Abweichende Ergebnisse vergleichen, NSS-Reihenfolge erklären, ersten Eintrag korrigieren und HTTP prüfen |
+| Challenge | 6 | Zweite Namenszuordnung selbst diagnostiziert und korrigiert |
+| Finish | 2 | Eigene Erklärung und unabhängiger narrativer Befund |
+
+RC2 vermittelt zuerst den funktionierenden Normalfall. Direkte DNS-Abfragen starten mit +short; vollständige Antwort, TTL, NXDOMAIN und resolv.conf sind freiwillige Vertiefungen. Kein Pflichtwissen über DNS-Klassen, Caching-Details, Reverse-DNS oder DNS-Serveradministration. Der Name Service Switch (NSS) wird erst bei der beobachteten Abweichung erklärt. Der Teilnehmer soll nicht DNS oder die NSS-Konfiguration verändern.
 
 Didaktik: Worked Example, Kontrastpaar, Hypothesentest, Hilfenabbau, Selbst-Erklärung und Abruf. Keine automatische Bewertung von Verständnissätzen. Hinweise sind freiwillig; nicht wegen Hilfenutzung sanktionieren.
 
@@ -27,7 +30,7 @@ HTTP: 10.26.2.26:4282, Python-Standardbibliothek, GET /status und GET /register.
 
 ## Betrieb und Rechte
 
-Setup-Status /run/labforge-0206-rc1.status, Version /var/lib/labforge-0206/ready. Root legt neue Lab-Ressourcen an und startet die Dienste; xebico-svc und telegrafist haben getrennte UIDs. dnsmasq startet für Port 53 privilegiert und wechselt auf xebico-svc. Keine allgemeinen sudo-Rechte; Teilnehmer erhält nur Gruppenschreibrecht für die isolierte Hosts-Datei. /etc/netns/lf0206-nacht ist root-eigen. Die beiden weiteren Resolver-Dateien werden read-only für Teilnehmer eingebunden. Der Context-Guard vergleicht Geräte-/Inode-Identität aller drei Dateien, die Host-Originale, Netzwerk-Namespace, UID und Schutz der Konfiguration. Aktiver Host-nscd oder fehlendes Mount-Ziel führt zum Fail-Closed-Abbruch; keine globale Resolver-Reparatur.
+Setup-Status /run/labforge-0206-rc2.status, Version /var/lib/labforge-0206/ready. Root legt neue Lab-Ressourcen an und startet die Dienste; xebico-svc und telegrafist haben getrennte UIDs. dnsmasq startet für Port 53 privilegiert und wechselt auf xebico-svc. Keine allgemeinen sudo-Rechte; Teilnehmer erhält nur Gruppenschreibrecht für die isolierte Hosts-Datei. /etc/netns/lf0206-nacht ist root-eigen. Die beiden weiteren Resolver-Dateien werden read-only für Teilnehmer eingebunden. Der Context-Guard vergleicht Geräte-/Inode-Identität aller drei Dateien, die Host-Originale, Netzwerk-Namespace, UID und Schutz der Konfiguration. Aktiver Host-nscd oder fehlendes Mount-Ziel führt zum Fail-Closed-Abbruch; keine globale Resolver-Reparatur.
 
 Der Guard läuft beim Setup, vor der interaktiven Shell und bei CHECK. ip netns exec erzeugt für jeden Aufruf den Mount-Kontext neu; derselbe hosts-Inode wird eingebunden, damit alle Aufrufe die bearbeitete Datei sehen. Bei Nano-Speicherfehlern ist die im Teilnehmertext beschriebene Kopie und In-place-Rückschreibung ohne privilegierten Helper zulässig. Arbeitsverzeichnis ist geschützt; Entwurf daher im Teilnehmer-Home.
 

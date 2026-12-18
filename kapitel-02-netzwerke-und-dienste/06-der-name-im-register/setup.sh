@@ -11,14 +11,14 @@ station=lf0206-nacht
 gateway=lf0206-dach
 relay=lf0206-hafen
 config="/etc/netns/$station"
-version=0206-v1.0-rc1
-status=/run/labforge-0206-rc1.status
+version=0206-v1.0-rc2
+status=/run/labforge-0206-rc2.status
 [[ $EUID -eq 0 ]] || { echo 'Setup-Fehler: Nur root in einer frischen Wegwerf-VM.' >&2; exit 1; }
 exec 9>/run/labforge-0206.lock
 flock -n 9 || { echo 'Setup laeuft bereits.' >&2; exit 1; }
 status_write() {
   local tmp
-  tmp=$(mktemp /run/.labforge-0206-rc1.XXXXXX)
+  tmp=$(mktemp /run/.labforge-0206-rc2.XXXXXX)
   printf '%s\n' "$1" >"$tmp"
   chmod 0644 "$tmp"
   mv -f -- "$tmp" "$status"

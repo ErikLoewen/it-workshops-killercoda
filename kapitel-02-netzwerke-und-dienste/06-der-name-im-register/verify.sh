@@ -4,7 +4,7 @@ export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 state=/var/lib/labforge-0206
 station=lf0206-nacht
 fail() { printf 'Technischer Prueffehler: %s\n' "$*" >&2; exit 1; }
-[[ -f "$state/ready" && $(<"$state/ready") == 0206-v1.0-rc1 ]] || fail 'Uebungsnetz nicht vorbereitet.'
+[[ -f "$state/ready" && $(<"$state/ready") == 0206-v1.0-rc2 ]] || fail 'Uebungsnetz nicht vorbereitet.'
 [[ -e "/run/netns/$station" && -e /run/netns/lf0206-hafen && -e /run/netns/lf0206-dach ]] || fail 'Uebungsnetz fehlt.'
 if [[ $EUID -eq 0 ]]; then
   # Killercoda may launch CHECK in the host root context: enter the exact

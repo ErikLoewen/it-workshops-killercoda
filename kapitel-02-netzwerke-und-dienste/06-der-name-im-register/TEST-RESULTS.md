@@ -1,4 +1,19 @@
-# Testresultate – 02.06 v1.0-rc1
+# Testresultate – 02.06 v1.0-rc2
+
+## RC2 – Angaben aus dem gelieferten Paket
+
+Didaktische Revision: funktionierender Normalfall vor der Fehlersuche;
+lokale Hosts-Auflösung vor direkter DNS-Abfrage. NSS wird erst nach
+beobachteter Abweichung erklärt. TTL, NXDOMAIN und Resolver-Konfiguration
+sind optionale Vertiefungen. Schrittdateien 2 und 3 sind neu benannt;
+Index, Musterlösung, Trainerleitfaden, Testplan und Pakettests angepasst.
+Netzwerk, Dienste und CHECK-Logik bleiben bis auf Versionsmarker unverändert.
+
+Der mitgelieferte Prüfbericht nennt 52 eindeutige Testfälle: 51 bestanden,
+ein dnsmasq-Parsertest mangels installiertem dnsmasq übersprungen.
+Diese Angaben betreffen die externe Arbeitsumgebung, nicht die Integration.
+
+## Historischer Prüfbericht – v1.0-rc1
 
 Datum: 17.12.2026. Umgebung: unprivilegierte ChatGPT-Arbeitsumgebung (UID 1000), nicht Killercoda. Kein Zugriff auf privilegierte Netzwerk- oder Mount-Namespaces. Die Szenariodateien wurden außerhalb des Repositorys erstellt; keine Commits, Pushes oder Änderungen an bestehenden Workshops.
 
@@ -64,3 +79,29 @@ Entwicklungsrechner nicht ausgeführt. Tatsächliche Mount-/Netzwerkisolation,
 DNS-/NSS-Auflösung im Lab, gerouteter HTTP-Zugriff, Nano-Speicherverhalten,
 Reconnect, Plattformdarstellung und Bearbeitungszeit bleiben praktisch
 zu prüfen. Illustrationen sind noch nicht enthalten.
+
+## Repository-Aktualisierung auf RC2 am 18.12.2026
+
+RC2 übernommen und nach ausdrücklicher Zustimmung mit den vorhandenen
+Änderungen an Intro und erstem Schritt zusammengeführt. Die Überschrift
+`## Lernziele`, der gemeinsame Intro-Abschlusstext und die aufgabenspezifischen
+Sicherheitshinweise im ersten Schritt bleiben erhalten.
+Änderungen außerhalb von 02.06 wurden nicht übernommen; nur die
+Kapitelübersicht wurde auf RC2 aktualisiert.
+
+Die beiden alten Schrittdateien wurden durch die neu benannten RC2-Dateien
+ersetzt. Index, Hilfen, Musterlösung, Trainerleitfaden und Tests bilden
+die neue Reihenfolge ab: zuerst funktionierende lokale Auflösung, dann
+DNS, danach die Fehlerdiagnose. Das reduziert notwendige neue Begriffe
+zu Beginn; optionale Vertiefungen bleiben verfügbar.
+
+Erneut bestanden: sieben Pakettests im Vorlauf und 52/52 eindeutige Tests
+der vollständigen Suite, ohne übersprungene Tests. Der echte dnsmasq-Parser
+ist hier verfügbar und bestand ebenfalls. Bash-Syntax von
+`tests/live-check.sh` sowie `git diff --check` für den Änderungsumfang geprüft.
+
+Keine neue Webrecherche: Die Revision ändert Didaktik und Versionsmarker,
+nicht Netzwerkarchitektur oder CHECK-Kriterien. Technische Quellen stehen
+im RC1-Integrationsbericht. Das vollständige Setup und der Live-Test wurden
+nicht ausgeführt. Praktische Killercoda-Abnahme und Illustrationen bleiben
+offen.

@@ -15,8 +15,8 @@ Beantworte zuerst aus dem Gedächtnis:
 <summary>Antworten zur Selbstkontrolle</summary>
 
 1. Ein Name ist eine Bezeichnung. Eine IP-Adresse wird für die Netzwerkkommunikation verwendet; mehrere Namen können auf dieselbe Adresse zeigen.
-2. Dig fragt DNS direkt ab. Getent verwendet die Systemauflösung nach NSS, die hier zuerst die Hosts-Datei berücksichtigt.
-3. Vergleiche DNS-Abfrage und Systemauflösung, untersuche die lokale Zuordnung und prüfe danach die wirkliche HTTP-Antwort. Das ist auch bei späteren Container-Diensten mit internen Namen hilfreich.
+2. Dig fragt DNS direkt ab. Getent verwendet die Systemauflösung, die hier zuerst die Hosts-Datei berücksichtigt.
+3. Vergleiche DNS-Abfrage und Systemauflösung, untersuche die lokale Zuordnung und prüfe danach die wirkliche HTTP-Antwort.
 4. Nein. Eine Namenszuordnung bezeichnet eine Adresse, nicht die tatsächliche Person hinter einer Antwort.
 </details>
 

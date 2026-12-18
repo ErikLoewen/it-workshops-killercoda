@@ -14,7 +14,7 @@ Release Candidates für den praktischen Killercoda-Test eingebunden:
 - [02.05 – Meldung an Xebico](05-meldung-an-xebico/)
   (v1.0-rc2, mit Illustrationen, praktische Abnahme ausstehend)
 - [02.06 – Der Name im Register](06-der-name-im-register/)
-  (v1.0-rc1, praktische Abnahme und Illustrationen ausstehend)
+  (v1.0-rc2, praktische Abnahme und Illustrationen ausstehend)
 
 Die neuen Workshops werden in ChatGPT konzipiert und als vollständige ZIP-Pakete
 bereitgestellt. OpenCode übernimmt die Repository-Integration, die technische

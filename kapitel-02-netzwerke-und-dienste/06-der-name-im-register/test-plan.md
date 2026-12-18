@@ -1,4 +1,4 @@
-# Testplan – 02.06 v1.0-rc1
+# Testplan – 02.06 v1.0-rc2
 
 ## Lokal, unprivilegiert
 
@@ -21,6 +21,7 @@ In frischer wegwerfbarer Ubuntu-VM. `tests/live-check.sh --fresh-disposable-vm` 
 | Netzwerk | Alle drei Namespaces, definierte Interfaces/Routen, keine Host-veth bzw. externe Route im Gateway |
 | Baseline | GET /status per IP 200, beide Namen anfangs über NSS .20 und über DNS .26 |
 | DNS-only | hafenrelais.example per dig und getent .20, unbekannt.example NXDOMAIN, TCP-DNS funktioniert |
+| Geführte Grundlagen | Schritt 1 IP-Zugriff und URL übertragen; Schritt 2 getent hosts nachtstation/localhost; Schritt 3 dig status und DNS-only-Name; keine Pflichtvertiefung zu TTL, NXDOMAIN, resolv.conf |
 | Namensfehler | curl via falschem Status-/Challengenamen Fehler 7 ohne HTTP-Antwort; unbekannt.example ggf. curl 6; keine externen Anfragen |
 | Geführte Korrektur | nano /etc/hosts speichern, getent und curl erfolgreich; Challenge weiterhin negativ |
 | Fallback-Editor | Kopie im Home bearbeiten, Inhalt kontrollieren, In-place-Schreiben; Host-Hash unverändert |
@@ -36,7 +37,7 @@ In frischer wegwerfbarer Ubuntu-VM. `tests/live-check.sh --fresh-disposable-vm` 
 
 ## Pilot
 
-Sitzungsbeginn als Zeitnull erfassen. Regulär ca. 30 min, 15 min individuelle Reserve, 15 min Puffer. Messwerte und Beobachtungen erst nach praktischer Durchführung dokumentieren.
+Sitzungsbeginn als Zeitnull erfassen. Regulär ca. 30 min (2/4/4/5/7/6/2), 15 min individuelle Reserve, 15 min Puffer. Messwerte und Beobachtungen erst nach praktischer Durchführung dokumentieren.
 
 | Kürzel | Setup Min. | Pflichtbearbeitung Min. | Gesamt Min. | Hilfestufe | Fehlversuche | Selbst-Erklärung 0–2 | Abbruch |
 |---|---|---|---|---|---|---|---|

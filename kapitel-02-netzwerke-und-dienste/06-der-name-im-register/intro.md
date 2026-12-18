@@ -14,18 +14,19 @@ Zwischen den Unterlagen der Nachtstation findest du einen älteren Übertragungs
 
 ## Dein Auftrag
 
-Untersuche die Namensauflösung der Nachtstation, berichtige die falschen Zuordnungen und gleiche den Namen der Gegenstelle mit dem Stationsregister ab.
+Finde heraus, wie Linux die IP-Adresse zu einem Namen ermittelt. Korrigiere anschließend die fehlerhaften Zuordnungen und gleiche den Namen der Gegenstelle mit dem Stationsregister ab.
+
+## Lernziele
 
 Am Ende kannst du:
 
-- Hostname, Domainname und IP-Adresse unterscheiden,
-- DNS-Abfragen mit dig durchführen,
-- die lokale und systemweite Namensauflösung untersuchen,
-- eine falsche Namenszuordnung berichtigen und mit curl überprüfen,
-- erklären, warum eine korrekte Namenszuordnung keine Person identifiziert.
+- erklären, wozu Namen und IP-Adressen dienen,
+- lokale Namenszuordnungen und DNS-Abfragen untersuchen,
+- eine falsche Namenszuordnung erkennen und korrigieren,
+- prüfen, ob eine Anwendung unter ihrem Namen erreichbar ist.
 
-Das hilft dir später auch bei der Fehlersuche in Container-Netzwerken.
+**Zeit:** ca. 30 Minuten.
 
-**Zeit:** ca. 30 Minuten. Warte, bis im Terminal **Nachtstation bereit.** erscheint. Alle Dienste und Dateien sind vorbereitet; eine frühere Sitzung ist nicht notwendig.
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
 
-Arbeite nur im vorgesehenen Terminal der Nachtstation als telegrafist. Die Hosts-Datei ist ausschließlich für dieses Lab eingebunden. Ändere keine anderen System- oder Netzwerkeinstellungen. Bei einem Setup-Fehler oder verlorenem Teilnehmerkontext starte eine frische Sitzung; bei erneutem Fehler melde dich bei der Kursleitung.
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.
