@@ -82,6 +82,7 @@ class Package(unittest.TestCase):
         self.assertTrue(open_details < finish.index("SOL-III") < close_details)
         self.assertNotIn("SOL-III", finish[close_details:])
     def test_image_assets(self):
+        referenced = []
         for path in [*ROOT.glob("step*.md"), ROOT/"intro.md", ROOT/"challenge.md", ROOT/"finish.md"]:
             text = path.read_text()
             refs = re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", text)
@@ -90,8 +91,21 @@ class Package(unittest.TestCase):
                 self.assertTrue(alt.strip())
                 self.assertTrue(url.startswith("./assets/") and url.endswith(".webp"))
                 self.assertTrue((ROOT / url).is_file())
-                self.assertEqual((ROOT / url).read_bytes()[:4], b"RIFF")
-        self.assertEqual(list((ROOT / "assets").glob("*.webp")), [])  # RC1 deliberately image-free
+                data = (ROOT / url).read_bytes()
+                self.assertEqual(data[:4], b"RIFF")
+                self.assertEqual(data[8:12], b"WEBP")
+                referenced.append((ROOT / url).resolve())
+        assets = {p.resolve() for p in (ROOT / "assets").glob("*.webp")}
+        self.assertEqual(len(referenced), 9)
+        self.assertEqual(set(referenced), assets)
+        self.assertEqual(len(assets), 9)
+        finish = (ROOT / "finish.md").read_text()
+        start = finish.index("<details>", finish.index("curl -i --max-time 3"))
+        end = finish.index("</details>", start)
+        self.assertEqual(finish[start:end].count("!["), 5)
+        self.assertEqual(finish.count("!["), 5)
+        for i in range(5, 10):
+            self.assertIn(f"./assets/0208-{i:02d}-", finish[start:end])
     def test_no_browser_links_for_lab_http(self):
         # Remove fenced code blocks and inline code; no bare HTTP URL in prose.
         for path in [*ROOT.glob("step*.md"), ROOT/"intro.md", ROOT/"challenge.md", ROOT/"finish.md"]:

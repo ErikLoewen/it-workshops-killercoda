@@ -47,6 +47,6 @@ test_story_and_hints (test_workshop.Package.test_story_and_hints) ... ok
 test_versions (test_workshop.Package.test_versions) ... ok
 
 ----------------------------------------------------------------------
-Ran 47 tests in 4.007s
+Ran 47 tests in 3.222s
 
 OK

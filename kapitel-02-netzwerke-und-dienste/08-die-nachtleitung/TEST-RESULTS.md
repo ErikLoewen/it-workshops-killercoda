@@ -1,4 +1,6 @@
-# Testresultate – 02.08 v1.0-rc1
+# Testresultate – 02.08 v1.0-rc2
+
+## Paketprüfung RC1 (historisch)
 
 Datum: 19.12.2026. ChatGPT-Arbeitsumgebung, unprivilegiert (UID 1000), Linux, Python 3.12.16.
 
@@ -68,3 +70,46 @@ auf dem Entwicklungsrechner ausgeführt. Tatsächliche Namespace-/Mount-
 Isolation, geroutete DNS-/NSS-/HTTP-Kommunikation, Plattformstart, Reconnect,
 Reset und Bearbeitungszeit bleiben praktisch zu prüfen.
 Illustrationen sind noch nicht enthalten.
+
+## Repository-Integration RC2 am 19.12.2026
+
+Das Archiv `kapitel-02-workshop-0208-die-nachtleitung-v1.0-rc2.zip`
+ergänzt neun WEBP-Illustrationen und die zugehörigen Bildtests.
+Alle Bilddateien und die aktualisierte Testsuite wurden bytegleich
+übernommen. Die Kapitelübersicht nennt nun v1.0-rc2 mit Illustrationen.
+
+Der gemeinsame Intro-Aufbau, die Sicherheitshinweise in Schritt 1 und
+die bisherige Integrationshistorie bleiben erhalten. Das Intro-Bild steht
+direkt unter dem Titel. Die drei technischen Grafiken unterstützen den
+Vergleich von Netzwerkweg, DNS-/Systemauflösung und Dienstfunktion.
+Keine Pflichtinformation steht ausschließlich in Bildern. Die fünf
+Finalbilder bleiben vollständig im erst nach dem Abruf zu öffnenden
+Dropdown. Lernziele, Hilfestufen und Zeitbudget bleiben unverändert.
+
+Erneut durchgeführt:
+
+- `./validate-package.sh`: **47/47 Tests bestanden**, keine Fehler und
+  keine übersprungenen Tests. Das aktuelle Protokoll liegt unter
+  `tests/local-test.log`.
+- Alle neun WEBP-Dateien mit `ffmpeg` vollständig und fehlerfrei dekodiert;
+  Abmessungen mit `ffprobe` geprüft: 1671 beziehungsweise 1672 × 941 Pixel.
+- Neun eindeutige relative Bildverweise, deutsche Alt-Texte, WEBP-Kennung
+  und Platzierung aller fünf Finalbilder durch den Paketvalidator geprüft.
+- Die drei technischen Grafiken visuell mit den Sollwerten und Aufgaben
+  verglichen; keine fachlichen Widersprüche festgestellt.
+- 86 Kapitel- und Szenarioreferenzen geprüft.
+- Laufzeitskripte, Runtime-Marker, CHECK, Challenge, Trainerleitfaden,
+  Live-Test, Validator und `index.json` gegenüber dem integrierten RC1
+  bytegleich bestätigt.
+- Offizielle Killercoda-Dokumentation erneut geprüft:
+  https://killercoda.com/creators, Abschnitt „Display Images in Markdown“.
+  Relative Bildpfade wie `./assets/image1.png` sind dokumentiert.
+
+Das vollständige Setup und der privilegierte Live-Test wurden nicht auf
+dem Entwicklungsrechner ausgeführt. Tatsächliche Namespace-/Mount-Isolation,
+geroutete DNS-/NSS-/HTTP-Kommunikation, Plattformstart, Reconnect, Reset,
+Bilddarstellung in Killercoda und Bearbeitungszeit bleiben praktisch zu
+prüfen.
+
+Status: **illustrierter RC2 zur praktischen Nachkontrolle**,
+keine Produktionsfreigabe. Fremde lokale Änderungen bleiben unberührt.

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0-rc2 – illustriertes Finale
+
+- Neun WEBP-Dateien mit relativen Markdown-Bildreferenzen und deutschen Alt-Texten eingebunden.
+- Fünf Finalbilder ausschließlich in der aufklappbaren letzten Eintragung; kein vorzeitiger visueller Spoiler.
+- Setup, CHECK und Runtime-Versionsmarker unverändert; Paketprüfung um vollständige Bildzuordnung erweitert.
+
 ## v1.0-rc1 – bildloses Finale
 
 - Unabhängige Abschlussmission mit drei kontrollierten, zusammenhängenden Fehlern.

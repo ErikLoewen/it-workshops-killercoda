@@ -1,4 +1,4 @@
-# Testplan – 02.08 v1.0-rc1
+# Testplan – 02.08 v1.0-rc2
 
 ## Lokal ausführbar (unprivilegiert)
 
@@ -38,6 +38,6 @@ Der Test prüft echten Namespace- und Mount-Kontext, Hosts-Bearbeitbarkeit und S
 - Finale Nachricht ausschließlich durch echten Abruf beobachten; Check-Ausgabe enthält keine Spoiler.
 - Neue Sitzung startet unabhängig; kein Projektbericht wird übertragen.
 - Zeit inklusive Lesen und Fehlerkorrektur erfassen. Bei langsameren Teilnehmern Hilfen nutzen; Ziel 30 min plus Reserve.
-- Illustrationen erst nach Fachabnahme ergänzen; relative WEBP-Referenzen und reale Darstellung prüfen.
+- Neun integrierte Illustrationen: relative WEBP-Referenzen und reale Darstellung in Killercoda prüfen, insbesondere die fünf Bilder im Finale-Dropdown.
 
 Die statischen und lokalen Tests ersetzen den Plattformlauf nicht.

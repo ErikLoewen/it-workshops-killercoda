@@ -2,6 +2,8 @@
 
 Im Stationsregister stehen zwei Namen für denselben Anschluss. Einer davon scheint weiterhin zu funktionieren.
 
+![Vergleich direkter DNS-Abfrage mit der Systemauflösung über Hosts-Datei und DNS.](./assets/0208-03-dns-und-nss.webp)
+
 ## Dein Auftrag
 
 Untersuche beide Namen und stelle sicher, dass sie über die Systemauflösung auf die richtige HTTP-Anwendung führen.

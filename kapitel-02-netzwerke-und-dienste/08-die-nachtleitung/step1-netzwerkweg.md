@@ -10,6 +10,8 @@ zur Verfügung.
 
 Lies die Schichtübergabe und die Wartungsanleitung. Die Unterlagen nennen den Sollzustand der Station.
 
+![HTTP-Pfad von Nachtstation über Gateway zur Gegenstelle; DNS-Server separat.](./assets/0208-02-kommunikationskette.webp)
+
 `cat uebergabe.txt`{{exec}}
 
 ## Dein Auftrag

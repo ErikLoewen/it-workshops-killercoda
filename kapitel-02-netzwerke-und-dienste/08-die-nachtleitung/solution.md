@@ -1,4 +1,4 @@
-# Musterlösung – 02.08 v1.0-rc1
+# Musterlösung – 02.08 v1.0-rc2
 
 Interne Trainerreferenz. Voraussetzung: Nachtstation bereit, Teilnehmerkonto telegrafist, Arbeitsverzeichnis ~/nachtstation. Keine früheren Sitzungsdaten. Kein sudo. Alle HTTP-URLs sind Terminalziele im Lab.
 

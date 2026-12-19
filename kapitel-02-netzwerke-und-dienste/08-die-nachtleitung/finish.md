@@ -21,9 +21,19 @@ Sieben Untersuchungen lang hast du versucht, die Herkunft der Nachrichten zu bes
 
 Du blickst auf den Vorfallbericht. Morgans Name steht immer noch dort.
 
+![Frisch gedruckte Nachricht mit XEBICO und OBJECT: SOL-III neben Morgans Personalakte.](./assets/0208-05-letzte-uebertragung.webp)
+
 Der Telegraph kommt zum Stillstand.
 
 Draußen regnet es weiter.
+
+![Leere Nachtstation mit stillstehendem Telegraphen und regennassen Fenstern.](./assets/0208-06-nachtstation.webp)
+
+![Nebelverhangene Hafenstadt mit einem beleuchteten Fenster der Nachtstation auf dem Hügel.](./assets/0208-07-hafenstadt.webp)
+
+![Die teilweise beleuchtete Erde in der Dunkelheit des Weltalls.](./assets/0208-08-sol-iii.webp)
+
+![Winzige Erde im Zentrum einer gewaltigen augenförmigen kosmischen Nebelstruktur.](./assets/0208-09-beobachtung.webp)
 
 </details>
 

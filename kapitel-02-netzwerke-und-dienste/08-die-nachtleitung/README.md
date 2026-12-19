@@ -1,10 +1,12 @@
 # Kapitel 02 – Workshop 02.08: Die Nachtleitung
 
-Version v1.0-rc1 – bildloser Release Candidate. Noch keine praktische Killercoda-Produktionsfreigabe.
+Version v1.0-rc2 – illustrierter Release Candidate. Noch keine praktische Killercoda-Produktionsfreigabe.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/08-die-nachtleitung/.
 
 Abschlussmission auf Basis von 02.06 RC3 und 02.07 RC3. Drei verknüpfte Fehler: veralteter Hosts-Override für xebico.example, kontrolliert gestoppter Prüfdienst mit gültiger Konfiguration, laufende Nachtzentrale mit falschem Upstream-Port. Nach der Wiederherstellung wird der letzte Datensatz von der tatsächlichen HTTP-Gegenstelle über die reparierte Nachtzentrale abgerufen. Keine Flag, keine neuen Pflichtwerkzeuge, keine Watcher.
+
+RC2 ergänzt neun freigegebene WEBP-Illustrationen. Die technische Implementierung und Runtime-Versionsmarker bleiben unverändert auf RC1.
 
 ## Architektur
 

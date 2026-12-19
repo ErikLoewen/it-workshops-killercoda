@@ -4,6 +4,8 @@ Die direkte Gegenstelle antwortet jetzt auch über beide Namen. Der lokale Prüf
 
 Du brauchst eine belastbare Vergleichsmöglichkeit, bevor du die Nachtzentrale untersuchst.
 
+![Drei unabhängige Prüfungen: Dienstzustand, Listener und erwartete HTTP-Antwort.](./assets/0208-04-dienstvergleich.webp)
+
 ## Dein Auftrag
 
 Finde heraus, warum der Prüfdienst nicht antwortet. Untersuche seinen Dienstzustand, die gespeicherte Konfiguration und den Listener. Entscheide auf Grundlage deiner Befunde, ob du etwas korrigieren musst oder der Dienst lediglich gestartet werden muss.
