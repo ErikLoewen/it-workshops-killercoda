@@ -27,6 +27,8 @@ Erwartet:
 
 Linux hat hier die Zuordnung aus seiner lokalen Datei verwendet. Die erste Spalte der Ausgabe enthält die ermittelte Adresse.
 
+![Linux liest /etc/hosts: localhost gehört zu 127.0.0.1, nachtstation zu 10.26.1.10.](./assets/0206-03-lokale-namensaufloesung.webp)
+
 ## Dein Auftrag
 
 Welche Adresse erwartest du für localhost? Lies den Eintrag und überprüfe deine Vermutung mit getent hosts.

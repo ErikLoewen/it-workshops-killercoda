@@ -27,6 +27,8 @@ Damit eine Anwendung eine Verbindung zu einem benannten Ziel herstellen kann, mu
 Name -> Namensauflösung -> IP-Adresse
 ```
 
+![Namensauflösung: status.xebico.example wird der IP-Adresse 10.26.2.26 zugeordnet.](./assets/0206-02-name-und-ip.webp)
+
 Ein Rechner kann einen eigenen Hostnamen haben, hier nachtstation. Ein Domainname ist ein hierarchisch aufgebauter Name. Er kann auch einen Dienst bezeichnen.
 
 Beispiel: status.xebico.example. Von rechts nach links gelesen:

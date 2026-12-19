@@ -1,12 +1,14 @@
 # Kapitel 02 – Workshop 02.06: Der Name im Register
 
-Version v1.0-rc2, bildloser Release Candidate. Keine praktische Produktionsfreigabe.
+Version v1.0-rc3, illustrierter Release Candidate. Keine praktische Produktionsfreigabe.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/06-der-name-im-register/.
 
 Die HTTP-Anwendung aus 02.05 antwortet weiterhin auf 10.26.2.26:4282/status. Im selben Lab-Hafenrelais läuft ein ausschließlich lokaler DNS-Dienst unter 10.26.2.20:53. Zwei veraltete lokale Hosts-Zuordnungen übersteuern die richtigen DNS-Datensätze. Die Teilnehmer korrigieren beide und prüfen den Zugriff per curl.
 
 RC2: didaktische Revision. Zuerst IP/Name und funktionierende lokale Auflösung, danach DNS, schließlich die gemeinsame Fehlersuche. Vertiefungen zu TTL, NXDOMAIN und Resolver-Konfiguration sind optional. Intro gemäß neuem gemeinsamen Standard. Netzwerkarchitektur, Dienste und CHECK-Kriterien unverändert; Runtime-Versionsmarker auf RC2 angepasst.
+
+RC3: Acht freigegebene WEBP-Bilder (vier Story-Illustrationen, vier technische Schaubilder) in `assets/`, mit Alt-Text und relativen Markdown-Pfaden. Die Bilddateien sind unverändert übernommen (1672 × 941 px). Setup, Dienste, CHECK, index.json und Runtime-Versionsmarker bleiben bewusst auf dem technischen Stand von RC2.
 
 ## Verwendung
 
@@ -21,4 +23,4 @@ RC2: didaktische Revision. Zuerst IP/Name und funktionierende lokale Auflösung,
 Die vorliegenden Tests ersetzen keine praktische FREE-Abnahme.
 Auf Benutzerauftrag als neues Szenario 02.06 in die Kapitelstruktur eingebunden.
 Kapitel 01 und die Szenarien 02.01–02.05 bleiben unverändert.
-Keine Bilder, keine Flaggen, keine Watcher.
+Acht Illustrationen, keine Flaggen, keine Watcher.

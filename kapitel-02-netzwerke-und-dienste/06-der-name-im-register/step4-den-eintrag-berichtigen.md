@@ -31,6 +31,8 @@ hosts: files dns
 
 files bedeutet lokale Dateien, dns bedeutet DNS. Andere Linux-Systeme können anders konfiguriert sein.
 
+![Im Lab liefert dig den korrekten DNS-Eintrag 10.26.2.26, während getent hosts zuerst die lokale Zuordnung 10.26.2.20 findet.](./assets/0206-05-fehlerhafte-namensaufloesung.webp)
+
 **Vorhersage:** Wird die HTTP-Anfrage unter dem Statusnamen jetzt funktionieren?
 
 `curl -i --max-time 3 http://status.xebico.example:4282/status`{{exec}}

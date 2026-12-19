@@ -2,6 +2,8 @@
 
 Der Statusname funktioniert wieder. In den Stationsunterlagen findest du einen zweiten Namen: xebico.example.
 
+![Aufgeschlagenes Stationsregister auf dem Schreibtisch der Nachtstation.](./assets/0206-06-das-stationsregister.webp)
+
 ## Dein Auftrag
 
 Stelle auch für diesen Namen die richtige Zuordnung wieder her und rufe das Register ab.

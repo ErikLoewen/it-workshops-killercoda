@@ -25,13 +25,37 @@ class PackageTests(unittest.TestCase):
                     self.assertTrue((ROOT / p).is_file() and not (ROOT / p).is_symlink())
 
     def test_markdown_and_image_mode(self):
+        expected = {
+            "intro.md": ["01-nachtstation-register"],
+            "step1-eine-adresse-zwei-namen.md": ["02-name-und-ip"],
+            "step2-das-lokale-verzeichnis.md": ["03-lokale-namensaufloesung"],
+            "step3-das-verzeichnis-der-namen.md": ["04-dns-namensaufloesung"],
+            "step4-den-eintrag-berichtigen.md": ["05-fehlerhafte-namensaufloesung"],
+            "challenge.md": ["06-das-stationsregister"],
+            "finish.md": ["07-archivierter-vorfallbericht", "08-morgans-signatur"],
+        }
+        seen = set()
         for f in ROOT.glob("*.md"):
             txt = f.read_text()
             self.assertEqual(txt.count("<details>"), txt.count("</details>"), f)
             self.assertEqual(txt.count("<summary>"), txt.count("</summary>"), f)
             self.assertEqual(txt.count("```") % 2, 0, f)
-            self.assertNotIn("![", txt, f)
-        self.assertEqual([p.name for p in (ROOT / "assets").iterdir()], [".gitkeep"])
+            refs = re.findall(r"!\[([^\]\n]+)\]\(\./assets/(0206-[a-z0-9-]+\.webp)\)", txt)
+            self.assertEqual(txt.count("!["), len(refs), f)
+            self.assertEqual([name for _, name in refs],
+                             ["0206-" + name + ".webp" for name in expected.get(f.name, [])], f)
+            for alt, name in refs:
+                self.assertTrue(alt.strip(), f)
+                self.assertNotIn(name, seen, f)
+                seen.add(name)
+                p = ROOT / "assets" / name
+                self.assertTrue(p.is_file() and not p.is_symlink(), p)
+                data = p.read_bytes()
+                self.assertEqual(data[:4], b"RIFF", p)
+                self.assertEqual(data[8:12], b"WEBP", p)
+                self.assertEqual(int.from_bytes(data[4:8], "little") + 8, len(data), p)
+        self.assertEqual(len(seen), 8)
+        self.assertEqual(seen, {p.name for p in (ROOT / "assets").iterdir()})
 
     def test_help_ladders(self):
         for f in [*ROOT.glob("step*.md"), ROOT / "challenge.md"]:

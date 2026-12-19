@@ -1,5 +1,7 @@
 # Der Name im Register
 
+![Nächtliche Telegraphenstation mit offenem Register und Blick auf den regnerischen Hafen.](./assets/0206-01-nachtstation-register.webp)
+
 Der Nebel hängt noch immer über dem Hafen. Auf dem Schreibtisch liegt der Papierstreifen mit der Antwort auf deine letzte Meldung.
 
 ```text

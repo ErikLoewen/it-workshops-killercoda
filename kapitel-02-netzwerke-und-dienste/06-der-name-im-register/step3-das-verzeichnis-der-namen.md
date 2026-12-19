@@ -13,6 +13,8 @@ In unserer Übung gibt es zwei unterschiedliche Aufgaben:
 
 Beide Adressen gehören zum Hafenrelais, aber die Dienste haben unterschiedliche Aufgaben. Der DNS-Server ist also die Stelle, die du fragst. Die Adresse der HTTP-Anwendung ist die Information, die du erhalten möchtest.
 
+![Die Nachtstation fragt den DNS-Server 10.26.2.20 nach status.xebico.example, erhält 10.26.2.26 und sendet ihre HTTP-Anfrage direkt an diese Adresse auf Port 4282.](./assets/0206-04-dns-namensaufloesung.webp)
+
 ## Einen DNS-Server befragen
 
 Mit dig kannst du direkt eine DNS-Abfrage durchführen.

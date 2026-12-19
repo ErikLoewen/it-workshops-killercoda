@@ -1,8 +1,8 @@
-# Testplan – 02.06 v1.0-rc2
+# Testplan – 02.06 v1.0-rc3
 
 ## Lokal, unprivilegiert
 
-`./validate-package.sh` prüft JSON, referenzierte Dateien, ausführbare Rechte, Bash-Syntax, eingebettete Python-Programme, Markdown-Hilfeleitern und den bildlosen Paketmodus. unittest lädt die tatsächlichen Runtime-Heredocs aus setup.sh. HTTP-Tests verwenden echte curl-Anfragen an einen temporären Loopback-Port mit --resolve ausschließlich als Test-Fixture. Die CHECK-Logik wird mit kontrollierten DNS-, NSS- und HTTP-Rückgaben getestet; dadurch ist keine Live-NSS-Änderung nötig. Die Foreground-Tests verwenden temporäre Statusdateien und einen ip-Stubbefehl. Inode-Tests verwenden lokale temporäre Dateien.
+`./validate-package.sh` prüft JSON, referenzierte Dateien, ausführbare Rechte, Bash-Syntax, eingebettete Python-Programme, Markdown-Hilfeleitern und alle acht WEBP-Bildreferenzen (Alt-Text, relative Pfade, Dateiformat und vollständige Zuordnung). unittest lädt die tatsächlichen Runtime-Heredocs aus setup.sh. HTTP-Tests verwenden echte curl-Anfragen an einen temporären Loopback-Port mit --resolve ausschließlich als Test-Fixture. Die CHECK-Logik wird mit kontrollierten DNS-, NSS- und HTTP-Rückgaben getestet; dadurch ist keine Live-NSS-Änderung nötig. Die Foreground-Tests verwenden temporäre Statusdateien und einen ip-Stubbefehl. Inode-Tests verwenden lokale temporäre Dateien.
 
 Optional prüft ein Test den dnsmasq-Konfigurationsparser, falls dnsmasq installiert ist. Keine echte Namespace- oder DNS-Server-Bereitschaft aus einem Fixture ableiten.
 
@@ -32,7 +32,7 @@ In frischer wegwerfbarer Ubuntu-VM. `tests/live-check.sh --fresh-disposable-vm` 
 | Idempotenz | CHECK wiederholt ohne Änderung; erneutes Setup erhält Lösung |
 | Reset | Neue Sitzung zeigt beide falschen Einträge erneut |
 | Setup-Failure | Wegwerf-VM: kontrollierte fehlende Fähigkeit, Status error statt Root-Erfolg |
-| Darstellung | Markdown, Details, exec-Aktionen, CHECK und Finish in tatsächlicher Killercoda-Oberfläche |
+| Darstellung | Alle acht WEBP-Bilder (einschließlich Abschlussszenen), Markdown, Details, exec-Aktionen, CHECK und Finish in tatsächlicher Killercoda-Oberfläche |
 | Story | Registerreferenzen stimmen, Tod erst am Abschluss offengelegt, keine Identitätsbehauptung aus DNS |
 
 ## Pilot

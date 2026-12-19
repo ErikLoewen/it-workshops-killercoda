@@ -1,4 +1,4 @@
-# Musterlösung – 02.06 v1.0-rc2
+# Musterlösung – 02.06 v1.0-rc3
 
 Interne Trainerreferenz; nicht in index.json verlinkt. Voraussetzung: Nachtstation bereit, Teilnehmerkonto telegrafist, Arbeitsverzeichnis ~/nachtstation. Es sind keine Daten einer früheren Sitzung erforderlich.
 

@@ -1,4 +1,4 @@
-# Trainerleitfaden – 02.06 v1.0-rc2
+# Trainerleitfaden – 02.06 v1.0-rc3
 
 ## Ausrichtung und Zeit
 

@@ -32,6 +32,8 @@ Die Referenz verweist auf einen archivierten Vorfallbericht.
 
 `cat archiv/vorfall-H-26.txt`{{exec}}
 
+![Geöffnete Archivschublade mit altem Vorfallbericht und Personalportrait.](./assets/0206-07-archivierter-vorfallbericht.webp)
+
 Du legst den Vorfallbericht neben die letzte empfangene Meldung.
 
 Noch einmal vergleichst du den Namen.
@@ -41,6 +43,8 @@ John Morgan.
 Vier Tage zuvor wurde sein Tod bestätigt. Seitdem steht sein Name nicht mehr im Dienstregister.
 
 Dennoch trägt die Nachricht auf deinem Schreibtisch seine Signatur.
+
+![Ein archivierter Vorfallbericht mit Personalportrait liegt neben einem frisch empfangenen Papierstreifen, der den Namen JOHN MORGAN trägt.](./assets/0206-08-morgans-signatur.webp)
 
 Die Adresse stimmt. Die Leitung funktioniert. Wer tatsächlich geantwortet hat, weißt du nicht.
 

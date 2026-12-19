@@ -1,4 +1,14 @@
-# Testresultate – 02.06 v1.0-rc2
+# Testresultate – 02.06 v1.0-rc3
+
+## RC3 – Angaben aus dem gelieferten Paket
+
+Acht freigegebene WEBP-Bilder (1672 × 941 Pixel) mit Alt-Texten und
+relativen Markdown-Pfaden integriert. Der Pakettest prüft acht eindeutige
+Referenzen, ihre Platzierung und RIFF/WEBP-Kennungen samt Dateilängen.
+Laut externem Prüfbericht wurden alle Bilder vollständig dekodiert;
+von 52 Tests bestanden dort 51, ein dnsmasq-Parsertest wurde übersprungen.
+Technische Skripte und index.json sind gegenüber RC2 unverändert.
+Live-Darstellung und vollständige Killercoda-Abnahme bleiben offen.
 
 ## RC2 – Angaben aus dem gelieferten Paket
 
@@ -105,3 +115,29 @@ nicht Netzwerkarchitektur oder CHECK-Kriterien. Technische Quellen stehen
 im RC1-Integrationsbericht. Das vollständige Setup und der Live-Test wurden
 nicht ausgeführt. Praktische Killercoda-Abnahme und Illustrationen bleiben
 offen.
+
+## Repository-Aktualisierung auf RC3 am 19.12.2026
+
+Acht Illustrationen, ihre Teilnehmerreferenzen und die erweiterte Bildprüfung
+übernommen. Kapitelübersicht und Dokumentationsversionen auf RC3 aktualisiert.
+Setup, CHECK, index.json und Runtime-Versionsmarker bleiben wie im Paket
+vorgesehen auf dem technischen Stand von RC2.
+
+Die gemeinsame Intro-Struktur, die Sicherheitshinweise im ersten Schritt
+und bestehende Integrationsnotizen bleiben erhalten. Die leere Verwaltungsdatei
+`assets/.gitkeep` entfällt, da das Verzeichnis nun Bilder enthält.
+Andere lokale Änderungen außerhalb des Szenarios wurden nicht übernommen.
+
+Erneut bestanden: sieben Pakettests im Vorlauf sowie 52/52 eindeutige Tests
+der vollständigen Suite ohne übersprungene Tests, einschließlich des echten
+dnsmasq-Konfigurationsparsers. Alle acht WebP-Dateien mit `ffmpeg` dekodiert;
+Bildreferenzen, Alt-Texte, Platzierung und Dateikennungen im Pakettest geprüft.
+`git diff --check` für den Änderungsumfang bestanden.
+
+Lernziele und Aufgabenprogression bleiben unverändert. Alle technischen
+Informationen sind weiterhin im Text verfügbar. Keine erneute visuelle
+Inhaltsprüfung und keine neue Webrecherche; das Bildpfadmuster entspricht
+der bereits geprüften Dokumentation: https://killercoda.com/creators
+
+Das vollständige Setup wurde nicht ausgeführt. Praktische Killercoda-Abnahme
+und Bilddarstellung in der Plattform bleiben offen.
