@@ -1,0 +1,20 @@
+{
+  "title": "02.07 – Störung in der Nachtzentrale",
+  "description": "Untersuche Prozesszustände und Betriebsprotokolle, grenze eine Dienststörung ein und stelle den Nachrichtenbetrieb wieder her.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {"title": "Ist die Leitung unterbrochen?", "text": "step1-die-verbindung.md"},
+      {"title": "Was meldet der Prüfdienst?", "text": "step2-dienststatus.md"},
+      {"title": "Den Dienst wieder in Betrieb nehmen", "text": "step3-konfiguration-reparieren.md"},
+      {"title": "Der Dienst läuft. Warum kommt nichts an?", "text": "step4-dienst-und-funktion.md"},
+      {"title": "Störung in der Nachtzentrale", "text": "challenge.md", "verify": "verify.sh"}
+    ],
+    "finish": {"text": "finish.md"}
+  },
+  "backend": {"imageid": "ubuntu"}
+}

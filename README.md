@@ -39,7 +39,7 @@ der acht Szenarien wird in der
 
 ## Kapitel 02 – Netzwerke und Dienste
 
-Die ersten sechs Szenarien sind als Release Candidates eingebunden. Die praktische
+Die ersten sieben Szenarien sind als Release Candidates eingebunden. Die praktische
 Killercoda-Abnahme steht noch aus:
 
 1. [**02.01 – Das Rufzeichen der Nachtstation**](kapitel-02-netzwerke-und-dienste/01-rufzeichen-der-nachtstation/) – IPv4-Adressen und Loopback untersuchen
@@ -48,6 +48,7 @@ Killercoda-Abnahme steht noch aus:
 4. [**02.04 – Das offene Fenster**](kapitel-02-netzwerke-und-dienste/04-das-offene-fenster/) – einen HTTP-Dienst bereitstellen, Bind-Adressen vergleichen und Erreichbarkeit prüfen
 5. [**02.05 – Meldung an Xebico**](kapitel-02-netzwerke-und-dienste/05-meldung-an-xebico/) – HTTP-Anfragen und Antworten untersuchen, Fehler unterscheiden und eine Meldung mit POST übermitteln
 6. [**02.06 – Der Name im Register**](kapitel-02-netzwerke-und-dienste/06-der-name-im-register/) – DNS und Systemauflösung vergleichen, lokale Namenszuordnungen korrigieren und HTTP-Zugriff über Namen prüfen
+7. [**02.07 – Störung in der Nachtzentrale**](kapitel-02-netzwerke-und-dienste/07-stoerung-in-der-nachtzentrale/) – Dienstzustand und Logs untersuchen, Konfigurationen reparieren und die tatsächliche Funktion prüfen
 
 Versionen und offene Arbeiten stehen in der
 [Kapitelübersicht](kapitel-02-netzwerke-und-dienste/README.md).
@@ -80,7 +81,8 @@ validieren die Ergebnisse.
     ├── 03-wer-lauscht-auf-leitung-zwei/
     ├── 04-das-offene-fenster/
     ├── 05-meldung-an-xebico/
-    └── 06-der-name-im-register/
+    ├── 06-der-name-im-register/
+    └── 07-stoerung-in-der-nachtzentrale/
 ```
 
 > **Status: Kapitel 01 abgeschlossen**
