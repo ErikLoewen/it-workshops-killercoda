@@ -1,0 +1,15 @@
+{
+  "title": "02.08 – Die Nachtleitung",
+  "description": "Diagnostiziere eine gestörte Kommunikationskette, stelle den vollständigen Nachrichtenbetrieb wieder her und rufe die letzte Übertragung ab.",
+  "details": {
+    "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
+    "steps": [
+      {"title": "Ist die Leitung wirklich unterbrochen?", "text": "step1-netzwerkweg.md"},
+      {"title": "Zwei Namen, eine Gegenstelle", "text": "step2-namensaufloesung.md"},
+      {"title": "Die unabhängige Kontrolle", "text": "step3-pruefdienst.md"},
+      {"title": "Die Nachtleitung", "text": "challenge.md", "verify": "verify.sh"}
+    ],
+    "finish": {"text": "finish.md"}
+  },
+  "backend": {"imageid": "ubuntu"}
+}

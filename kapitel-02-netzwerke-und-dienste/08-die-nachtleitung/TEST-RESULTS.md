@@ -1,0 +1,70 @@
+# Testresultate – 02.08 v1.0-rc1
+
+Datum: 19.12.2026. ChatGPT-Arbeitsumgebung, unprivilegiert (UID 1000), Linux, Python 3.12.16.
+
+## Tatsächlich ausgeführt
+
+./validate-package.sh: **47/47 Tests bestanden**, keine Fehler und keine übersprungenen Tests.
+
+| Testgruppe | Erfolgreich | Umfang |
+|---|---:|---|
+| Paket und statische Prüfung | 11/11 | JSON, Referenzen, Bash-Syntax, Ausführbarkeit, eingebettete Python-Programme, Version, Hint- und Spoilerschutz, erwarteter Finaldatensatz |
+| Konfigurationsparser | 9/9 | Gültige/falsche Werte, Kommentare, fehlende/doppelte/überlange Eingaben, erlaubte Endpunkte |
+| Lokaler Lifecycle und HTTP | 7/7 | Echte Prozesse und HTTP-Weiterleitung, kombinierte drei Fehler mit explizitem Resolver-Testseam, falscher Port, Anwendung der Konfiguration, PID-Schutz, dynamischer TCP-Peer |
+| CHECK-Logik | 20/20 | Positive und wiederholte Prüfläufe, Teilzustände, DNS/NSS, beide Dienste, Route, Peer/Antwort, alternative Hosts-Lösungen, kein Spoiler |
+| Summe | 47/47 | Alle lokalen Tests erfolgreich |
+
+Lifecycle-Tests nutzen die aus setup.sh extrahierten echten Dienst- und Serverprogramme. Nur Lab-Pfade, Ports, Kontext und für den kombinierten Test die Adressauflösung werden durch temporäre Loopback-Fixtures ersetzt. Der Peer-Test setzt einen zweiten tatsächlichen Loopback-Quellanschluss und einen widersprechenden Header: Der Server gibt den realen TCP-Peer aus, nicht den Header. Der CHECK-Test verwendet kontrollierte Rückgaben; er ist kein vollständiger privilegierter Live-Test.
+
+Lokales Testprotokoll: tests/local-test.log. Sichtprüfung: Lernziele, bekannte Syntax, Fehlerzustände, Pfade, Sollwerte, gestufte Hinweise, Musterlösung, Zeitbudget, CHECK und Finale konsistent; die Interpretation des Datensatzes befindet sich in einem erst nach Abruf zu öffnenden Dropdown.
+
+## Nicht ausgeführt / offen
+
+- Privilegierter vollständiger Namespace-/Mount-Test nicht möglich: unshare -m true meldet Operation not permitted; ip netns list meldet netlink Operation not permitted. Kein echtes privilegiertes Setup ausgeführt.
+- DNS-Port 53, dnsmasq, tatsächliche geroutete DNS-/NSS-Auflösung, Hostintegrität, echter Kontextwechsel und Wiederanlauf in Killercoda bleiben im VM-Live-Test zu prüfen.
+- tests/live-check.sh --fresh-disposable-vm ist paketiert und Bash-syntaktisch geprüft, aber nicht ausgeführt.
+- Reale FREE-Sitzung, Darstellungen, Reconnect, frischer Start und Bearbeitungszeit noch nicht gemessen. Keine empirische Messung der Lernwirksamkeit.
+- Illustrationen sind getrennt geplant, noch nicht generiert oder integriert.
+
+Status: **bildloser RC1 zur praktischen Nachkontrolle**, keine Produktionsfreigabe. Keine Änderungen am Repository.
+
+## Repository-Integration am 19.12.2026
+
+Auf Benutzerauftrag als neues Szenario 02.08 und Finale in die Kapitelstruktur
+eingebunden. Damit sind alle acht Szenarien von Kapitel 02 als Release
+Candidates gelistet. Repository- und Kapitelübersicht wurden ergänzt;
+bestehende Workshops und fremde uncommittete Änderungen bleiben unangetastet.
+
+Das Intro entspricht nun dem gemeinsamen Standard mit eigener
+Lernzielüberschrift und einheitlichem Abschlusstext. Technische
+Startbedingungen und Sicherheitsregeln stehen bei der ersten Aufgabe.
+Überzählige Leerzeilen am Ende der drei Laufzeitskripte wurden entfernt.
+Lernziele, Zeitbudget und technische Funktion bleiben unverändert.
+
+Erneut durchgeführt:
+
+- Paketvalidator mit 47/47 erfolgreichen Tests ohne übersprungene Tests.
+  Darunter reale lokale Prozesse und HTTP-Weiterleitung, die kombinierte
+  Dreifachstörung mit kontrollierter Resolver-Fixture, PID-Schutz,
+  Reparatur ohne beziehungsweise mit Neustart und tatsächlicher TCP-Peer
+  unabhängig von einem widersprechenden HTTP-Header.
+- Alle Kapitel- und Szenarioreferenzen geprüft.
+- Leitung-Zwei-Dienstcode bytegleich zu 02.07 bestätigt.
+- Bash-Syntax einschließlich Live-Test und eingebettete Python-Quellen
+  durch den Paketvalidator geprüft.
+- Didaktische Sichtprüfung: Die Abschlussmission kombiniert bekannte
+  DNS-/NSS-, Dienst- und Konfigurationsdiagnose. Keine neuen Pflichtbefehle,
+  gestufte Hilfen, eigene Begründungen und technischer Gesamtcheck vorhanden.
+  Die finale Interpretation bleibt bis zum Abruf aufklappbar verborgen.
+- Primärquelle erneut geprüft: Eine verbundene Stream-Socket-Gegenstelle
+  besitzt eine beobachtbare Peer-Adresse. Diese ist ein Kommunikationsendpunkt,
+  keine Identitäts- oder Herkunftsbestätigung:
+  https://man7.org/linux/man-pages/man2/getpeername.2.html
+  Killercoda-Struktur und Startskriptzuordnung entsprechen dem bereits
+  geprüften offiziellen Muster: https://killercoda.com/creators
+
+Das vollständige Setup und der privilegierte Live-Test wurden nicht
+auf dem Entwicklungsrechner ausgeführt. Tatsächliche Namespace-/Mount-
+Isolation, geroutete DNS-/NSS-/HTTP-Kommunikation, Plattformstart, Reconnect,
+Reset und Bearbeitungszeit bleiben praktisch zu prüfen.
+Illustrationen sind noch nicht enthalten.

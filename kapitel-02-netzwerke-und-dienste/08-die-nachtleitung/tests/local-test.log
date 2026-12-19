@@ -1,0 +1,52 @@
+test_direct_unavailable (test_workshop.Check.test_direct_unavailable) ... ok
+test_dns_invalid (test_workshop.Check.test_dns_invalid) ... ok
+test_listener_missing (test_workshop.Check.test_listener_missing) ... ok
+test_message_invalid (test_workshop.Check.test_message_invalid) ... ok
+test_name_invalid (test_workshop.Check.test_name_invalid) ... ok
+test_ping_invalid (test_workshop.Check.test_ping_invalid) ... ok
+test_positive_repeated (test_workshop.Check.test_positive_repeated) ... ok
+test_probe_listener_missing (test_workshop.Check.test_probe_listener_missing) ... ok
+test_probe_process_missing (test_workshop.Check.test_probe_process_missing) ... ok
+test_probe_status_invalid (test_workshop.Check.test_probe_status_invalid) ... ok
+test_probe_wrong_port (test_workshop.Check.test_probe_wrong_port) ... ok
+test_process_missing (test_workshop.Check.test_process_missing) ... ok
+test_protected_hosts_entries (test_workshop.Check.test_protected_hosts_entries) ... ok
+test_receiver_missing (test_workshop.Check.test_receiver_missing) ... ok
+test_report_contains_no_final_payload (test_workshop.Check.test_report_contains_no_final_payload) ... ok
+test_route_invalid (test_workshop.Check.test_route_invalid) ... ok
+test_status_not_applied (test_workshop.Check.test_status_not_applied) ... ok
+test_valid_hosts_alternatives (test_workshop.Check.test_valid_hosts_alternatives) ... ok
+test_wrong_local_override (test_workshop.Check.test_wrong_local_override) ... ok
+test_wrong_port (test_workshop.Check.test_wrong_port) ... ok
+test_comments_spaces_order (test_workshop.Config.test_comments_spaces_order) ... ok
+test_disallowed_destination (test_workshop.Config.test_disallowed_destination) ... ok
+test_duplicate_and_unknown (test_workshop.Config.test_duplicate_and_unknown) ... ok
+test_missing (test_workshop.Config.test_missing) ... ok
+test_nonnumeric (test_workshop.Config.test_nonnumeric) ... ok
+test_oversize (test_workshop.Config.test_oversize) ... ok
+test_range (test_workshop.Config.test_range) ... ok
+test_valid (test_workshop.Config.test_valid) ... ok
+test_wrong_but_formally_valid (test_workshop.Config.test_wrong_but_formally_valid) ... ok
+test_actual_peer_not_header (test_workshop.Lifecycle.test_actual_peer_not_header) ... ok
+test_central_actual_error_then_recovery_and_message (test_workshop.Lifecycle.test_central_actual_error_then_recovery_and_message) ... ok
+test_combined_three_faults (test_workshop.Lifecycle.test_combined_three_faults) ... ok
+test_corrected_practice_stops_and_restarts (test_workshop.Lifecycle.test_corrected_practice_stops_and_restarts) ... ok
+test_invalid_restart_keeps_running_process (test_workshop.Lifecycle.test_invalid_restart_keeps_running_process) ... ok
+test_invalid_start_no_listener_and_log (test_workshop.Lifecycle.test_invalid_start_no_listener_and_log) ... ok
+test_stale_pid_never_signals_unrelated_process (test_workshop.Lifecycle.test_stale_pid_never_signals_unrelated_process) ... ok
+test_bash_syntax (test_workshop.Package.test_bash_syntax) ... ok
+test_final_expected_body_matches_application (test_workshop.Package.test_final_expected_body_matches_application) ... ok
+test_finish_spoiler_is_collapsed (test_workshop.Package.test_finish_spoiler_is_collapsed) ... ok
+test_image_assets (test_workshop.Package.test_image_assets) ... ok
+test_index (test_workshop.Package.test_index) ... ok
+test_isolation_inherited (test_workshop.Package.test_isolation_inherited) ... ok
+test_no_browser_links_for_lab_http (test_workshop.Package.test_no_browser_links_for_lab_http) ... ok
+test_no_repair_in_assessment (test_workshop.Package.test_no_repair_in_assessment) ... ok
+test_runtime_sources (test_workshop.Package.test_runtime_sources) ... ok
+test_story_and_hints (test_workshop.Package.test_story_and_hints) ... ok
+test_versions (test_workshop.Package.test_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 4.007s
+
+OK
