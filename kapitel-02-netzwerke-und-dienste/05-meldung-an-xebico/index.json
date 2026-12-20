@@ -1,6 +1,6 @@
 {
   "title": "02.05 – Meldung an Xebico",
-  "description": "Untersuche HTTP-Anfragen und -Antworten, unterscheide Verbindungs- und Anwendungsfehler und übermittle eine Meldung an die Gegenstelle.",
+  "description": "Morgan erwartet eine Meldung an Xebico. Untersuche HTTP-Anfragen und Antworten, unterscheide Verbindungs- und Anwendungsfehler und übermittle den dokumentierten Auftrag mit POST.",
   "details": {
     "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [

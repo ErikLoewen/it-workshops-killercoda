@@ -3,6 +3,9 @@
 Einen Prozess zu beenden verändert den laufenden Zustand des Systems. Deshalb
 üben wir den Ablauf zuerst mit einem harmlosen Prozess, den wir selbst starten.
 
+> Beende niemals einen Prozess nur deshalb, weil sein Name unbekannt aussieht.
+> Prüfe zuerst Benutzer, Namen und PID und kontrolliere danach das Ergebnis.
+
 > **Sichere Reihenfolge:**  
 > Finden → Namen prüfen → PID prüfen → regulär beenden → erneut kontrollieren
 

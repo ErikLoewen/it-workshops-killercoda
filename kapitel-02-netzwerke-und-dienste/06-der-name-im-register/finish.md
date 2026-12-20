@@ -7,7 +7,7 @@ Die Namensauflösung ist berichtigt. Beide Namen führen zur vorgesehenen HTTP-A
 Beantworte zuerst aus dem Gedächtnis:
 
 1. Was ist der Unterschied zwischen einem DNS-Namen und einer IP-Adresse?
-2. Warum können dig und getent hosts unterschiedliche Adressen anzeigen?
+2. Warum können `dig` und `getent hosts` unterschiedliche Adressen anzeigen?
 3. Was prüfst du, wenn eine Anwendung per IP funktioniert, per Name aber nicht?
 4. Kann eine richtige Namenszuordnung die Identität eines Absenders beweisen?
 
@@ -15,7 +15,7 @@ Beantworte zuerst aus dem Gedächtnis:
 <summary>Antworten zur Selbstkontrolle</summary>
 
 1. Ein Name ist eine Bezeichnung. Eine IP-Adresse wird für die Netzwerkkommunikation verwendet; mehrere Namen können auf dieselbe Adresse zeigen.
-2. Dig fragt DNS direkt ab. Getent verwendet die Systemauflösung, die hier zuerst die Hosts-Datei berücksichtigt.
+2. `dig` fragt DNS direkt ab. `getent` verwendet die Systemauflösung, die hier zuerst die Hosts-Datei berücksichtigt.
 3. Vergleiche DNS-Abfrage und Systemauflösung, untersuche die lokale Zuordnung und prüfe danach die wirkliche HTTP-Antwort.
 4. Nein. Eine Namenszuordnung bezeichnet eine Adresse, nicht die tatsächliche Person hinter einer Antwort.
 </details>
@@ -48,4 +48,4 @@ Dennoch trägt die Nachricht auf deinem Schreibtisch seine Signatur.
 
 Die Adresse stimmt. Die Leitung funktioniert. Wer tatsächlich geantwortet hat, weißt du nicht.
 
-**Ende von 02.06 – Der Name im Register**
+**Fortsetzung: 02.07 – Störung in der Nachtzentrale**

@@ -4,9 +4,10 @@ Das Hafenrelais soll den neuen Prüfdienst später erreichen können. Zunächst 
 
 ## Dein erster Auftrag
 
-Ermittle die IPv4-Adresse der Nachtstation außerhalb von Loopback, den Weg zum Hafenrelais 10.26.2.20 und prüfe mit drei ICMP-Echo-Anfragen, ob das Hafenrelais antwortet. Suche außerdem den TCP-Listener von Leitung Zwei auf Port 4272.
+Ermittle die IPv4-Adresse der Nachtstation außerhalb von Loopback, den Weg zum Hafenrelais `10.26.2.20` und prüfe mit drei ICMP-Echo-Anfragen, ob das Hafenrelais antwortet. Suche außerdem den TCP-Listener von Leitung Zwei auf Port `4272`.
 
-Nutze dafür deine Kenntnisse aus den letzten Workshops. Verändere nichts an der Konfiguration.
+Nutze dafür deine Kenntnisse aus den letzten Workshops. Ändere keine
+Netzwerkeinstellungen und lass Leitung Zwei unverändert.
 
 <details>
 <summary>Hinweis 1 – Konzept</summary>
@@ -17,13 +18,13 @@ Du suchst die eigene Adresse, die ausgewählte Route, eine mögliche ICMP-Antwor
 <details>
 <summary>Hinweis 2 – Werkzeuge</summary>
 
-ip address, ip route get, ping und ss helfen dir.
+`ip address`, `ip route get`, `ping` und `ss` helfen dir.
 </details>
 
 <details>
 <summary>Hinweis 3 – Auswertung</summary>
 
-Suche inet bei dach0, via und dev in der Route sowie die empfangenen Echo-Antworten. Lies beim TCP-Listener die lokale Adresse und den Port ab.
+Suche `inet` bei `dach0`, `via` und `dev` in der Route sowie die empfangenen Echo-Antworten. Lies beim TCP-Listener die lokale Adresse und den Port ab.
 </details>
 
 <details>
@@ -36,7 +37,7 @@ ping -n -c 3 -W 1 10.26.2.20
 ss -ltnp
 ```
 
-dach0 hat die Adresse 10.26.1.10/24. Linux wählt das Dachrelais 10.26.1.1 als nächsten Hop. Der Ping sollte Antworten liefern. Leitung Zwei lauscht auf 127.0.0.1:4272; die PID kann variieren. Melde einen fehlenden vorbereiteten Dienst oder Netzwerkfehler der Kursleitung.
+`dach0` hat die Adresse `10.26.1.10/24`. Linux wählt das Dachrelais `10.26.1.1` als nächsten Hop. Der Ping sollte Antworten liefern. Leitung Zwei lauscht auf `127.0.0.1:4272`; die PID kann variieren. Melde einen fehlenden vorbereiteten Dienst oder Netzwerkfehler der Kursleitung.
 </details>
 
 ## Client und Server
@@ -64,7 +65,7 @@ dach0               nacht0
                                          10.26.2.26/24
 ```
 
-In dieser Übung sind das drei isolierte Netzwerkumgebungen auf einer VM. Das Hafenrelais besitzt eine zweite Adresse; für unsere Client-Anfragen verwenden wir 10.26.2.20 als Ausgangsadresse.
+In dieser Übung sind das drei isolierte Netzwerkumgebungen auf einer VM. Das Hafenrelais besitzt eine zweite Adresse; für unsere Client-Anfragen verwenden wir `10.26.2.20` als Ausgangsadresse.
 
 **Was vermutest du?** Beweist die erfolgreiche ICMP-Antwort bereits, dass du vom Hafenrelais aus eine Datei eines bestimmten HTTP-Dienstes abrufen könntest?
 

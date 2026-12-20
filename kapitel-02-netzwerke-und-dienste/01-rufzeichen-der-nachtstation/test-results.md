@@ -1,5 +1,13 @@
 # Testergebnisse – 02.01 v1.0-rc3
 
+## Aktueller Repository-Stand
+
+Paketversion v1.0-rc3, Laufzeitversion v1.0-rc2; sieben Illustrationen und
+Kapiteleintrag sind vorhanden. Praktische Killercoda-Abnahme, Bilddarstellung
+und Teilnehmerpilot stehen aus. Die folgenden Testergebnisse und
+Einschränkungen bleiben als Nachweise der jeweils genannten Revision erhalten;
+sie sind keine neu ausgeführten Tests der redaktionellen Vereinheitlichung.
+
 ## Bildintegration rc3
 
 Sieben vom Autor bereitgestellte WebP-Bilder unverändert übernommen. Alle Dateien erfolgreich mit Pillow geöffnet/verifiziert; Seitenverhältnis ungefähr 16:9. Relative Bildreferenzen, eindeutige Dateinamen, nichtleere Alt-Texte und 41 Verify-Tests erneut mit `validate-package.sh` geprüft. Setup, Verify, Challenge und Testcode sind gegenüber rc2 unverändert. Die 21 lokalen Integrationstests unten sind die dokumentierten Ergebnisse aus rc2, nicht erneut ausgeführt. Tatsächliche Bilddarstellung in Killercoda und reale FREE-Sitzung bleiben offen.
@@ -59,6 +67,6 @@ Der Teilnehmerstart leert das Terminal innerhalb der interaktiven Shell. Alle vo
 | Bearbeitungszeit inklusive Setup | offen |
 | Praktische Nachkontrolle durch Erik | offen |
 | Illustrationen | eingebunden; Browserprüfung offen |
-| OpenCode-Integration | offen |
+| OpenCode-Integration | im Repository eingebunden; praktische Abnahme weiterhin offen |
 
 Keine empirische Lernwirksamkeit behauptet; keine Produktionsfreigabe. Keine Repository-Dateien geändert.

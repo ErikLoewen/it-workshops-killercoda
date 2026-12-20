@@ -3,6 +3,15 @@
 Im Nebel hilft zuerst ein sicherer Standort. Ein Terminalbefehl wirkt immer
 in einem aktuellen Verzeichnis.
 
+Du arbeitest als `waerter` am Rechner `leuchtturm`. Aus Workshop 01.01
+kennst du bereits den Terminalfokus, die Eingabe mit Enter und einfache
+Fehlermeldungen.
+
+In diesem Workshop verwendest du ausschließlich die Linux-Lernbefehle
+`pwd`, `ls` und `cd`. Du erstellst, veränderst oder löschst keine Dateien
+oder Verzeichnisse. Die bereitgestellte Prüfaktion wird in der
+Abschlussaufgabe erklärt.
+
 ## `pwd`: den Standort anzeigen
 
 `pwd` steht für **„print working directory“** und zeigt den vollständigen

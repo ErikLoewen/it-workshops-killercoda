@@ -1,6 +1,11 @@
 # Kapitel 02 – Workshop 02.07: Störung in der Nachtzentrale
 
-Version v1.0-rc3, illustrierter Release Candidate. Noch keine Killercoda-Produktionsfreigabe.
+- **Paketversion:** v1.0-rc3
+- **Laufzeitversion:** v1.0-rc1
+- **Abnahme:** Praktische Killercoda-Abnahme und Teilnehmerpilot ausstehend; keine Produktionsfreigabe.
+
+Sieben Illustrationen sind integriert. Die [kapitelweite Versionsübersicht](../README.md#versionsübersicht-und-abnahmestatus)
+trennt Paketstand, Laufzeitstand und Abnahme.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/07-stoerung-in-der-nachtzentrale/.
 

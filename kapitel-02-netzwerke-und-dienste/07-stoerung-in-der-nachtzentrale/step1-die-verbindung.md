@@ -40,13 +40,13 @@ Unterscheide die Erreichbarkeit eines Hosts, die Auflösung seines Namens und di
 <details>
 <summary>Hinweis 2 – Welche Werkzeuge helfen?</summary>
 
-Verwende ping, getent hosts und curl.
+Verwende `ping`, `getent hosts` und `curl`.
 
 </details>
 <details>
 <summary>Hinweis 3 – Welche Ziele?</summary>
 
-Die Gegenstelle ist 10.26.2.26, der Statusname status.xebico.example. Der HTTP-Dienst verwendet Port 4282 und die Ressource /status.
+Die Gegenstelle ist `10.26.2.26`, der Statusname `status.xebico.example`. Der HTTP-Dienst verwendet Port `4282` und die Ressource `/status`.
 
 </details>
 <details>
@@ -58,7 +58,7 @@ getent hosts status.xebico.example
 curl -i --max-time 3 http://status.xebico.example:4282/status
 ```
 
-Der Ping soll antworten, getent liefert 10.26.2.26, und curl zeigt HTTP 200 mit XEBICO // LEITUNG BEREIT. Die Befunde zeigen, dass der vorgesehene Kommunikationsweg und die Statusanwendung funktionieren. Ein Ping allein hätte dafür nicht gereicht.
+Der Ping soll antworten, `getent` liefert `10.26.2.26`, und `curl` zeigt HTTP 200 mit `XEBICO // LEITUNG BEREIT`. Die Befunde zeigen, dass der vorgesehene Kommunikationsweg und die Statusanwendung funktionieren. Ein Ping allein hätte dafür nicht gereicht.
 
 </details>
 

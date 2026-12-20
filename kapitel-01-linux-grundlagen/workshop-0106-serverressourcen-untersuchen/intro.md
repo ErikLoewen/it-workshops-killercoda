@@ -1,5 +1,7 @@
 # 01.06 – Licht aus im Sturm: Was blockiert den Leuchtturm?
 
+![Dunkler Leuchtturm im schweren Sturm; am Horizont nähert sich ein Schiff.](./assets/0106-einstieg-leuchtturm-dunkel.png)
+
 Die schwere Eingangstür gibt nach. Draußen ist der Sturm noch stärker
 geworden. Regen zieht fast waagerecht über den Deich, und über dem Meer liegt
 dichter Nebel.
@@ -16,9 +18,15 @@ starten kannst, musst du herausfinden, was das System blockiert.
 > Besitzt der Rechner zu wenig Ressourcen – oder verbraucht ein laufender
 > Prozess mehr, als er sollte?
 
-![Dunkler Leuchtturm im schweren Sturm; am Horizont nähert sich ein Schiff.](./assets/0106-einstieg-leuchtturm-dunkel.png)
+## Dein Auftrag
 
-### Am Ende kannst du
+Untersuche die Ressourcen und laufenden Prozesse des Leuchtturmservers.
+Identifiziere die Ursache der Störung, beende den verursachenden Prozess
+kontrolliert und starte das Leuchtfeuer wieder.
+
+## Lernziele
+
+Am Ende kannst du:
 
 - CPU, RAM und Speicher grob voneinander unterscheiden,
 - aktuelle Auslastung von vorhandener Kapazität unterscheiden,
@@ -27,7 +35,8 @@ starten kannst, musst du herausfinden, was das System blockiert.
 - einen einzelnen Prozess kontrolliert beenden,
 - das Leuchtfeuer wieder starten.
 
-## Sicher arbeiten
+**Zeit:** ca. 30 Minuten.
 
-> Beende niemals einen Prozess nur deshalb, weil sein Name unbekannt aussieht.
-> Prüfe zuerst Benutzer, Namen und PID und kontrolliere danach das Ergebnis.
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
+
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.

@@ -11,11 +11,11 @@ Lies die vollständige Antwort. Öffne erst dann die letzte Eintragung.
 <details>
 <summary>Nach dem Abruf – die letzte Eintragung im Betriebsbuch</summary>
 
-Du überprüfst die Kontaktadresse ein letztes Mal. 10.26.1.10.
+Du überprüfst die Kontaktadresse ein letztes Mal. `10.26.1.10`.
 
 Deine eigene Station.
 
-Dein Blick bleibt an der Objektbezeichnung hängen. SOL-III. Der dritte Planet unseres Sonnensystems.
+Dein Blick bleibt an der Objektbezeichnung hängen. `SOL-III`. Der dritte Planet unseres Sonnensystems.
 
 Sieben Untersuchungen lang hast du versucht, die Herkunft der Nachrichten zu bestimmen. Vielleicht war Xebico niemals der Name einer Stadt, sondern die Bezeichnung des Ortes, über den berichtet wurde.
 
@@ -53,7 +53,7 @@ Beantworte kurz aus dem Gedächtnis:
 <details>
 <summary>Antworten zur Selbstkontrolle</summary>
 
-Direkte HTTP-Anfrage, dig und getent, Listener, Dienststatus, Logs und die tatsächlich angewendete Konfiguration liefern unterschiedliche Befunde. Eine erfolgreiche Status- und Nachrichtenantwort weist die konkrete Anwendungsfunktion nach. Eine Netzwerkadresse bezeichnet einen beobachteten Kommunikationsendpunkt, nicht automatisch dessen Betreiber, Standort oder Identität.
+Direkte HTTP-Anfrage, `dig` und `getent`, Listener, Dienststatus, Logs und die tatsächlich angewendete Konfiguration liefern unterschiedliche Befunde. Eine erfolgreiche Status- und Nachrichtenantwort weist die konkrete Anwendungsfunktion nach. Eine Netzwerkadresse bezeichnet einen beobachteten Kommunikationsendpunkt, nicht automatisch dessen Betreiber, Standort oder Identität.
 
 Auch in Container-Netzwerken müssen Adressierung, Namensauflösung, Ports, Bind-Adressen, Dienstzustände und Anwendungsantworten gemeinsam untersucht werden. Docker selbst wird erst im nächsten Kapitel eingeführt.
 </details>

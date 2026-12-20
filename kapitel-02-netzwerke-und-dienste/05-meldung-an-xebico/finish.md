@@ -24,7 +24,7 @@ Der CHECK weist die erfolgreiche Übermittlung nach. Deine eigenen Erklärungen 
 
 ---
 
-Du notierst die Adresse der antwortenden Anwendung im Stationsprotokoll: 10.26.2.26.
+Du notierst die Adresse der antwortenden Anwendung im Stationsprotokoll: `10.26.2.26`.
 
 Auf dem Schreibtisch liegt der Papierstreifen neben den alten Unterlagen. Die Antwort trägt wieder Morgans Signatur.
 

@@ -1,5 +1,16 @@
 # Prüfbericht – v1.0-rc3
 
+## Aktueller Repository-Stand
+
+Paket- und Laufzeitversion v1.0-rc3; acht Illustrationen und Kapiteleintrag
+sind vorhanden. Praktische Killercoda-Abnahme, Bilddarstellung und
+Teilnehmerpilot stehen aus. Die folgenden Abschnitte dokumentieren die
+jeweils genannten Paketrevisionen vor beziehungsweise während der Integration.
+Frühere Integrations- und Statusangaben sind historisch, keine aktuellen
+Arbeitsanweisungen. Vorhandene Testnachweise bleiben unverändert erhalten.
+
+## Historischer Paketprüfbericht
+
 Datum: 16.12.2026.
 
 ## Überarbeitung

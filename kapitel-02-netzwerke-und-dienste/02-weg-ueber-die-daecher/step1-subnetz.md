@@ -8,6 +8,10 @@ Eine IPv4-Adresse hilft dabei, Geräte bzw. ihre Netzwerkanschlüsse zu adressie
 
 ## Dein Auftrag
 
+Du arbeitest in einem abgeschlossenen Linux-Übungsnetz. Verwende nur die
+angegebenen Testadressen. Untersuche die vorhandenen Verbindungen, aber
+ändere keine Netzwerkeinstellungen.
+
 Finde heraus, unter welchem Benutzerkonto du arbeitest und in welchem Ordner du dich befindest. Lies den vorbereiteten Leitungsplan `leitungsplan.txt` und ermittle mit den bekannten Linux-Befehlen deine IPv4-Adresse außerhalb von Loopback. Lies diesmal auch die Zahl hinter dem Schrägstrich ab. Falls ein Schnittstellenname einen Zusatz mit `@` enthält, ist der Teil davor der Name des Anschlusses.
 
 <details>

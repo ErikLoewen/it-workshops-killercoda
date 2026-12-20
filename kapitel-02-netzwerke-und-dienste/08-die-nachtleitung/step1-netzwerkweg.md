@@ -18,18 +18,18 @@ Lies die Schichtübergabe und die Wartungsanleitung. Die Unterlagen nennen den S
 
 Untersuche zunächst den Netzwerkweg. Prüfe:
 
-- deine IPv4-Adresse und die gewählte Route zum HTTP-Anschluss des Hafenrelais;
+- deine IPv4-Adresse und die gewählte Route zur HTTP-Gegenstelle im Hafenrelais;
 - die tatsächliche Erreichbarkeit;
 - die direkte HTTP-Antwort der Gegenstelle unter der bekannten IP-Adresse.
 
 | Ziel | Soll |
 |---|---|
-| Nachtstation | 10.26.1.10/24 |
-| Nächster Hop zum Hafen | 10.26.1.1 |
-| HTTP-Gegenstelle | 10.26.2.26 |
-| TCP-Port | 4282 |
-| Ressource | /status |
-| HTTP-Antwort | 200, XEBICO // LEITUNG BEREIT |
+| Nachtstation | `10.26.1.10/24` |
+| Nächster Hop zum Hafen | `10.26.1.1` |
+| HTTP-Gegenstelle | `10.26.2.26` |
+| TCP-Port | `4282` |
+| Ressource | `/status` |
+| HTTP-Antwort | 200, `XEBICO // LEITUNG BEREIT` |
 
 Führe deine Prüfungen im Terminal aus. Verändere keine Netzwerkeinstellungen.
 
@@ -44,7 +44,7 @@ Unterscheide die gewählte Route, eine ICMP-Antwort und eine tatsächlich erfolg
 <details>
 <summary>Hinweis 2 – Werkzeuge</summary>
 
-ip address, ip route get, ping und curl. Lies die Wartungsanleitung mit cat.
+`ip address`, `ip route get`, `ping` und `curl`. Lies die Wartungsanleitung mit `cat`.
 </details>
 
 <details>
@@ -66,7 +66,7 @@ ping -n -c 3 -W 1 10.26.2.26
 curl -i --max-time 3 http://10.26.2.26:4282/status
 ```
 
-Die Route verwendet dach0 über 10.26.1.1, Quelladresse 10.26.1.10. Ping liefert Echo-Antworten. HTTP 200 und der erwartete Body bestätigen die direkte Anwendungsfunktion.
+Die Route verwendet `dach0` über `10.26.1.1`, Quelladresse `10.26.1.10`. Ping liefert Echo-Antworten. HTTP 200 und der erwartete Body bestätigen die direkte Anwendungsfunktion.
 </details>
 
-Die Gegenstelle ist nicht einfach verschwunden. Du hast einen funktionierenden Anschluss gefunden. Untersuche nun, ob die Station tatsächlich diesen Anschluss verwendet.
+Die Gegenstelle ist nicht einfach verschwunden. Du hast einen funktionierenden HTTP-Endpunkt gefunden. Untersuche nun, ob die Station tatsächlich diesen Endpunkt verwendet.

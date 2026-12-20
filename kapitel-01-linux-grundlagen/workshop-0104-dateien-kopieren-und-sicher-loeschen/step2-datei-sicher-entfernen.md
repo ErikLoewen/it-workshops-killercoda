@@ -3,6 +3,15 @@
 `rm` entfernt hier eine einzelne, eindeutig entbehrliche Datei. Es gibt in
 diesem Ablauf keinen Papierkorb.
 
+Für jede Löschung gilt die kurze Routine:
+
+```text
+Standort prüfen → Ziel prüfen → Wirkung vorhersagen
+        → Befehl selbst tippen → Ergebnis kontrollieren
+```
+
+Passende Folge: `pwd` → `ls ZIEL` → Befehl → `ls`.
+
 Prüfe vor dem Löschen Standort und Ziel:
 
 ```bash

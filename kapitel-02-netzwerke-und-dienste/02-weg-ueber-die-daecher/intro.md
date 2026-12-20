@@ -22,7 +22,9 @@ John Morgan scheint ein Mitarbeiter der Gegenstation zu sein. Bevor du antwortes
 
 ## Dein Auftrag
 
-In einem Netzwerk können Computer Daten austauschen. Heute lernst du, wie sie den Weg zueinander finden – eine Grundlage für die Arbeit mit Servern und später auch mit Docker.
+Prüfe den Weg von der Nachtstation zum Hafenrelais und teste, ob die vorgesehenen Adressen antworten. Halte deine Ergebnisse in einem Verbindungsprotokoll fest.
+
+## Lernziele
 
 Am Ende kannst du:
 
@@ -31,8 +33,8 @@ Am Ende kannst du:
 - den von Linux gewählten Weg zu einer Zieladresse ermitteln;
 - prüfen, ob eine Adresse auf einen Verbindungstest antwortet.
 
-Deine Ergebnisse hältst du in einem Verbindungsprotokoll fest.
+**Zeit:** ca. 30 Minuten.
 
-Plane etwa 30 Minuten ein. Warte im Terminal auf **Nachtstation bereit**. Alles Nötige ist vorbereitet; du brauchst keine Dateien aus 02.01.
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
 
-Wir arbeiten mit einem abgeschlossenen Linux-Übungsnetz. Verwende nur die angegebenen Testadressen. Du wirst die vorhandenen Verbindungen untersuchen, aber keine Netzwerkeinstellungen ändern.
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.

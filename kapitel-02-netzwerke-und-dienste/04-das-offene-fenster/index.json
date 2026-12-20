@@ -1,6 +1,6 @@
 {
   "title": "02.04 – Das offene Fenster",
-  "description": "Stelle einen HTTP-Dienst bereit, vergleiche Bind-Adressen und prüfe seine Erreichbarkeit aus der Nachtstation und dem Hafenrelais.",
+  "description": "Richte einen separaten HTTP-Prüfdienst ein. Vergleiche Loopback, konkrete IPv4-Bindung und Wildcard und teste den Zugriff aus der Nachtstation und vom Hafenrelais.",
   "details": {
     "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [

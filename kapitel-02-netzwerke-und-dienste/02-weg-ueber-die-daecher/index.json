@@ -1,6 +1,6 @@
 {
   "title": "02.02 – Der Weg über die Dächer",
-  "description": "Untersuche IPv4-Subnetze, Gateways, Routen und Erreichbarkeit auf dem Weg zum Hafenrelais.",
+  "description": "Eine Nachricht soll den Hafen erreichen. Untersuche IPv4-Subnetze, Gateways und Linux-Routen und prüfe mit Ping, welche Ziele tatsächlich antworten.",
   "details": {
     "intro": {"text": "intro.md", "foreground": "setup.sh"},
     "steps": [

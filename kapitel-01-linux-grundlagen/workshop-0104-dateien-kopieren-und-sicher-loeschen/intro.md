@@ -1,45 +1,31 @@
 # Kopieren, aufräumen, nichts versenken
 
+![Im alten Kartenraum liegen nach dem Einsturz Karten, Abschriften und Kisten durcheinander. Im Licht einer Laterne ist die erste Spur noch zu erkennen.](./assets/0104-vorher-einsturz-im-kartenraum.png)
+
 Ein dumpfes Knacken geht durch den Kartenraum. Morsches Holz gibt nach, ein
 Regal kippt und ein Teil der Wand bricht ein. Karten, Abschriften und Kisten
 liegen durcheinander. Die erste Spur ist noch da. Bevor mehr verloren geht,
 musst du sie sichern und den beschädigten Bereich kontrolliert räumen.
 
-![Im alten Kartenraum liegen nach dem Einsturz Karten, Abschriften und Kisten durcheinander. Im Licht einer Laterne ist die erste Spur noch zu erkennen.](./assets/0104-vorher-einsturz-im-kartenraum.png)
+## Dein Auftrag
 
-Du arbeitest wirklich als `waerter` am Rechner `leuchtturm` und startest hier:
+Sichere die erste Spur durch eine Kopie. Entferne anschließend entbehrliche
+Abschriften, leere Verzeichnisse und die Trümmer im beschädigten Bereich,
+ohne das Original oder andere Arbeitsbereiche zu verändern.
 
-```text
-waerter@leuchtturm:~/leuchtturm/obergeschoss/kartenraum$
-```
+## Lernziele
 
-```text
-kartenraum/
-├── original/
-│   └── erste-spur.txt
-├── sicherung/
-├── arbeitstisch/
-│   ├── vorlage.txt
-│   ├── alte-abschrift.txt
-│   ├── leere-mappe/
-│   └── volle-kiste/
-│       └── inhalt.txt
-└── eingestuerzte-ecke/
-    ├── nasse-notiz.txt
-    └── splitter/
-        └── rest.txt
-```
+Am Ende kannst du:
 
-`original/erste-spur.txt` gehört `root` und ist nur lesbar. Du kannst sie
-prüfen und kopieren, aber als `waerter` weder überschreiben noch entfernen.
-Die übrigen Arbeitsbereiche gehören dir.
+- mit `cp` eine Kopie erstellen und Kopieren von Verschieben mit `mv` unterscheiden,
+- eine einzelne Datei mit `rm` gezielt entfernen,
+- ein leeres Verzeichnis mit `rmdir` entfernen und dessen Schutzwirkung erklären,
+- einen geprüften Verzeichnisbereich mit `rm -r` samt Inhalt entfernen,
+- vor einer Löschung Standort und Ziel prüfen und die Wirkung vorhersagen,
+- nach einer Dateioperation kontrollieren, was verändert wurde und was erhalten blieb.
 
-Neu sind `cp`, `rm`, `rmdir` und `rm -r`. `mv`, `pwd`, `ls` und `cat` kennst
-du bereits. Für jede Löschung gilt die kurze Routine:
+**Zeit:** ca. 45 Minuten.
 
-```text
-Standort prüfen → Ziel prüfen → Wirkung vorhersagen
-        → Befehl selbst tippen → Ergebnis kontrollieren
-```
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
 
-Passende Folge: `pwd` → `ls ZIEL` → Befehl → `ls`.
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.

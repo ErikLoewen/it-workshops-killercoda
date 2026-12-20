@@ -1,6 +1,6 @@
 {
   "title": "02.06 – Der Name im Register",
-  "description": "Untersuche DNS und lokale Namensauflösung, korrigiere fehlerhafte Zuordnungen und erreiche die Gegenstelle über ihren Namen.",
+  "description": "Die Gegenstelle antwortet per IP-Adresse, aber nicht unter ihrem Namen. Vergleiche DNS und Systemauflösung, korrigiere lokale Namenszuordnungen und prüfe den HTTP-Zugriff erneut.",
   "details": {
     "intro": {
       "text": "intro.md",

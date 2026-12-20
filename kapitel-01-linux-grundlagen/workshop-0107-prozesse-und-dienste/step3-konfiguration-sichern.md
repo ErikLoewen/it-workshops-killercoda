@@ -1,8 +1,9 @@
 # Wie kehrst du zum alten Zustand zurück?
 
 Eine fehlerhafte Konfigurationsänderung kann ein Programm unbrauchbar machen.
-Deshalb sicherst du den bekannten Ausgangszustand, bevor du die Datei
-bearbeitest.
+Verändere Konfigurationsdateien deshalb nicht blind. Lies zuerst den
+aktuellen Zustand und sichere die Datei, bevor du gezielt einen Wert änderst.
+Prüfe anschließend das Ergebnis.
 
 ## Sichere Wartungsroutine
 

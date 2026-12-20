@@ -1,6 +1,6 @@
 {
   "title": "02.07 – Störung in der Nachtzentrale",
-  "description": "Untersuche Prozesszustände und Betriebsprotokolle, grenze eine Dienststörung ein und stelle den Nachrichtenbetrieb wieder her.",
+  "description": "Der Nachrichtenbetrieb der Nachtzentrale stockt. Untersuche Dienststatus, Listener und Logs, repariere die Konfiguration und prüfe, ob die Anwendung ihre Aufgabe wieder erfüllt.",
   "details": {
     "intro": {
       "text": "intro.md",

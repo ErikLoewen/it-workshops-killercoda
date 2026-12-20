@@ -1,6 +1,6 @@
 # Die Leitung ist wieder frei
 
-Die Nachtzentrale arbeitet wieder. Der Anschluss ist korrekt, die Gegenstelle antwortet.
+Die Nachtzentrale arbeitet wieder. Der Zielport ist korrekt, die Gegenstelle antwortet.
 
 ## Was ist hängen geblieben?
 
@@ -35,4 +35,4 @@ Die Nachtzentrale funktioniert.
 
 Zum ersten Mal in dieser Schicht wünschst du dir, sie würde es nicht.
 
-**Ende von 02.07 – Störung in der Nachtzentrale**
+**Fortsetzung: 02.08 – Die Nachtleitung**

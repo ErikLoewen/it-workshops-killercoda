@@ -12,12 +12,12 @@ Lies `~/nachtstation/dienstregister.txt`. Identifiziere den dort genannten Empfa
 
 | Feldname | Einzutragender Wert |
 |---|---|
-| Dienst | Dateiname des ausgeführten Dienstskripts, inklusive .py |
-| Protokoll | tcp |
+| Dienst | Dateiname des ausgeführten Dienstskripts, inklusive `.py` |
+| Protokoll | `tcp` |
 | Lokale IPv4-Adresse | Adresse des Listeners, ohne Port oder Präfix |
 | Port | Portnummer des Listeners |
 | PID | Zugehörige tatsächliche Prozessnummer |
-| TCP-Verbindung (ESTAB) | ja oder nein, bezogen auf den ermittelten lokalen Endpunkt |
+| TCP-Verbindung (ESTAB) | `ja` oder `nein`, bezogen auf den ermittelten lokalen Endpunkt |
 
 Jedes Feld muss genau einmal als `Feldname: Wert` vorhanden sein. Belasse die Feldnamen unverändert; Reihenfolge und Editor sind frei. Die Datei bleibt eine normale UTF-8-Textdatei bis 32 KiB. Ändere nur das Dienstprotokoll, keine Programme oder Netzwerkeinstellungen.
 
@@ -32,19 +32,19 @@ Du suchst nicht nur einen Port, sondern die Beziehung zwischen Empfangsdienst, P
 <details>
 <summary>Hinweis 2 – Werkzeug</summary>
 
-cat für das Register, ss -ltnp für Listener und Prozessinformationen, ps -fp für das ausgeführte Programm und ss -tan für den Verbindungszustand.
+`cat` für das Register, `ss -ltnp` für Listener und Prozessinformationen, `ps -fp` für das ausgeführte Programm und `ss -tan` für den Verbindungszustand.
 </details>
 
 <details>
 <summary>Hinweis 3 – Auswertung</summary>
 
-Untersuche die PIDs der Listener mit ps -fp. Finde den Prozess mit dem im Register genannten Skriptnamen. Übertrage lokale IPv4-Adresse, Port und PID aus genau seiner Listener-Zeile.
+Untersuche die PIDs der Listener mit `ps -fp`. Finde den Prozess mit dem im Register genannten Skriptnamen. Übertrage lokale IPv4-Adresse, Port und PID aus genau seiner Listener-Zeile.
 </details>
 
 <details>
 <summary>Hinweis 4 – Kontrolle</summary>
 
-Vergleiche bei ss -tan die komplette lokale Adresse samt Port. Gibt es für diesen Endpunkt eine Zeile mit ESTAB? Übertrage ja oder nein in das Protokoll.
+Vergleiche bei `ss -tan` die komplette lokale Adresse samt Port. Gibt es für diesen Endpunkt eine Zeile mit `ESTAB`? Übertrage `ja` oder `nein` in das Protokoll.
 </details>
 
 <details>
@@ -56,7 +56,7 @@ cat dienstregister.txt
 ss -ltnp
 ```
 
-Der Eintrag nennt leitung-zwei.py. Verwende ps -fp mit den tatsächlich ausgegebenen PIDs, bis du genau diesen Skriptnamen in CMD findest. Lies in der zugehörigen ss-Zeile Adresse und Port ab.
+Der Eintrag nennt `leitung-zwei.py`. Verwende `ps -fp` mit den tatsächlich ausgegebenen PIDs, bis du genau diesen Skriptnamen in `CMD` findest. Lies in der zugehörigen `ss`-Zeile Adresse und Port ab.
 
 ```bash
 ss -tan

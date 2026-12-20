@@ -1,5 +1,7 @@
 # 01.08 – Das fragmentierte Archiv
 
+![Ein zunehmend abstraktes Archiv unter dem Leuchtturm, in dem schwarze und weiße Schlieren sowie unmögliche Farbspektren Räume und Gegenstände überlagern.](./assets/0108-einstieg-fragmentiertes-archiv.png)
+
 Der Lichtstrahl wandert über Deich und Küste. Im Regen wird eine verlassene
 Laterne sichtbar. Daneben führen Fußspuren vom Leuchtturm fort.
 
@@ -16,10 +18,6 @@ Räume wirken, als wären ihre Teile falsch zusammengesetzt.
 Du kannst nicht mehr sicher sagen, ob du den Turm gerade betrittst oder an
 einen Ort zurückkehrst, den du schon kennst.
 
-![Ein zunehmend abstraktes Archiv unter dem Leuchtturm, in dem schwarze und weiße Schlieren sowie unmögliche Farbspektren Räume und Gegenstände überlagern.](./assets/0108-einstieg-fragmentiertes-archiv.png)
-
-## Ein überprüfbarer Zustand
-
 Im Archiv findest du einen Stabilisierungsplan, ein ausführbares
 Stabilisierungskommando, widersprüchliche Dateien und mehrere fremde
 Fragmentbereiche.
@@ -30,40 +28,30 @@ Prozesse des Systems lassen sich dagegen beobachten und erneut prüfen.
 > Wenn die Wahrnehmung unzuverlässig wird, beginne mit einem überprüfbaren
 > Zustand.
 
-## Deine Mission
+## Dein Auftrag
 
 Stelle eine eindeutige Archivstruktur her und stabilisiere den Leuchtturm.
 Das Stabilisierungskommando untersucht immer den aktuellen Zustand. Es
 repariert nichts selbst, sondern meldet den nächsten erkannten Fehler. Nach
 jeder begründeten Korrektur führst du es erneut aus.
 
-Dies ist die Abschlussmission des Kapitels „Linux-Grundlagen“. Du kombinierst
-Werkzeuge aus den bisherigen Workshops und entscheidest selbst, welches davon
-zum beobachteten Problem passt. Neu kommt nur eine kleine Kombination hinzu:
-Du leitest eine Prozessausgabe mit einer Pipe an `grep` weiter, um passende
-Zeilen herauszufiltern.
-
-> Dieser Workshop führt dich weniger stark als die bisherigen Übungen. Lies
-> Fehlermeldungen vollständig, prüfe den aktuellen Zustand und entscheide,
-> welches bekannte Werkzeug zum Problem passt.
+In dieser Abschlussmission kombinierst du bekannte Werkzeuge und entscheidest
+selbst, welches zum beobachteten Problem passt. Mit einer Pipe und `grep`
+filterst du dabei passende Zeilen aus einer Prozessausgabe.
 
 ## Lernziele
 
 Am Ende kannst du:
 
-- einen dokumentierten Sollzustand mit dem aktuellen Istzustand vergleichen,
-- auffällige Dateien und Verzeichnisse kontrolliert untersuchen,
-- Fehlermeldungen als nächsten Arbeitsauftrag nutzen,
-- einen verursachenden Prozess identifizieren,
-- Prozessausgaben mit `grep` filtern,
-- Dateien ihrem vorgesehenen Bereich richtig zuordnen,
+- einen dokumentierten Sollzustand mit dem Istzustand vergleichen und Fehlermeldungen als nächsten Arbeitsauftrag nutzen,
+- auffällige Dateien und Verzeichnisse kontrolliert untersuchen und Dateien ihrem vorgesehenen Bereich zuordnen,
+- Prozessausgaben mit `grep` filtern und einen verursachenden Prozess identifizieren,
 - den Besitzer einer Datei als Metadatum verwenden,
 - eine Konfiguration sichern und gezielt bearbeiten,
 - den Gesamtzustand nach jeder Änderung erneut prüfen.
 
-## Erste Diagnose
+**Zeit:** ca. 60 Minuten.
 
-Du startest als `waerter@leuchtturm` direkt im Archiv. Führe jetzt erstmals
-das zentrale Diagnosekommando aus und lies seine vollständige Ausgabe:
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
 
-`./leuchtturm-stabilisieren`{{exec}}
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.

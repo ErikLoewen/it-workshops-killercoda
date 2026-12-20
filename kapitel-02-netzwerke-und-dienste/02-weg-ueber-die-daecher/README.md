@@ -1,6 +1,11 @@
 # Kapitel 02 – Workshop 02.02: Der Weg über die Dächer
 
-Version v1.0-rc3 – didaktisch überarbeiteter Implementierungsentwurf, nicht freigegeben.
+- **Paketversion:** v1.0-rc3
+- **Laufzeitversion:** v1.0-rc3
+- **Abnahme:** Praktische Killercoda-Abnahme und Teilnehmerpilot ausstehend; keine Produktionsfreigabe.
+
+Die [kapitelweite Versionsübersicht](../README.md#versionsübersicht-und-abnahmestatus)
+trennt Paketstand, Laufzeitstand und Abnahme.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/02-weg-ueber-die-daecher.
 
@@ -10,6 +15,14 @@ Dieses Paket enthält Teilnehmertexte, Setup, CHECK, Musterlösung, Trainerleitf
 
 Zuerst lokal ./validate-package.sh ausführen. Für einen realen Test den Szenarioordner in einer ausdrücklich temporären Testumgebung bereitstellen und der Creator-Dokumentation folgen. Das Setup ausschließlich in einer wegwerfbaren Killercoda-Ubuntu-VM ausführen, nicht auf einem persönlichen oder produktiven Rechner. Die notwendige Fähigkeit zur Erstellung von Netzwerk-Namespaces und veth-Schnittstellen muss in der tatsächlichen Killercoda-VM geprüft werden.
 
-Keine automatische Änderung des bestehenden Repositories und keine Veröffentlichung. Nach Test und Freigabe erfolgt die OpenCode-Integration im vorgesehenen Szenariopfad; erst dann den fertigen Eintrag in die Kapitel-structure.json übernehmen.
+Der Workshop ist einschließlich acht Illustrationen in die Kapitelstruktur
+eingebunden. Diese Einbindung ist keine praktische Produktionsfreigabe.
+
+## Historischer Übergabehinweis
+
+Die ursprüngliche Paketdokumentation sah die OpenCode-Integration und den
+Eintrag in die Kapitelstruktur erst nach einer gesonderten Freigabe vor.
+Die Integration ist inzwischen erfolgt; dieser frühere Ablauf ist keine
+noch offene Arbeitsanweisung.
 
 Siehe trainer-guide.md und test-plan.md.

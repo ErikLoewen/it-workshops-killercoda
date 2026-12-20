@@ -3,6 +3,9 @@
 Im Leuchtturm steht ein Server. Damit du weißt, womit du arbeitest, brauchst
 du sechs Begriffe. Du musst sie noch nicht auswendig lernen.
 
+Du brauchst keine Vorkenntnisse. Neue Befehle kannst du beim ersten
+Kennenlernen anklicken. Danach tippst oder ergänzt du sie selbst.
+
 ![Einfaches Konzeptbild: Linux als Kern, Ubuntu als vollständiges System sowie Terminal, Bash und Befehle als Bedienweg](./assets/0101-konzept-linux-terminal.png)
 
 ## Vom System bis zum Befehl

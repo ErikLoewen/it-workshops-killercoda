@@ -1,6 +1,6 @@
 {
-  "title": "Kapitel 02 – Netzwerke und Dienste",
-  "description": "Vorläufiger Kapiteltext: Dieses Kapitel wird schrittweise mit Workshops zu Netzwerken und Diensten gefüllt.",
+  "title": "Kapitel 02 – Die Nachtleitung: Netzwerke und Dienste in 8 Workshops",
+  "description": "In der Nachtstation einer nebligen Hafenstadt empfängst du Nachrichten über eine stillgelegte Leitung. In acht Workshops untersuchst du IP-Adressen, Netzwerkwege, Ports, HTTP, Namensauflösung und Dienststörungen. Du lernst, technische Befunde zu vergleichen und funktionierende Kommunikation gezielt nachzuweisen.",
   "items": [
     {
       "path": "01-rufzeichen-der-nachtstation"

@@ -1,5 +1,14 @@
 # Testresultate – 02.08 v1.0-rc2
 
+## Aktueller Repository-Stand
+
+Paketversion v1.0-rc2, Laufzeitversion v1.0-rc1; neun Illustrationen und
+Kapiteleintrag sind vorhanden. Praktische Killercoda-Abnahme, Bilddarstellung
+und Teilnehmerpilot stehen aus. Die folgenden Abschnitte sind die Historie
+der jeweils genannten Paket- und Repository-Prüfungen. Ältere Angaben zu
+fehlenden Bildern oder einer noch nicht erfolgten Integration gelten nur
+für die damalige Revision. Vorhandene Testnachweise bleiben erhalten.
+
 ## Paketprüfung RC1 (historisch)
 
 Datum: 19.12.2026. ChatGPT-Arbeitsumgebung, unprivilegiert (UID 1000), Linux, Python 3.12.16.

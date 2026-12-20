@@ -15,18 +15,18 @@ Beantworte zuerst aus dem Gedächtnis:
 <summary>Antworten zur Selbstkontrolle</summary>
 
 1. Die IP-Adresse dient der Adressierung eines Netzwerkanschlusses. Der Port hilft bei der Zuordnung der Kommunikation im verwendeten Transportprotokoll.
-2. ss -ltnp.
-3. LISTEN bezeichnet einen wartenden TCP-Endpunkt, ESTAB eine aufgebaute TCP-Verbindung. Kein Zustand allein beweist, dass gerade Nutzdaten fließen.
-4. Mit ss prüfen, ob der betreffende TCP-Dienst überhaupt lauscht, auf welchem Port und mit welchem Prozess. Ein erfolgreicher Ping allein beweist keinen funktionierenden Webdienst.
+2. `ss -ltnp`.
+3. `LISTEN` bezeichnet einen wartenden TCP-Endpunkt, `ESTAB` eine aufgebaute TCP-Verbindung. Kein Zustand allein beweist, dass gerade Nutzdaten fließen.
+4. Mit `ss` prüfen, ob der betreffende TCP-Dienst überhaupt lauscht, auf welchem Port und mit welchem Prozess. Ein erfolgreicher Ping allein beweist keinen funktionierenden Webdienst.
+</details>
 
 Auch bei Docker wirst du später zwischen einem laufenden Prozess, seinem Listener und einer funktionierenden Verbindung unterscheiden.
-</details>
 
 ---
 
 Du legst das Protokoll neben die Unterlagen der Nachtstation.
 
-127.0.0.1.
+`127.0.0.1`.
 
 Diese Adresse kommt dir bekannt vor. Im Übergabeprotokoll war sie fälschlicherweise als Gegenstation vermerkt. Jetzt steht sie wieder vor dir, diesmal als lokaler Endpunkt des Empfangsdienstes.
 

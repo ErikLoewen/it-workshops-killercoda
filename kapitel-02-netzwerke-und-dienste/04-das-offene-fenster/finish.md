@@ -7,16 +7,16 @@ Der Freigabedienst antwortet vom Hafenrelais aus. Du hast selbst einen Netzwerkd
 Beantworte zuerst aus dem Gedächtnis:
 
 1. Warum ist ein TCP-Listener noch kein vollständiger Nachweis für eine funktionierende Anwendung?
-2. Warum verwendet ein entfernter Client die Netzwerkadresse des Servers statt 127.0.0.1?
-3. Was unterscheidet 0.0.0.0 von einer konkreten IPv4-Bindung?
-4. Ein Programm läuft später in einer eigenen Container-Netzwerkumgebung und lauscht ausschließlich auf 127.0.0.1. Weshalb könnte ein Zugriff von außerhalb trotzdem fehlschlagen?
+2. Warum verwendet ein entfernter Client die Netzwerkadresse des Servers statt `127.0.0.1`?
+3. Was unterscheidet `0.0.0.0` von einer konkreten IPv4-Bindung?
+4. Ein Programm läuft später in einer eigenen Container-Netzwerkumgebung und lauscht ausschließlich auf `127.0.0.1`. Weshalb könnte ein Zugriff von außerhalb trotzdem fehlschlagen?
 
 <details>
 <summary>Antworten zur Selbstkontrolle</summary>
 
-1. LISTEN zeigt die Empfangsbereitschaft; ein Anwendungstest bestätigt etwa eine tatsächlich erwartete HTTP-Antwort.
-2. 127.0.0.1 verweist auf die eigene Loopback-Umgebung des Clients.
-3. 0.0.0.0 umfasst die lokalen IPv4-Adressen, die konkrete Adresse nur diese eine. Das ist keine clientbezogene Zugriffskontrollliste.
+1. `LISTEN` zeigt die Empfangsbereitschaft; ein Anwendungstest bestätigt etwa eine tatsächlich erwartete HTTP-Antwort.
+2. `127.0.0.1` verweist auf die eigene Loopback-Umgebung des Clients.
+3. `0.0.0.0` umfasst die lokalen IPv4-Adressen, die konkrete Adresse nur diese eine. Das ist keine clientbezogene Zugriffskontrollliste.
 4. Loopback bezieht sich auf die Netzwerkumgebung des Containers. Eine geeignete Bind-Adresse im Container und die spätere Portfreigabe nach außen sind getrennte Dinge. Routing und Filter können den Zugriff ebenfalls beeinflussen.
 </details>
 

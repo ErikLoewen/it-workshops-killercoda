@@ -1,5 +1,15 @@
 # Rechte an der Schalttafel lesen
 
+Du startest als `waerter` direkt an der Schalttafel:
+
+```text
+waerter@leuchtturm:~/leuchtturm/flur/schalttafel$
+```
+
+Neu sind die Rechteanzeige, die gezielte Rechteänderung und der einfache
+Benutzerwechsel. Benutzerverwaltung, numerische Rechte und Besitzeränderungen
+gehören nicht zu diesem Workshop.
+
 An der Schalttafel liegen mehrere Dateien. Eine normale `ls`-Ausgabe zeigt
 nur ihre Namen; mit der Option `-l` werden zusätzliche Eigenschaften sichtbar.
 

@@ -1,6 +1,9 @@
 # Die Gegenstelle
 
-Morgans Auftrag steht im Übergabeprotokoll. Bevor du eine Meldung verschickst, prüfst du den bekannten Leitungsweg.
+Morgans Übermittlungsauftrag liegt bereit. Bevor du eine Meldung verschickst, prüfst du den bekannten Leitungsweg.
+
+Die Gegenstelle ist bereits vorbereitet. Verändere weder die
+Netzwerkeinstellungen noch den Empfänger von Leitung Zwei.
 
 `cat uebermittlungsauftrag.txt`{{exec}}
 
@@ -17,7 +20,7 @@ dach0               nacht0
 
 ![Nachtstation 10.26.1.10 über Dachrelais 10.26.1.1 und 10.26.2.1 zum HTTP-Endpunkt 10.26.2.26:4282 in zwei Subnetzen.](./assets/0205-02-kommunikationsweg.webp)
 
-Die Anwendung für Xebico wartet unter 10.26.2.26 auf TCP-Port 4282. Leitung Zwei bleibt ein separater TCP-Empfänger an 127.0.0.1:4272. Er ist kein HTTP-Server.
+Die Anwendung für Xebico wartet unter `10.26.2.26` auf TCP-Port `4282`. Leitung Zwei bleibt ein separater TCP-Empfänger an `127.0.0.1:4272`. Er ist kein HTTP-Server.
 
 ## Dein Auftrag
 
@@ -34,13 +37,13 @@ Du suchst den ausgewählten Leitungsweg und eine tatsächliche ICMP-Antwort.
 <details>
 <summary>Hinweis 2 – Werkzeuge</summary>
 
-Verwende ip route get und ping.
+Verwende `ip route get` und `ping`.
 </details>
 
 <details>
 <summary>Hinweis 3 – Struktur</summary>
 
-Ergänze die Zieladresse aus dem Übermittlungsauftrag. Begrenze ping wie gewohnt auf drei Versuche mit kurzer Wartezeit.
+Ergänze die Zieladresse aus dem Übermittlungsauftrag. Begrenze `ping` wie gewohnt auf drei Versuche mit kurzer Wartezeit.
 </details>
 
 <details>
@@ -51,7 +54,7 @@ ip route get 10.26.2.26
 ping -n -c 3 -W 1 10.26.2.26
 ```
 
-Erwartet: via 10.26.1.1 dev dach0 src 10.26.1.10. Die Gegenstelle sollte drei ICMP-Echo-Antworten liefern. Falls nicht, prüfe die Zieladresse; bei erneutem Fehlschlag melde dich bei der Kursleitung.
+Erwartet: `via 10.26.1.1 dev dach0 src 10.26.1.10`. Die Gegenstelle sollte drei ICMP-Echo-Antworten liefern. Falls nicht, prüfe die Zieladresse; bei erneutem Fehlschlag melde dich bei der Kursleitung.
 </details>
 
 **Was vermutest du?** Beweist ein erfolgreicher Ping bereits, dass du eine Meldung über HTTP senden kannst?

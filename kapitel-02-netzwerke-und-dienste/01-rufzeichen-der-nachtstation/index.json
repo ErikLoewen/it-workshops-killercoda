@@ -1,6 +1,6 @@
 {
   "title": "02.01 – Das Rufzeichen der Nachtstation",
-  "description": "Überprüfe Hostname, Netzwerkschnittstellen, IPv4 und Loopback anhand einer widersprüchlichen Schichtübergabe.",
+  "description": "Übernimm die Nachtstation und überprüfe ihre widersprüchliche Schichtübergabe. Unterscheide Benutzername und Hostname, ordne Schnittstellen ihre IPv4-Adressen zu und berichtige das Stationsregister.",
   "details": {
     "intro": {"text": "intro.md", "foreground": "setup.sh"},
     "steps": [

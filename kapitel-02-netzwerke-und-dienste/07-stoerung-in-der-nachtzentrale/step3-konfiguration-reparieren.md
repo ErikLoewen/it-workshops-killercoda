@@ -10,7 +10,7 @@ Erstelle zuerst eine Sicherung. Führe diesen Befehl für den ursprünglichen Zu
 
 `cp dienste/pruefdienst.conf dienste/pruefdienst.conf.bak`{{exec}}
 
-Öffne anschließend die Konfiguration, ändere nur den ermittelten Wert von UPSTREAM_PORT und speichere. In Nano: Strg+O, Enter, Strg+X.
+Öffne anschließend die Konfiguration, ändere nur den ermittelten Wert von `UPSTREAM_PORT` und speichere. In Nano: Strg+O, Enter, Strg+X.
 
 Lies die gespeicherte Datei erneut.
 
@@ -26,7 +26,7 @@ Was erwartest du nach dieser erfolgreichen Prüfung: Lauscht der Dienst bereits?
 
 Dieser Befehl startet den tatsächlichen Prozess im Hintergrund. Du kannst im selben Terminal weiterarbeiten.
 
-Überprüfe anschließend selbst den Status, den Listener und die HTTP-Antwort des Prüfdienstes. Nutze für die HTTP-Anfrage den bekannten Befehl curl im Terminal der Nachtstation:
+Überprüfe anschließend selbst den Status, den Listener und die HTTP-Antwort des Prüfdienstes. Nutze für die HTTP-Anfrage den bekannten Befehl `curl` im Terminal der Nachtstation:
 
 - Adresse: `127.0.0.1`
 - Port: `4280`
@@ -43,13 +43,13 @@ Prüfe zuerst die Datei. Starte erst nach erfolgreicher Validierung und kontroll
 <details>
 <summary>Hinweis 2 – Die bekannte Korrektur</summary>
 
-Verwende nano und cat für die Datei. Der vorgesehene UPSTREAM_PORT steht in der Wartungsanleitung. Verwende dienstctl für Validierung, Start und Status.
+Verwende `nano` und `cat` für die Datei. Der vorgesehene `UPSTREAM_PORT` steht in der Wartungsanleitung. Verwende `dienstctl` für Validierung, Start und Status.
 
 </details>
 <details>
 <summary>Hinweis 3 – Laufzeitprüfung</summary>
 
-Mit ss -ltnp kannst du PID und Listener sehen. Mit curl -i --max-time 3 prüfst du die tatsächliche HTTP-Antwort.
+Mit `ss -ltnp` kannst du PID und Listener sehen. Mit `curl -i --max-time 3` prüfst du die tatsächliche HTTP-Antwort.
 
 </details>
 <details>
@@ -60,7 +60,7 @@ cp dienste/pruefdienst.conf dienste/pruefdienst.conf.bak
 nano dienste/pruefdienst.conf
 ```
 
-In Nano nur UPSTREAM_PORT=abc durch UPSTREAM_PORT=4282 ersetzen. Mit Strg+O speichern, Enter bestätigen und mit Strg+X beenden. Wenn bereits eine Sicherung des ursprünglichen Zustands existiert, überschreibe sie nicht.
+In Nano nur `UPSTREAM_PORT=abc` durch `UPSTREAM_PORT=4282` ersetzen. Mit Strg+O speichern, Enter bestätigen und mit Strg+X beenden. Wenn bereits eine Sicherung des ursprünglichen Zustands existiert, überschreibe sie nicht.
 
 ```bash
 cat dienste/pruefdienst.conf
@@ -71,15 +71,15 @@ ss -ltnp
 curl -i --max-time 3 http://127.0.0.1:4280/status
 ```
 
-Der Prozess läuft, 127.0.0.1:4280 lauscht und die Statusantwort lautet HTTP 200 mit XEBICO // LEITUNG BEREIT.
+Der Prozess läuft, `127.0.0.1:4280` lauscht und die Statusantwort lautet HTTP 200 mit `XEBICO // LEITUNG BEREIT`.
 
 </details>
 
-Falls du dich beim Bearbeiten vertan hast, kannst du die zuvor gesicherte Datei mit cp zurückkopieren. Die Sicherung enthält den ursprünglichen Fehler; korrigiere ihn danach erneut.
+Falls du dich beim Bearbeiten vertan hast, kannst du die zuvor gesicherte Datei mit `cp` zurückkopieren. Die Sicherung enthält den ursprünglichen Fehler; korrigiere ihn danach erneut.
 
 ## Erkenntnis
 
-Eine gültige Datei startet keinen Dienst. Erst start verwendet ihre Einstellungen.
+Eine gültige Datei startet keinen Dienst. Erst `start` verwendet ihre Einstellungen.
 
 Muss eine laufende Anwendung eine neue Konfiguration übernehmen, kannst du sie mit `dienstctl NAME restart` kontrolliert neu starten. Das Werkzeug prüft die Datei zuerst; bei ungültiger Konfiguration lässt es einen noch laufenden Dienst unangetastet.
 

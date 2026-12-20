@@ -12,13 +12,13 @@ Finde heraus, warum der Prüfdienst nicht antwortet. Untersuche seinen Dienstzus
 
 | Sollzustand | Wert |
 |---|---|
-| Dienst | pruefdienst |
-| Konfiguration | dienste/pruefdienst.conf |
-| Betriebsprotokoll | protokolle/pruefdienst.log |
-| Lokale Adresse | 127.0.0.1 |
-| TCP-Port | 4280 |
-| Ressource | /status |
-| Ergebnis | HTTP 200, XEBICO // LEITUNG BEREIT |
+| Dienst | `pruefdienst` |
+| Konfiguration | `dienste/pruefdienst.conf` |
+| Betriebsprotokoll | `protokolle/pruefdienst.log` |
+| Lokale Adresse | `127.0.0.1` |
+| TCP-Port | `4280` |
+| Ressource | `/status` |
+| Ergebnis | HTTP 200, `XEBICO // LEITUNG BEREIT` |
 
 Lass den Dienst anschließend laufen. Leitung Zwei bleibt unangetastet.
 
@@ -31,13 +31,13 @@ Ein Dienst kann gestoppt sein, obwohl seine Datei bereits korrekt ist. Prüfe de
 <details>
 <summary>Hinweis 2 – Werkzeuge</summary>
 
-dienstctl, ss -ltnp, cat, tail -n 20 und curl. Die Wartungsanleitung enthält die Sollwerte.
+`dienstctl`, `ss -ltnp`, `cat`, `tail -n 20` und `curl`. Die Wartungsanleitung enthält die Sollwerte.
 </details>
 
 <details>
 <summary>Hinweis 3 – Struktur</summary>
 
-Untersuche Status und Konfiguration. Prüfe die Datei mit check-config, starte den Dienst bei gültiger Datei und kontrolliere danach Listener und fachliche Antwort.
+Untersuche Status und Konfiguration. Prüfe die Datei mit `check-config`, starte den Dienst bei gültiger Datei und kontrolliere danach Listener und fachliche Antwort.
 </details>
 
 <details>
@@ -61,7 +61,7 @@ ss -ltnp
 curl -i --max-time 3 http://127.0.0.1:4280/status
 ```
 
-Erwartet: aktiver Prozess, Listener 127.0.0.1:4280 und HTTP 200 mit XEBICO // LEITUNG BEREIT. Falls der Status weiterhin 502 liefert, prüfe die Namensauflösung aus dem vorherigen Schritt. Keine unnötige Konfigurationsänderung.
+Erwartet: aktiver Prozess, Listener `127.0.0.1:4280` und HTTP 200 mit `XEBICO // LEITUNG BEREIT`. Falls der Status weiterhin 502 liefert, prüfe die Namensauflösung aus dem vorherigen Schritt. Keine unnötige Konfigurationsänderung.
 </details>
 
 Der Prüfdienst ist dein Vergleichspunkt. Die Strecke funktioniert. Trotzdem bleibt die eigentliche Übertragung unvollständig.

@@ -8,9 +8,9 @@ Mit `ss` untersuchst du solche Endpunkte und Verbindungszustände. Der Befehl ve
 
 | Option | Bedeutung |
 |---|---|
-| -l | Lauschende TCP-Endpunkte anzeigen |
-| -t | TCP auswählen |
-| -n | Adressen und Ports numerisch anzeigen |
+| `-l` | Lauschende TCP-Endpunkte anzeigen |
+| `-t` | TCP auswählen |
+| `-n` | Adressen und Ports numerisch anzeigen |
 
 Eine gekürzte Beispielzeile (nicht die Ausgabe deiner Sitzung):
 
@@ -34,13 +34,13 @@ Den lokalen Endpunkt, an dem der Archivdienst auf TCP-Verbindungen wartet.
 <details>
 <summary>Hinweis 2 – Werkzeug</summary>
 
-Verwende ss -ltn.
+Verwende `ss -ltn`.
 </details>
 
 <details>
 <summary>Hinweis 3 – Auswertung</summary>
 
-Suche in Local Address:Port die Zeile mit Port 4101 und lies dort den Teil vor dem Doppelpunkt ab.
+Suche in `Local Address:Port` die Zeile mit Port `4101` und lies dort den Teil vor dem Doppelpunkt ab.
 </details>
 
 <details>
@@ -50,7 +50,7 @@ Suche in Local Address:Port die Zeile mit Port 4101 und lies dort den Teil vor d
 ss -ltn
 ```
 
-Drei TCP-Listener sollten angezeigt werden. Port 4101 gehört zum Endpunkt 10.26.1.10:4101. Falls keine Listener erscheinen, kontrolliere die Optionen und ob du im vorbereiteten Teilnehmerterminal arbeitest. Ändere keine Einstellungen.
+Drei TCP-Listener sollten angezeigt werden. Port `4101` gehört zum Endpunkt `10.26.1.10:4101`. Falls keine Listener erscheinen, kontrolliere die Optionen und ob du im vorbereiteten Teilnehmerterminal arbeitest. Ändere keine Einstellungen.
 </details>
 
 **Kurz nachgedacht:** Könnte die Station weiterhin auf Ping antworten, wenn dieser Listener nicht mehr vorhanden wäre?

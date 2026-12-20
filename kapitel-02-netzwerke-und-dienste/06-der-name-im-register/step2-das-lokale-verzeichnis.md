@@ -1,6 +1,6 @@
 # Das lokale Verzeichnis
 
-Die Nachtstation besitzt ein eigenes kleines Verzeichnis für Namenszuordnungen: die Datei /etc/hosts.
+Die Nachtstation besitzt ein eigenes kleines Verzeichnis für Namenszuordnungen: die Datei `/etc/hosts`.
 
 `cat /etc/hosts`{{exec}}
 
@@ -11,11 +11,11 @@ Betrachte zunächst die ersten beiden Einträge:
 10.26.1.10 nachtstation
 ```
 
-Links steht die IP-Adresse, rechts der zugeordnete Name. Weitere Namen können durch Leerzeichen getrennt folgen. Ab # beginnt ein Kommentar.
+Links steht die IP-Adresse, rechts der zugeordnete Name. Weitere Namen können durch Leerzeichen getrennt folgen. Ab `#` beginnt ein Kommentar.
 
 ## Einen Namen auflösen
 
-Mit getent hosts kannst du nachsehen, welche Adresse das System für einen Namen ermittelt.
+Mit `getent hosts` kannst du nachsehen, welche Adresse das System für einen Namen ermittelt.
 
 `getent hosts nachtstation`{{exec}}
 
@@ -31,7 +31,7 @@ Linux hat hier die Zuordnung aus seiner lokalen Datei verwendet. Die erste Spalt
 
 ## Dein Auftrag
 
-Welche Adresse erwartest du für localhost? Lies den Eintrag und überprüfe deine Vermutung mit getent hosts.
+Welche Adresse erwartest du für `localhost`? Lies den Eintrag und überprüfe deine Vermutung mit `getent hosts`.
 
 <details>
 <summary>Hinweis 1 – Konzept</summary>
@@ -41,12 +41,12 @@ Der Eintrag steht bereits in der lokalen Hosts-Datei.
 <details>
 <summary>Hinweis 2 – Werkzeug</summary>
 
-Benutze getent hosts.
+Benutze `getent hosts`.
 </details>
 <details>
 <summary>Hinweis 3 – Struktur</summary>
 
-Ersetze nachtstation im vorherigen Befehl durch localhost.
+Ersetze `nachtstation` im vorherigen Befehl durch `localhost`.
 </details>
 <details>
 <summary>Vollständiger Lösungsweg</summary>
@@ -55,9 +55,9 @@ Ersetze nachtstation im vorherigen Befehl durch localhost.
 getent hosts localhost
 ```
 
-Erwartet: 127.0.0.1 localhost.
+Erwartet: `127.0.0.1 localhost`.
 </details>
 
 **Überlege:** Was passiert, wenn der gesuchte Name in der lokalen Datei nicht steht?
 
-Auf großen Netzwerken wäre es aufwendig, sämtliche Namen auf jedem einzelnen Rechner einzutragen. Deshalb gibt es zusätzlich DNS.
+In großen Netzwerken wäre es aufwendig, sämtliche Namen auf jedem einzelnen Rechner einzutragen. Deshalb gibt es zusätzlich DNS.

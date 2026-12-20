@@ -1,6 +1,6 @@
 {
   "title": "02.08 – Die Nachtleitung",
-  "description": "Diagnostiziere eine gestörte Kommunikationskette, stelle den vollständigen Nachrichtenbetrieb wieder her und rufe die letzte Übertragung ab.",
+  "description": "Eine letzte Übertragung bleibt unvollständig. Kombiniere Netzwerk-, Namens- und Dienstdiagnose, stelle die Kommunikationskette wieder her und rufe die abschließende Nachricht ab.",
   "details": {
     "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [

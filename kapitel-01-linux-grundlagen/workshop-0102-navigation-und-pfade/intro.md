@@ -1,40 +1,30 @@
 # Navigation im Nebel: Wo bin ich hier?
 
+![Ein Steinpfad führt durch Sturm und Nebel vom Leuchtturm zur norddeutschen Küste.](./assets/0102-einstieg-navigation-im-nebel.png)
+
 Der Leuchtturmwärter ist verschwunden. Draußen liegen Sturm und Nebel über
 der Küste, doch der Leuchtturmserver läuft weiter. Bevor du nach einer Spur
 suchen kannst, musst du dich in seinen Verzeichnissen orientieren.
 
-![Ein Steinpfad führt durch Sturm und Nebel vom Leuchtturm zur norddeutschen Küste.](./assets/0102-einstieg-navigation-im-nebel.png)
+## Dein Auftrag
 
-Verzeichnisse sind dabei wie Räume und Bereiche im Leuchtturm. Du lernst,
-deinen Standort festzustellen, sichtbare Wege zu prüfen und sicher zwischen
-ihnen zu wechseln.
+Finde das Archiv im Lagerraum des Leuchtturms. Stelle dafür deinen Standort
+fest, prüfe die sichtbaren Wege und wechsle zwischen den Verzeichnissen.
+Sie sind dabei wie Räume und Bereiche im Leuchtturm.
 
-Du wirst:
+## Lernziele
 
-- deinen aktuellen Standort anzeigen;
-- sichtbare Verzeichnisse untersuchen;
+Am Ende kannst du:
+
+- deinen aktuellen Standort anzeigen und sichtbare Verzeichnisse untersuchen;
 - deinen Standort wechseln;
 - absolute und relative Pfade unterscheiden;
 - `/`, `~`, `.` und `..` in einfachen Pfaden verwenden;
 - Tab zur Vervollständigung eindeutiger Namen einsetzen;
 - am Ende selbstständig das Archiv im Lagerraum finden.
 
-## Was du bereits kannst
+**Zeit:** ca. 30 Minuten.
 
-Aus Workshop 01.01 kannst du bereits das Terminal fokussieren, einen Befehl
-selbst eingeben, Enter verwenden und einfache Fehlermeldungen lesen. Du
-arbeitest weiterhin als `waerter` am Rechner `leuchtturm`.
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
 
-## Verbindlicher Umfang
-
-Als Linux-Lernbefehle verwendest du ausschließlich:
-
-- `pwd`
-- `ls`
-- `cd`
-
-In der Abschlussaufgabe kommt einmal eine **bereitgestellte technische
-Prüfaktion** hinzu. Sie ist kein neuer Linux-Lernbefehl.
-
-Du erstellst, veränderst oder löschst in diesem Workshop keine Dateien oder Verzeichnisse.
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.

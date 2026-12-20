@@ -1,4 +1,16 @@
 # Prüfbericht – v1.0-rc3
+
+## Aktueller Repository-Stand
+
+Paketversion v1.0-rc3, Laufzeitversion v1.0-rc1; sieben Illustrationen und
+Kapiteleintrag sind vorhanden. Praktische Killercoda-Abnahme, Bilddarstellung
+und Teilnehmerpilot stehen aus. Die folgenden Abschnitte sind die Historie
+der jeweils genannten Paket- und Repository-Prüfungen. Ältere Angaben zu
+fehlenden Bildern oder einer noch nicht erfolgten Integration gelten nur
+für die damalige Revision. Vorhandene Testnachweise bleiben erhalten.
+
+## Historie der Paket- und Repository-Prüfungen
+
 Datum: 16.12.2026. Lokale Prüfung; reale FREE-Abnahme offen.
 
 ## Tatsächlich durchgeführt (RC1)

@@ -1,5 +1,37 @@
 # Die Kopie bleibt
 
+Du arbeitest als `waerter` am Rechner `leuchtturm` und startest hier:
+
+```text
+waerter@leuchtturm:~/leuchtturm/obergeschoss/kartenraum$
+```
+
+Der Kartenraum ist so vorbereitet:
+
+```text
+kartenraum/
+├── original/
+│   └── erste-spur.txt
+├── sicherung/
+├── arbeitstisch/
+│   ├── vorlage.txt
+│   ├── alte-abschrift.txt
+│   ├── leere-mappe/
+│   └── volle-kiste/
+│       └── inhalt.txt
+└── eingestuerzte-ecke/
+    ├── nasse-notiz.txt
+    └── splitter/
+        └── rest.txt
+```
+
+`original/erste-spur.txt` gehört `root` und ist nur lesbar. Du kannst sie
+prüfen und kopieren, aber als `waerter` weder überschreiben noch entfernen.
+Die übrigen Arbeitsbereiche gehören dir.
+
+Neu sind `cp`, `rm`, `rmdir` und `rm -r`. `mv`, `pwd`, `ls` und `cat` kennst
+du bereits.
+
 `cp QUELLE ZIEL` erzeugt am Ziel eine zusätzliche Datei. Anders als bei
 `mv` bleibt die Quelle an ihrem bisherigen Ort.
 

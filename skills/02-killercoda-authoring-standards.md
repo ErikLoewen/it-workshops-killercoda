@@ -316,6 +316,42 @@ Keine Ausgabe und Exit-Code 0 bedeuten gültige Syntax.
 
 Killercoda verwendet Markdown für Intro, Schritte und Abschluss.
 
+## Verbindlicher Intro-Standard für alle LabForge-Workshops
+
+Dieser Standard gilt für alle bestehenden und zukünftigen Kapitel und Workshops.
+Jede `intro.md` besteht aus fünf Bestandteilen in dieser Reihenfolge:
+
+1. **Titel und Illustration:** Workshoptitel und, sofern vorhanden, eine einleitende Illustration.
+2. **Erzählerischer Einstieg:** Kurze Einführung in die Handlung und Ausgangssituation.
+3. **Dein Auftrag:** Konkrete Beschreibung der anstehenden Aufgabe unter der Überschrift `## Dein Auftrag`.
+4. **Lernziele:** Drei bis sechs beobachtbare Lernziele unter der Überschrift `## Lernziele`, eingeleitet durch „Am Ende kannst du:“.
+5. **Bearbeitungszeit und Starthinweise:** Einheitlicher Abschlusstext ohne zusätzliche Überschrift.
+
+### Verbindlicher Abschlusstext
+
+```markdown
+**Zeit:** ca. 30 Minuten.
+
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
+
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.
+```
+
+Die Zeitangabe wird bei Bedarf an den tatsächlichen Workshopumfang angepasst.
+Maßgeblich ist die Zeitplanung des jeweiligen Workshops.
+
+### Ergänzende Regeln
+
+- Keine redundanten Hinweise auf spätere Technologien oder Kapitel.
+- Keine Wiederholung allgemeiner Sicherheits- und Verhaltensregeln.
+- Notwendige aufgabenspezifische Hinweise stehen unmittelbar bei der jeweiligen Aufgabe.
+- Direkte Du-Ansprache, kurze Absätze und verständliche Sprache.
+- Bestehende Handlungen, Illustrationen, Bildpfade und fachliche Lernziele bleiben erhalten.
+- Zusammengehörige Lernziele dürfen zu einem beobachtbaren Lernziel gebündelt werden, ohne Inhalte zu streichen.
+- Weitere Illustrationen bleiben an der inhaltlich passenden Stelle des erzählerischen Einstiegs erhalten.
+- Technische Startbedingungen, notwendiges Vorwissen und erste Befehle stehen bei der ersten Aufgabe, die sie benötigt.
+- Änderungen am Intro dürfen weder die technische Funktionalität noch den vorgesehenen Lernweg verändern.
+
 ## Empfohlener didaktischer Aufbau
 
 ```markdown

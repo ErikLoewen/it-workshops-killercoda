@@ -26,7 +26,9 @@ LEITUNG ZWEI UNVERAENDERT LASSEN.
 
 ## Dein Auftrag
 
-Heute stellst du selbst einen einfachen HTTP-Dienst bereit. Du findest heraus, was seine lokale Bind-Adresse bestimmt und ob der Dienst tatsächlich aus dem Hafenrelais erreichbar ist.
+Richte einen separaten HTTP-Prüfdienst ein. Untersuche, was seine lokale Bind-Adresse bestimmt, und prüfe seine Erreichbarkeit von der Nachtstation und vom Hafenrelais aus.
+
+## Lernziele
 
 Am Ende kannst du:
 
@@ -35,8 +37,8 @@ Am Ende kannst du:
 - eine Loopback-Adresse, eine konkrete IPv4-Adresse und die Wildcard-Bind-Adresse unterscheiden,
 - die Erreichbarkeit eines Dienstes lokal und aus einem anderen Netzwerk prüfen.
 
-Ein laufender Dienst ist noch lange kein erreichbarer Dienst. Das wirst du später auch bei Docker benötigen.
+**Zeit:** ca. 30 Minuten.
 
-**Zeit:** ca. 30 Minuten. Sobald im Terminal `Nachtstation bereit` erscheint, kannst du beginnen.
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
 
-Ändere keine Netzwerkeinstellungen und lass Leitung Zwei unverändert. Starte ausschließlich die in den Aufgaben beschriebenen HTTP-Dienste. Wenn die Vorbereitung ausdrücklich fehlschlägt, starte eine frische Sitzung; bei erneutem Fehler melde dich bei der Kursleitung.
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.

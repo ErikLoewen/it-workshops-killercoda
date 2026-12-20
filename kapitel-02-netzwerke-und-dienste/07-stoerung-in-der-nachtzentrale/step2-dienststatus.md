@@ -16,13 +16,15 @@ Die Nachtstation besitzt ein kleines Lab-Werkzeug namens **dienstctl**. Es verwa
 
 Der Prüfdienst wird hier als nicht aktiv angezeigt. Der vorherige Start ist fehlgeschlagen.
 
-![Vergleich eines gestoppten, eines gestörten und eines funktionierenden Dienstes anhand von Prozess, Listener und Antwort.](./assets/0207-04-dienstdiagnose.webp)
+![Beispiele: Ein gestoppter Dienst hat weder aktiven Prozess noch Listener oder Antwort. Ein laufender, gestörter Dienst liefert eine HTTP-Fehlerantwort. Ein funktionierender Dienst liefert die erwartete Antwort.](./assets/0207-04-dienstdiagnose.webp)
 
-Überprüfe nun selbst mit ss, ob ein TCP-Listener auf 127.0.0.1:4280 vorhanden ist. Port 4272 gehört weiterhin zu Leitung Zwei und bleibt unangetastet.
+*Die Grafik zeigt Beispiele, keine vollständige Einteilung aller Störungen. Auch ein fehlgeschlagener Start wie beim Prüfdienst führt zu fehlendem Prozess und Listener. Das Betriebsprotokoll hilft, ihn von einem bewusst gestoppten Dienst zu unterscheiden.*
+
+Überprüfe nun selbst mit `ss`, ob ein TCP-Listener auf `127.0.0.1:4280` vorhanden ist. Port `4272` gehört weiterhin zu Leitung Zwei und bleibt unangetastet.
 
 ## Das Betriebsprotokoll lesen
 
-Ein Betriebsprotokoll, auch Log genannt, enthält aufgezeichnete Ereignisse eines Programms. Neu ist der Befehl tail:
+Ein Betriebsprotokoll, auch Log genannt, enthält aufgezeichnete Ereignisse eines Programms. Neu ist der Befehl `tail`:
 
 `tail -n 20 protokolle/pruefdienst.log`{{exec}}
 
@@ -41,13 +43,13 @@ Es gibt keinen Listener für den Prüfdienst. Suche nach einer Fehlermeldung zum
 <details>
 <summary>Hinweis 2 – Welche Befehle helfen?</summary>
 
-ss -ltnp zeigt die Listener. cat liest die Wartungsanleitung oder eine Konfigurationsdatei.
+`ss -ltnp` zeigt die Listener. `cat` liest die Wartungsanleitung oder eine Konfigurationsdatei.
 
 </details>
 <details>
 <summary>Hinweis 3 – Welche Dateien?</summary>
 
-Lies wartungsanleitung.txt und dienste/pruefdienst.conf. Vergleiche die Einstellung UPSTREAM_PORT mit dem Protokoll.
+Lies `wartungsanleitung.txt` und `dienste/pruefdienst.conf`. Vergleiche die Einstellung `UPSTREAM_PORT` mit dem Protokoll.
 
 </details>
 <details>
@@ -61,7 +63,7 @@ cat wartungsanleitung.txt
 cat dienste/pruefdienst.conf
 ```
 
-Es gibt keinen Listener auf 4280. Der Eintrag UPSTREAM_PORT=abc verhindert den Start, denn der Zielport muss eine Zahl sein. Die Wartungsanleitung nennt den vorgesehenen Port 4282.
+Es gibt keinen Listener auf `4280`. Der Eintrag `UPSTREAM_PORT=abc` verhindert den Start, denn der Zielport muss eine Zahl sein. Die Wartungsanleitung nennt den vorgesehenen Port `4282`.
 
 Ein bewusst gestoppter Dienst hat ebenfalls keinen laufenden Prozess. Hier zeigt das tatsächliche Protokoll jedoch, dass der Start fehlgeschlagen ist.
 

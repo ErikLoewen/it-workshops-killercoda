@@ -10,13 +10,15 @@ Beide Dienste arbeiten nach demselben Prinzip: Das Programm in der Nachtstation 
 
 Die Nachtzentrale antwortet mit HTTP **502 Bad Gateway**. Sie hat deine Anfrage erhalten, konnte aber keine erfolgreiche Antwort von ihrer Gegenstelle beschaffen.
 
-![Der Client erreicht die Nachtzentrale. Deren Weiterleitung zur Gegenstelle scheitert und sie gibt HTTP 502 an den Client zurück.](./assets/0207-06-http-bad-gateway.webp)
+![Schematische HTTP-502-Antwort der aktiven Nachtzentrale an den Client. Rechts steht der vorgesehene HTTP-Endpunkt 10.26.2.26:4282, nicht das nachgewiesene Ziel des fehlgeschlagenen Verbindungsversuchs.](./assets/0207-06-http-bad-gateway.webp)
 
-Sie ist also nicht einfach aus. Prüfe selbst, ob der Prozess läuft und am vorgesehenen Port lauscht. Ermittele bei Bedarf seine PID aus ss und untersuche sie mit ps -fp.
+*Die Grafik nennt rechts den vorgesehenen HTTP-Endpunkt `10.26.2.26:4282`. Der rote Pfeil zeigt schematisch eine gescheiterte Weiterleitung, keinen nachgewiesenen Verbindungsversuch an diesen Port. Welches Ziel tatsächlich konfiguriert ist, untersuchst du in der Abschlussaufgabe.*
+
+Sie ist also nicht einfach aus. Prüfe selbst, ob der Prozess läuft und am vorgesehenen Port lauscht. Ermittele bei Bedarf seine PID aus `ss` und untersuche sie mit `ps -fp`.
 
 ## Was bedeutet das?
 
-Auch eine gültige Dienstkonfiguration kann einen fachlich falschen Wert enthalten. Ein erfolgreiches check-config prüft deshalb nicht, ob die Gegenstelle wirklich antwortet.
+Auch eine gültige Dienstkonfiguration kann einen fachlich falschen Wert enthalten. Ein erfolgreiches `check-config` prüft deshalb nicht, ob die Gegenstelle wirklich antwortet.
 
 Welche Hypothese würdest du nun untersuchen? Nutze den Befund aus Schritt 1: Die vorgesehene Gegenstelle antwortete direkt bereits erfolgreich.
 

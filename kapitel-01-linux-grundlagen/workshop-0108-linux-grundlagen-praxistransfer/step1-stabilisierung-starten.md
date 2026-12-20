@@ -1,5 +1,14 @@
 # Was verhindert die Stabilisierung?
 
+Du startest als `waerter@leuchtturm` direkt im Archiv. Führe erstmals das
+zentrale Diagnosekommando aus und lies seine vollständige Ausgabe:
+
+`./leuchtturm-stabilisieren`{{exec}}
+
+Dieser Workshop führt dich weniger stark als die bisherigen Übungen. Lies
+Fehlermeldungen vollständig, prüfe den aktuellen Zustand und entscheide,
+welches bekannte Werkzeug zum Problem passt.
+
 Das Archiv wirkt uneindeutig. Bevor du etwas veränderst, brauchst du zwei
 Vergleichspunkte:
 

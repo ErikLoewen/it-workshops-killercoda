@@ -1,6 +1,16 @@
-# 02.01 – Das Rufzeichen der Nachtstation | ZIP-First-Paket
+# Kapitel 02 – Workshop 02.01: Das Rufzeichen der Nachtstation
 
-**Version:** v1.0-rc3 · **Stand:** 15.12.2026 · **Konzept:** B, freigegebene narrative/didaktische Spezifikation v0.2. Implementiert und lokal geprüft; echte Killercoda-FREE-Abnahme und praktische Nachkontrolle durch Erik stehen aus.
+- **Paketversion:** v1.0-rc3
+- **Laufzeitversion:** v1.0-rc2
+- **Abnahme:** Praktische Killercoda-Abnahme und Teilnehmerpilot ausstehend; keine Produktionsfreigabe.
+
+Der Workshop ist einschließlich sieben Illustrationen in die Kapitelstruktur
+eingebunden. Die [kapitelweite Versionsübersicht](../README.md#versionsübersicht-und-abnahmestatus)
+trennt Paketstand, Laufzeitstand und Abnahme.
+
+**Stand der ursprünglichen Paketdokumentation:** 15.12.2026.
+**Konzept:** B, freigegebene narrative/didaktische Spezifikation v0.2.
+Die folgenden Angaben dokumentieren das gelieferte ZIP-Paket.
 
 ## Paketumfang
 
@@ -15,7 +25,11 @@ cd 01-rufzeichen-der-nachtstation
 
 Falls das Archiv mit einem Programm ohne Unix-Dateirechte entpackt wurde, zunächst gezielt `chmod +x setup.sh verify.sh validate-package.sh` setzen. Die Prüfung setzt Linux, Bash, Python 3 und iproute2 mit einer normalen IPv4-Netzwerkumgebung voraus. Sie startet das Setup nicht und verändert keine Netzwerkeinstellungen. Die optionale Root-Integration nur nach `test-plan.md` in einer entbehrlichen Umgebung ausführen.
 
-## Spätere Integration (erst nach Eriks Freigabe)
+## Historische Integrationsanweisung des ZIP-Pakets
+
+Die folgende Anweisung stammt aus der Übergabe vor der Repository-Integration.
+Der Workshop ist inzwischen eingebunden. Sie ist keine aktuelle Aufforderung,
+den Szenarioordner erneut zu ersetzen oder die Integration zu wiederholen.
 
 Zielpfad im Repository: `kapitel-02-netzwerke-und-dienste/01-rufzeichen-der-nachtstation/`.
 

@@ -1,19 +1,21 @@
 # Gesperrtes Signal
 
+![Im dunklen Flur des Leuchtturms steht neben der verriegelten Eingangstür eine alte Schalttafel mit drei Namensschildern.](./assets/0105-einstieg-schalttafel.png)
+
 Hinter dem geräumten Kartenraum führt der Weg in den Flur. Neben der
 Eingangstür steht eine alte Schalttafel, deren angeschlossener Rechner noch
 reagiert. Darauf liegen mehrere Dateien – doch nicht alle gehören demselben
 Benutzer.
 
-![Im dunklen Flur des Leuchtturms steht neben der verriegelten Eingangstür eine alte Schalttafel mit drei Namensschildern.](./assets/0105-einstieg-schalttafel.png)
+## Dein Auftrag
 
-Du startest als `waerter` direkt an der Schalttafel:
+Untersuche die Dateien an der Schalttafel. Prüfe ihre Rechte, ergänze
+gezielt fehlendes Ausführungsrecht und folge den Hinweisen durch einen
+kontrollierten Benutzerwechsel, um die Eingangstür zu öffnen.
 
-```text
-waerter@leuchtturm:~/leuchtturm/flur/schalttafel$
-```
+## Lernziele
 
-## Am Ende kannst du
+Am Ende kannst du:
 
 - Rechte mit `ls -l` lesen und Besitzer, Gruppe und andere unterscheiden,
 - `r`, `w` und `x` erklären,
@@ -22,6 +24,8 @@ waerter@leuchtturm:~/leuchtturm/flur/schalttafel$
 - mit `su - BENUTZER` wechseln und mit `whoami` sowie `pwd` kontrollieren,
 - erklären, warum Zugangsdaten nicht in Logs gehören.
 
-Neu sind nur die Rechteanzeige, die gezielte Rechteänderung und der einfache
-Benutzerwechsel. Benutzerverwaltung, numerische Rechte und Besitzeränderungen
-gehören nicht zu diesem Workshop.
+**Zeit:** ca. 30 Minuten.
+
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
+
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.

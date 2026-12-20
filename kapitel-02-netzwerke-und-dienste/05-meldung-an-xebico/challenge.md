@@ -6,19 +6,19 @@ Die Prüfmeldung ist angekommen. Nun folgt Morgans eigentlicher Übermittlungsau
 
 ## Dein Auftrag
 
-Rufe die Übermittlungsanweisungen der Anwendung unter /auftrag ab. Sie enthalten die benötigte Methode, die Ressource, das Datenformat und den Text der Meldung.
+Rufe die Übermittlungsanweisungen der Anwendung unter `/auftrag` ab. Sie enthalten die benötigte Methode, die Ressource, das Datenformat und den Text der Meldung.
 
 | Anforderung | Vorgabe |
 |---|---|
-| Gegenstelle | 10.26.2.26 |
-| TCP-Port | 4282 |
-| Übermittlungsauftrag | /auftrag per GET abrufen |
+| Gegenstelle | `10.26.2.26` |
+| TCP-Port | `4282` |
+| Übermittlungsauftrag | `/auftrag` per GET abrufen |
 | Eigentliche Meldung | Aus dem abgerufenen Auftrag ableiten |
 | Ergebnis | HTTP 200 und eine ausdrückliche Bestätigung der Meldung |
 
-Setze aus den Angaben selbstständig eine vollständige HTTP-Anfrage zusammen. Verwende curl und die bekannten Optionen. Achte auf die exakte Schreibweise und Leerzeichen der Meldung; ein einzelner abschließender Zeilenumbruch ist zulässig.
+Setze aus den Angaben selbstständig eine vollständige HTTP-Anfrage zusammen. Verwende `curl` und die bekannten Optionen. Achte auf die exakte Schreibweise und Leerzeichen der Meldung; ein einzelner abschließender Zeilenumbruch ist zulässig.
 
-Prüfe den HTTP-Statuscode und lies die empfangene Antwort. Die Prüfmeldung von /probe genügt nicht.
+Prüfe den HTTP-Statuscode und lies die empfangene Antwort. Die Prüfmeldung von `/probe` genügt nicht.
 
 Klicke anschließend auf **CHECK**. Die Prüfung kontrolliert, ob der Übermittlungsauftrag aus der Nachtstation abgerufen und die eigentliche Meldung erfolgreich von der Anwendung verarbeitet wurde. Sie verändert deinen Arbeitsstand nicht. Falls der CHECK nicht besteht, nutze den Hinweis, korrigiere die Anfrage und prüfe erneut.
 
@@ -33,13 +33,13 @@ Die Gegenstelle erwartet nicht nur eine Anfrage, sondern konkrete Daten in einem
 <details>
 <summary>Hinweis 2 – Werkzeug</summary>
 
-Verwende curl zum Abrufen des Auftrags. Mit -H legst du den Header fest und mit -d sendest du die Daten. -i zeigt die Antwort einschließlich Statuszeile.
+Verwende `curl` zum Abrufen des Auftrags. Mit `-H` legst du den Header fest und mit `-d` sendest du die Daten. `-i` zeigt die Antwort einschließlich Statuszeile.
 </details>
 
 <details>
 <summary>Hinweis 3 – Struktur</summary>
 
-Der GET-Aufruf von /auftrag liefert die Informationen. Setze danach die bekannte Zieladresse und den Port mit dem angegebenen Pfad zusammen. Ergänze den Header und den Meldungstext mit den Angaben aus der Antwort.
+Der GET-Aufruf von `/auftrag` liefert die Informationen. Setze danach die bekannte Zieladresse und den Port mit dem angegebenen Pfad zusammen. Ergänze den Header und den Meldungstext mit den Angaben aus der Antwort.
 </details>
 
 <details>
@@ -55,7 +55,7 @@ Lies Methode, Pfad, Datenformat und Meldung aus der Antwort. Sende anschließend
 curl -i --max-time 3 -H 'Content-Type: text/plain' -d 'NACHTSTATION EMPFAENGT.' http://10.26.2.26:4282/meldung
 ```
 
-curl verwendet POST, weil du mit -d einen Body übermittelst. Der Header bezeichnet Klartext als Datenformat. Erwartet werden HTTP/1.1 200 OK und eine Bestätigung der Meldung. Lies die Antwort und starte CHECK.
+`curl` verwendet POST, weil du mit `-d` einen Body übermittelst. Der Header bezeichnet Klartext als Datenformat. Erwartet werden `HTTP/1.1 200 OK` und eine Bestätigung der Meldung. Lies die Antwort und starte den CHECK.
 </details>
 
 **Eine letzte Frage:** Was kannst du anhand einer erfolgreichen Antwort über die erreichte Anwendung feststellen – und was sagt die Antwort über die tatsächliche Identität des Absenders aus?

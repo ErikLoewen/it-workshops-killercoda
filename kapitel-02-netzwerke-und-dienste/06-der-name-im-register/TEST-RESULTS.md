@@ -1,5 +1,14 @@
 # Testresultate – 02.06 v1.0-rc3
 
+## Aktueller Repository-Stand
+
+Paketversion v1.0-rc3, Laufzeitversion v1.0-rc2; acht Illustrationen und
+Kapiteleintrag sind vorhanden. Praktische Killercoda-Abnahme, Bilddarstellung
+und Teilnehmerpilot stehen aus. Die folgenden Abschnitte sind die Historie
+der jeweils genannten Paket- und Repository-Prüfungen. Ältere Angaben zu
+fehlenden Bildern oder einer noch nicht erfolgten Integration gelten nur
+für die damalige Revision. Vorhandene Testnachweise bleiben erhalten.
+
 ## RC3 – Angaben aus dem gelieferten Paket
 
 Acht freigegebene WEBP-Bilder (1672 × 941 Pixel) mit Alt-Texten und

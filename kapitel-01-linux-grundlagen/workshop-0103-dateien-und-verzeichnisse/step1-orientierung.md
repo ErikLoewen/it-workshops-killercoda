@@ -1,5 +1,15 @@
 # Der letzte Eintrag
 
+Du arbeitest als `waerter` am Rechner `leuchtturm` und startest direkt im
+Archiv:
+
+```text
+/home/waerter/leuchtturm/untergeschoss/lagerraum/archiv
+```
+
+Bekannt sind bereits `pwd`, `ls`, `cd` und `echo`. Neu sind `mkdir`,
+`>`, `cat` und `mv`.
+
 Rufe zuerst deine bekannten Orientierungsbefehle ab.
 
 Welche Ausgabe erwartest du von `pwd`? Führe den Befehl aus:

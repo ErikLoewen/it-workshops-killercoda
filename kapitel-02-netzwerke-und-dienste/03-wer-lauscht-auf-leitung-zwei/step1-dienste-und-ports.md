@@ -2,6 +2,9 @@
 
 ## Wo kommen die Daten an?
 
+Untersuche die vorbereiteten Dienste nur lesend. Ändere keine
+Netzwerkeinstellungen und beende keine Dienste.
+
 Im vorherigen Workshop hast du den Weg zum Hafenrelais ermittelt und getestet, ob es auf Ping antwortet. Weißt du dadurch, welches Programm dort Daten entgegennimmt?
 
 Ermittle zunächst mit einem bekannten Befehl die IPv4-Adresse deiner Nachtstation außerhalb von Loopback.
@@ -31,7 +34,7 @@ Suche die Zeile mit `inet` im Abschnitt von `dach0`.
 ip address
 ```
 
-Die Nachtstation besitzt am Anschluss dach0 die Adresse 10.26.1.10/24. Ein Ping kann eine ICMP-Echo-Antwort nachweisen, aber nicht die Funktion einer bestimmten Anwendung.
+Die Nachtstation besitzt an der Schnittstelle `dach0` die Adresse `10.26.1.10/24`. Ein Ping kann eine ICMP-Echo-Antwort nachweisen, aber nicht die Funktion einer bestimmten Anwendung.
 </details>
 
 ## Eine Adresse, mehrere Programme

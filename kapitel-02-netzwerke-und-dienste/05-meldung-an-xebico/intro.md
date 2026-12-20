@@ -18,7 +18,9 @@ Zwischen den Unterlagen der Nachtstation findest du einen kurzen Übermittlungsa
 
 ## Dein Auftrag
 
-Heute kommunizierst du mit einer vorbereiteten HTTP-Anwendung. Du lernst, Anfragen richtig aufzubauen und die Antworten der Gegenstelle zu beurteilen.
+Sende die angeforderte Meldung an die vorbereitete HTTP-Anwendung von Xebico. Untersuche dafür den Übermittlungsauftrag, baue passende Anfragen auf und prüfe die Antworten der Gegenstelle.
+
+## Lernziele
 
 Am Ende kannst du:
 
@@ -29,8 +31,8 @@ Am Ende kannst du:
 - Verbindungsfehler, HTTP-Fehler und erfolgreiche Anwendungsantworten unterscheiden,
 - einen dokumentierten Endpunkt selbstständig ansprechen.
 
-Das brauchst du später unter anderem, wenn du APIs oder Anwendungen in Containern prüfen möchtest.
+**Zeit:** ca. 30 Minuten.
 
-**Zeit:** ca. 30 Minuten. Sobald im Terminal `Nachtstation bereit` erscheint, kannst du beginnen.
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
 
-Die Gegenstelle ist bereits vorbereitet. Verändere weder die Netzwerkeinstellungen noch den Empfänger von Leitung Zwei. Falls die Vorbereitung ausdrücklich fehlschlägt, starte eine frische Sitzung; bei erneutem Fehler melde dich bei der Kursleitung.
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.

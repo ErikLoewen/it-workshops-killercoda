@@ -6,12 +6,15 @@ Draußen drücken Sturm und Meer gegen den Deich. Im verlassenen Leuchtturm
 läuft noch der Deichserver. Vom Leuchtturmwärter fehlt jede Spur – nur der
 Prompt im Terminal blinkt ruhig und wartet.
 
-Bevor wir nach weiteren Hinweisen suchen, machen wir uns mit diesem System
-vertraut. Du führst deine ersten Linux-Befehle aus, liest die Antworten und
-korrigierst einen kleinen Tippfehler. Dabei kann nichts Wichtiges kaputtgehen.
-Du gehst Schritt für Schritt vor und behältst jederzeit die Kontrolle.
+## Dein Auftrag
 
-## Am Ende kannst du
+Mache dich mit dem Deichserver vertraut, bevor du nach weiteren Hinweisen
+suchst. Führe deine ersten Linux-Befehle aus, lies die Antworten und
+korrigiere einen kleinen Tippfehler. Unterbrich anschließend eine Warteübung.
+
+## Lernziele
+
+Am Ende kannst du:
 
 - Linux, Ubuntu, Terminal, Shell, Bash und Prompt grob einordnen,
 - einen Befehl mit **Enter** ausführen,
@@ -19,6 +22,8 @@ Du gehst Schritt für Schritt vor und behältst jederzeit die Kontrolle.
 - eine frühere Eingabe zurückholen,
 - einen laufenden Vordergrundprozess mit **Strg+C** beenden.
 
-Neue Befehle kannst du beim ersten Kennenlernen anklicken. Danach übernimmst
-du selbst das Ruder und tippst oder ergänzt sie. Du brauchst dafür keine
-Vorkenntnisse.
+**Zeit:** ca. 45 Minuten.
+
+Warte, bis die Übungsumgebung bereit ist. Alle benötigten Dateien sind vorbereitet.
+
+Sollte die Vorbereitung fehlschlagen, starte eine neue Sitzung.

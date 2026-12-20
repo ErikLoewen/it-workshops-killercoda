@@ -8,15 +8,15 @@ Ein **Prozess** ist ein gerade ausgeführtes Programm. Linux weist ihm eine Kenn
 
 Der Port 9000 im Schaubild ist nur ein Beispiel, nicht der Port deiner aktuellen Aufgabe.
 
-Ergänze bei ss einen weiteren Buchstaben:
+Ergänze bei `ss` einen weiteren Buchstaben:
 
 `ss -ltnp`{{exec}}
 
-Die Option -p zeigt verfügbare Prozessinformationen an. Suche in der Zeile von Port 4101 nach der Angabe `pid=`. Dahinter steht die tatsächliche Prozessnummer.
+Die Option `-p` zeigt verfügbare Prozessinformationen an. Suche in der Zeile von Port `4101` nach der Angabe `pid=`. Dahinter steht die tatsächliche Prozessnummer.
 
 Eine solche Angabe könnte beispielsweise so aussehen: `users:(("python3",pid=1234,fd=3))`. Die Zahlen sind Beispiele. `fd` brauchst du heute nicht.
 
-Der Befehl `ps` zeigt Prozessinformationen. Mit -p wählst du eine PID aus und mit -f erhältst du eine ausführlichere Darstellung. Beispiel: `ps -fp 1234`. Ersetze 1234 durch die PID, die du selbst gefunden hast.
+Der Befehl `ps` zeigt Prozessinformationen. Mit `-p` wählst du eine PID aus und mit `-f` erhältst du eine ausführlichere Darstellung. Beispiel: `ps -fp 1234`. Ersetze `1234` durch die PID, die du selbst gefunden hast.
 
 Achte in der Ausgabe auf `CMD`: Dort steht der ausgeführte Befehl einschließlich des Dienstskripts. Ist der Dateiname im schmalen Terminal abgeschnitten, ergänze `-ww` für eine ungekürzte Darstellung, zum Beispiel `ps -ww -fp 1234` (mit deiner PID).
 
@@ -33,13 +33,13 @@ Ordne den lauschenden Endpunkt genau dem Prozess zu, der ihn besitzt.
 <details>
 <summary>Hinweis 2 – Werkzeug</summary>
 
-ss -ltnp und ps -fp mit der tatsächlichen Prozessnummer.
+`ss -ltnp` und `ps -fp` mit der tatsächlichen Prozessnummer.
 </details>
 
 <details>
 <summary>Hinweis 3 – Auswertung</summary>
 
-Lies pid= in derselben Zeile wie Port 4101. Untersuche diese Nummer mit ps und lies in CMD den Dateinamen des Dienstskripts ab.
+Lies `pid=` in derselben Zeile wie Port `4101`. Untersuche diese Nummer mit `ps` und lies in `CMD` den Dateinamen des Dienstskripts ab.
 </details>
 
 <details>
@@ -59,10 +59,10 @@ Port: 4101
 PID: (deine ermittelte Nummer)
 ```
 
-Die PID variiert zwischen Sitzungen. Falls die Prozessinformationen fehlen, stelle sicher, dass du als telegrafist im vorbereiteten Terminal arbeitest. Bei dauerhaft fehlenden Angaben melde dich bei der Kursleitung.
+Die PID variiert zwischen Sitzungen. Falls die Prozessinformationen fehlen, stelle sicher, dass du als `telegrafist` im vorbereiteten Terminal arbeitest. Bei dauerhaft fehlenden Angaben melde dich bei der Kursleitung.
 </details>
 
-**Erkläre:** Warum könnte die Angabe python3 allein zu ungenau sein?
+**Erkläre:** Warum könnte die Angabe `python3` allein zu ungenau sein?
 
 <details>
 <summary>Selbstkontrolle</summary>

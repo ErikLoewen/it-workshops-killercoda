@@ -1,6 +1,11 @@
 # Kapitel 02 – Workshop 02.05: Meldung an Xebico
 
-Version v1.0-rc2, illustrierter Release Candidate. Keine praktische Produktionsfreigabe.
+- **Paketversion:** v1.0-rc2
+- **Laufzeitversion:** v1.0-rc2
+- **Abnahme:** Praktische Killercoda-Abnahme und Teilnehmerpilot ausstehend; keine Produktionsfreigabe.
+
+Acht Illustrationen sind integriert. Die [kapitelweite Versionsübersicht](../README.md#versionsübersicht-und-abnahmestatus)
+trennt Paketstand, Laufzeitstand und Abnahme.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/05-meldung-an-xebico/.
 

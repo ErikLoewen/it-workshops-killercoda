@@ -1,6 +1,6 @@
 {
   "title": "02.03 – Wer lauscht auf Leitung Zwei?",
-  "description": "Untersuche Netzwerkdienste, TCP und UDP, Ports und Prozesse und identifiziere den Empfänger von Leitung Zwei.",
+  "description": "Leitung Zwei gilt als stillgelegt, doch ein Empfänger wartet auf Verbindungen. Ordne TCP- und UDP-Endpunkte ihren Prozessen zu und unterscheide Empfangsbereitschaft von aufgebauten Verbindungen.",
   "details": {
     "intro": {"text": "intro.md", "foreground": "setup.sh"},
     "steps": [

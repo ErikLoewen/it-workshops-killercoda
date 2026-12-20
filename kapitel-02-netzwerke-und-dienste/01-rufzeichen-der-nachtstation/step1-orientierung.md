@@ -10,6 +10,10 @@ Bevor du irgendetwas änderst, verschaffst du dir einen Überblick. Kennst du ja
 
 ## Dein Auftrag
 
+Du nutzt deine Linux-Kenntnisse aus Kapitel 01. Die Bereitschaft erkennst du
+an der Meldung `Nachtstation bereit` und dem anschließenden Prompt des
+Kontos `telegrafist`. Verändere nur die Unterlagen, keine Netzwerkeinstellungen.
+
 Finde selbstständig heraus:
 
 - Unter welchem Benutzerkonto arbeitest du?
