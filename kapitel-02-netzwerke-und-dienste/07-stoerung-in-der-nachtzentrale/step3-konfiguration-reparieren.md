@@ -26,7 +26,13 @@ Was erwartest du nach dieser erfolgreichen Prüfung: Lauscht der Dienst bereits?
 
 Dieser Befehl startet den tatsächlichen Prozess im Hintergrund. Du kannst im selben Terminal weiterarbeiten.
 
-Überprüfe anschließend selbst den Status, den Listener und die HTTP-Antwort des Prüfdienstes. Der Endpunkt lautet http://127.0.0.1:4280/status.
+Überprüfe anschließend selbst den Status, den Listener und die HTTP-Antwort des Prüfdienstes. Nutze für die HTTP-Anfrage den bekannten Befehl curl im Terminal der Nachtstation:
+
+- Adresse: `127.0.0.1`
+- Port: `4280`
+- Ressource: `/status`
+
+Die Adresse ist nur innerhalb der Lernumgebung erreichbar. Öffne sie deshalb nicht im Browser.
 
 <details>
 <summary>Hinweis 1 – Sicherer Ablauf</summary>

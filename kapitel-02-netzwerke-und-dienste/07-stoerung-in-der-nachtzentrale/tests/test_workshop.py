@@ -56,10 +56,43 @@ class Package(unittest.TestCase):
         self.assertEqual(challenge.count("<details>"), challenge.count("</details>"))
         for path in [*ROOT.glob("step*.md"), ROOT/"intro.md", ROOT/"challenge.md", ROOT/"finish.md"]:
             text = path.read_text()
-            self.assertNotIn("![](", text)
-            self.assertNotRegex(text, r"!\[[^\]]*\]\(")
             self.assertNotIn("FLAG{", text)
             self.assertNotIn("DER BERICHT IST RICHTIG.", text)
+
+    def test_image_assets(self):
+        expected = {
+            "intro.md": ["0207-01-nachtzentrale.webp"],
+            "step1-die-verbindung.md": ["0207-02-verbindungspruefung.webp"],
+            "step2-dienststatus.md": ["0207-03-pruefdienst.webp", "0207-04-dienstdiagnose.webp"],
+            "step3-konfiguration-reparieren.md": [],
+            "step4-dienst-und-funktion.md": ["0207-06-http-bad-gateway.webp"],
+            "challenge.md": ["0207-07-vor-dem-empfang.webp"],
+            "finish.md": ["0207-08-morgans-nachricht.webp"],
+        }
+        seen = set()
+        for filename, names in expected.items():
+            text = (ROOT / filename).read_text()
+            refs = re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", text)
+            self.assertEqual(len(refs), text.count("!["), filename)
+            self.assertEqual([url for alt, url in refs], ["./assets/" + n for n in names])
+            for alt, url in refs:
+                self.assertTrue(alt.strip(), filename)
+                asset = ROOT / url
+                self.assertTrue(asset.is_file(), url)
+                header = asset.read_bytes()[:12]
+                self.assertEqual(header[:4], b"RIFF")
+                self.assertEqual(header[8:12], b"WEBP")
+                seen.add(asset.name)
+        self.assertEqual(seen, {p.name for p in (ROOT / "assets").glob("*.webp")})
+        self.assertEqual(len(seen), 7)
+
+    def test_no_browser_links_for_lab_http(self):
+        # Remove fenced code blocks and inline code; no bare HTTP URL in prose.
+        for path in [*ROOT.glob("step*.md"), ROOT/"intro.md", ROOT/"challenge.md", ROOT/"finish.md"]:
+            text = path.read_text()
+            prose = re.sub(r"```[^\n]*\n.*?```", "", text, flags=re.S)
+            prose = re.sub(r"`[^`\n]+`", "", prose)
+            self.assertNotRegex(prose, r"https?://", path.name)
 
     def test_isolation_inherited(self):
         for needle in ('lf0207-nacht', 'lf0207-dach', 'lf0207-hafen',

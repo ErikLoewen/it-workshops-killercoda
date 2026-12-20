@@ -1,10 +1,12 @@
 # Kapitel 02 – Workshop 02.07: Störung in der Nachtzentrale
 
-Version v1.0-rc1, bildloser Release Candidate. Noch keine Killercoda-Produktionsfreigabe.
+Version v1.0-rc3, illustrierter Release Candidate. Noch keine Killercoda-Produktionsfreigabe.
 
 Szenarioordner: kapitel-02-netzwerke-und-dienste/07-stoerung-in-der-nachtzentrale/.
 
 Der Workshop vertieft die Dienst- und Netzwerkdiagnose mit zwei getrennten Fällen: Ein Prüfdienst startet wegen eines ungültigen Ports nicht. Die Nachtzentrale läuft dagegen, leitet HTTP-Anfragen jedoch an einen falschen Zielport weiter. Der Teilnehmer repariert beide im vorgesehenen Terminal; CHECK prüft die eigenständige Challenge anhand des tatsächlichen Endzustands.
+
+RC2 korrigiert automatisch verlinkte HTTP-Ziele in den Teilnehmertexten. RC3 ergänzt sieben WEBP-Illustrationen und Lehrgrafiken. Setup, CHECK und Runtime-Versionsmarker bleiben unverändert auf RC1.
 
 ## Architektur und Nutzung
 
@@ -14,7 +16,7 @@ Der Workshop vertieft die Dienst- und Netzwerkdiagnose mit zwei getrennten Fäll
 - Prüfdienst 127.0.0.1:4280, Nachtzentrale 127.0.0.1:4281, Kontrollport der Gegenstelle 4283 unbelegt.
 - dienstctl ist ein Lab-Werkzeug für echte Prozesse, kein systemd-Ersatz. Keine allgemeinen sudo-Rechte und keine Host-Dienständerungen.
 - Setup ausschließlich in einer frischen Wegwerf-Killercoda-VM starten. Background bereitet Dienste und Fehlerzustände vor; Foreground öffnet genau die vorgesehene Teilnehmer-Shell. Bei technischem Setupfehler oder falschem Terminalkontext frische Sitzung starten.
-- Keine Bilder, Flaggen, Watcher oder externen Lernziele.
+- Sieben lokal eingebundene WEBP-Bilder (vier Story-Illustrationen, drei Lehrgrafiken). Keine Flaggen, Watcher oder externen Lernziele.
 
 ## Qualität und Integration
 

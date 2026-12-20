@@ -10,6 +10,8 @@ Beide Dienste arbeiten nach demselben Prinzip: Das Programm in der Nachtstation 
 
 Die Nachtzentrale antwortet mit HTTP **502 Bad Gateway**. Sie hat deine Anfrage erhalten, konnte aber keine erfolgreiche Antwort von ihrer Gegenstelle beschaffen.
 
+![Der Client erreicht die Nachtzentrale. Deren Weiterleitung zur Gegenstelle scheitert und sie gibt HTTP 502 an den Client zurück.](./assets/0207-06-http-bad-gateway.webp)
+
 Sie ist also nicht einfach aus. Prüfe selbst, ob der Prozess läuft und am vorgesehenen Port lauscht. Ermittele bei Bedarf seine PID aus ss und untersuche sie mit ps -fp.
 
 ## Was bedeutet das?

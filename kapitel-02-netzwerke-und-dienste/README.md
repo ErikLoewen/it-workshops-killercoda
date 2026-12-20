@@ -16,7 +16,7 @@ praktischen Killercoda-Test eingebunden. Die praktische Abnahme steht noch aus:
 - [02.06 – Der Name im Register](06-der-name-im-register/)
   (v1.0-rc3, mit Illustrationen, praktische Abnahme ausstehend)
 - [02.07 – Störung in der Nachtzentrale](07-stoerung-in-der-nachtzentrale/)
-  (v1.0-rc1, praktische Abnahme und Illustrationen ausstehend)
+  (v1.0-rc3, mit Illustrationen, praktische Abnahme ausstehend)
 - [02.08 – Die Nachtleitung](08-die-nachtleitung/)
   (v1.0-rc2, mit Illustrationen, praktische Abnahme ausstehend)
 

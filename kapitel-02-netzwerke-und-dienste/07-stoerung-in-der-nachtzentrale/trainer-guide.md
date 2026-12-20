@@ -1,6 +1,6 @@
 # Trainerleitfaden – 02.07: Störung in der Nachtzentrale
 
-Version v1.0-rc1 | geplante Dauer 30 Minuten | bildloser Release Candidate.
+Version v1.0-rc3 | geplante Dauer 30 Minuten | illustrierter Release Candidate.
 
 ## Zielgruppe und Vorwissen
 

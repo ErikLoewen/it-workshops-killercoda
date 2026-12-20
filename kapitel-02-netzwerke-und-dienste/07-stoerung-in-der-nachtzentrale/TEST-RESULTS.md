@@ -1,4 +1,6 @@
-# Testresultate – 02.07 v1.0-rc1
+# Testresultate – 02.07 v1.0-rc3
+
+## Paketprüfung RC1 (historisch)
 
 Datum: 19.12.2026. ChatGPT-Arbeitsumgebung, unprivilegiert (UID 1000), Linux, Python 3.13.5. Keine produktive Killercoda-VM.
 
@@ -65,3 +67,56 @@ dem Entwicklungsrechner ausgeführt. Tatsächliche Namespace-/Mount-Isolation,
 DNS-/NSS-Auflösung im Lab, geroutete Kommunikation, Plattformstart,
 Reconnect und Bearbeitungszeit bleiben praktisch zu prüfen.
 Illustrationen sind noch nicht enthalten.
+
+## Repository-Integration RC3 am 20.12.2026
+
+Das Archiv
+`kapitel-02-workshop-0207-stoerung-in-der-nachtzentrale-v1.0-rc3.zip`
+wurde in das bereits gelistete Szenario integriert. Es enthält die
+HTTP-Darstellungskorrektur aus RC2 und sieben WEBP-Dateien aus RC3.
+Bilddateien und Testsuite wurden bytegleich übernommen.
+
+Schritt 3 und Challenge nennen Adresse, Port und Ressource getrennt als
+Code und verlangen die HTTP-Prüfung mit curl im Teilnehmerterminal.
+Damit erscheinen die Loopback-Ziele nicht mehr als Browser-Links.
+Die drei Lehrgrafiken unterstützen den Vergleich von Erreichbarkeit,
+Namensauflösung, Dienstzustand und tatsächlicher Anwendungsantwort.
+Keine Pflichtinformation steht ausschließlich in Bildern.
+
+Der gemeinsame Intro-Aufbau, die Teilnehmer- und Sicherheitshinweise in
+Schritt 1 sowie die bisherige Integrationshistorie bleiben erhalten.
+Das Intro-Bild steht direkt unter dem Titel. Lernziele, gestufte Hilfen,
+Konfigurationszyklus, selbstständige Challenge und Zeitbudget bleiben
+unverändert. Veraltete RC2- beziehungsweise „bildlos“-Angaben in Lösung,
+Trainerleitfaden und Testplan wurden auf den RC3-Paketstand gebracht.
+Die Kapitelübersicht nennt nun v1.0-rc3 mit Illustrationen.
+
+Erneut durchgeführt:
+
+- `./validate-package.sh`: **32/32 Tests bestanden**, keine Fehler und
+  keine übersprungenen Tests. Davon 9 Pakettests, 9 Parsertests,
+  5 reale lokale Lifecycle-/HTTP-Tests und 9 CHECK-Tests mit kontrollierten
+  Rückgaben. Enthalten sind die neuen Bild- und HTTP-Link-Regressionstests.
+- Alle sieben WEBP-Dateien mit `ffmpeg` vollständig und fehlerfrei
+  dekodiert. Mit `ffprobe` Abmessungen von 1671 beziehungsweise
+  1672 × 941 Pixel bestätigt.
+- Die drei technischen Grafiken visuell mit den Aufgaben und Sollwerten
+  verglichen. Sie unterstützen die bestehenden Diagnosehandlungen.
+- 86 Kapitel- und Szenarioreferenzen geprüft.
+- `setup.sh`, `foreground.sh`, `verify.sh`, `index.json`,
+  `validate-package.sh` und `tests/live-check.sh` gegenüber dem
+  integrierten RC1 bytegleich bestätigt. Die Archivskripte unterscheiden
+  sich nur durch zusätzliche abschließende Leerzeilen. Runtime-Code,
+  CHECK und Versionsmarker bleiben unverändert auf RC1.
+- Offizielle Killercoda-Dokumentation erneut geprüft:
+  https://killercoda.com/creators, Abschnitt „Display Images in Markdown“.
+  Relative Bildpfade wie `./assets/image1.png` sind dokumentiert.
+
+Das vollständige Setup und der privilegierte Live-Test wurden nicht auf
+dem Entwicklungsrechner ausgeführt. Tatsächliche Namespace-/Mount-Isolation,
+DNS-/NSS-Auflösung im Lab, geroutete Kommunikation, Plattformstart,
+Reconnect, Reset, Bilddarstellung in Killercoda und Bearbeitungszeit
+bleiben praktisch zu prüfen.
+
+**Status:** illustrierter RC3 zur praktischen Nachkontrolle,
+keine Produktionsfreigabe. Fremde lokale Änderungen bleiben unberührt.

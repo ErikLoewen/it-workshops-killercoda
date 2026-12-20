@@ -4,6 +4,8 @@ Der Schalter steht auf Empfang. Kein neues Telegramm.
 
 Die Gegenstelle ist erreichbar, aber die Nachtzentrale kann ihre Aufgabe noch nicht erfüllen. Finde den Grund.
 
+![Empfangsbereiter Telegraph mit leerem Papierstreifen auf einem dunklen Schreibtisch.](./assets/0207-07-vor-dem-empfang.webp)
+
 ## Dein Auftrag
 
 Setze den bekannten Wartungsablauf nun selbstständig um.
@@ -12,7 +14,7 @@ Setze den bekannten Wartungsablauf nun selbstständig um.
 - Vergleiche die aktuelle Konfiguration mit der Wartungsanleitung.
 - Sichere die Konfigurationsdatei vor der Änderung. Korrigiere nur den fehlerhaften Wert.
 - Validiere die Datei und wende die Änderung an.
-- Prüfe, ob die Nachtzentrale unter http://127.0.0.1:4281/status wieder HTTP 200 und XEBICO // LEITUNG BEREIT liefert.
+- Prüfe mit curl im Terminal, ob die Nachtzentrale wieder HTTP 200 und XEBICO // LEITUNG BEREIT liefert. Verwende die Adresse `127.0.0.1`, den Port `4281` und die Ressource `/status`.
 
 Die Datei für diesen Dienst heißt `dienste/nachtzentrale.conf`. Du darfst einen beliebigen Editor verwenden. DNS, Routing, der Empfänger von Leitung Zwei und die Programme bleiben unverändert.
 

@@ -2,6 +2,8 @@
 
 Neben dem Hauptgerät steht ein kleiner Prüfdienst. Auch er reagiert nicht. An ihm kannst du den Wartungsablauf nachvollziehen, bevor du an der Nachtzentrale arbeitest.
 
+![Historisches Prüfgerät mit Wartungsunterlagen neben der Telegraphenausrüstung.](./assets/0207-03-pruefdienst.webp)
+
 ## Dienststatus untersuchen
 
 Die Nachtstation besitzt ein kleines Lab-Werkzeug namens **dienstctl**. Es verwaltet die beiden lokalen Übungsdienste. Es ist keine echte systemd-Verwaltung und kann keine Host-Dienste steuern.
@@ -13,6 +15,8 @@ Die Nachtstation besitzt ein kleines Lab-Werkzeug namens **dienstctl**. Es verwa
 - Eine PID ist die tatsächliche Prozessnummer, nicht der Name des Dienstes.
 
 Der Prüfdienst wird hier als nicht aktiv angezeigt. Der vorherige Start ist fehlgeschlagen.
+
+![Vergleich eines gestoppten, eines gestörten und eines funktionierenden Dienstes anhand von Prozess, Listener und Antwort.](./assets/0207-04-dienstdiagnose.webp)
 
 Überprüfe nun selbst mit ss, ob ein TCP-Listener auf 127.0.0.1:4280 vorhanden ist. Port 4272 gehört weiterhin zu Leitung Zwei und bleibt unangetastet.
 

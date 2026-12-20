@@ -27,6 +27,8 @@ Rufe sie über den gerade reparierten Dienst ab:
 
 Du liest die Zeilen ein zweites Mal. Dann siehst du auf den Vorfallbericht.
 
+![Ein Vorfallbericht mit Personalportrait liegt neben der frisch empfangenen Nachricht mit dem Namen JOHN MORGAN.](./assets/0207-08-morgans-nachricht.webp)
+
 Du hast den Bericht nicht übermittelt. Nur den Zielport berichtigt.
 
 Die Nachtzentrale funktioniert.

@@ -1,4 +1,4 @@
-# Musterlösung – 02.07 v1.0-rc1
+# Musterlösung – 02.07 v1.0-rc3
 
 Interne Trainerreferenz, nicht in der Teilnehmernavigation verlinkt.
 Voraussetzung: Nachtstation bereit, Benutzer telegrafist, Arbeitsverzeichnis ~/nachtstation. Keine früheren Sitzungsdaten erforderlich.

@@ -29,6 +29,8 @@ Untersuche anschließend mit den bekannten Werkzeugen:
 
 Ändere dabei noch nichts.
 
+![Drei Prüfebenen: ping zur Erreichbarkeit, getent hosts zur Namensauflösung und curl zur Anwendungsantwort.](./assets/0207-02-verbindungspruefung.webp)
+
 <details>
 <summary>Hinweis 1 – Was soll geprüft werden?</summary>
 

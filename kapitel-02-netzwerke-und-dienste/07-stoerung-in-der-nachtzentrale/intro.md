@@ -1,5 +1,7 @@
 # Störung in der Nachtzentrale
 
+![Nächtliche Telegraphenstation mit beleuchteten Geräten und regnerischem Fenster.](./assets/0207-01-nachtzentrale.webp)
+
 Der Vorfallbericht liegt noch auf deinem Schreibtisch.
 
 John Morgan. Seit vier Tagen tot.

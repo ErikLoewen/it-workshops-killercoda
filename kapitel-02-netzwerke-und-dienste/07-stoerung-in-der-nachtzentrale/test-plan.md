@@ -1,4 +1,4 @@
-# Testplan – 02.07 v1.0-rc1
+# Testplan – 02.07 v1.0-rc3
 
 ## A. Unprivilegierte Paketprüfung
 
@@ -6,7 +6,9 @@ Aus dem Szenarioordner `./validate-package.sh`.
 
 - JSON, index-Referenzen, Ubuntu-Backend, Setup/Foreground/Verify-Rechte.
 - Bash-Syntax aller Skripte und Python-Syntax aller eingebetteten Programme.
-- Keine Bildreferenzen, keine Flags, keine asynchronen Watcher, keine zweite Terminalanforderung.
+- Keine HTTP-URLs außerhalb von Befehls-/Codeblöcken in Teilnehmertexten (kein Browser-Aufruf für Loopback).
+- Sieben eindeutige relative WEBP-Bildreferenzen mit Alt-Text, Dateiformat und vollständiger Zuordnung prüfen.
+- Keine Flags, keine asynchronen Watcher, keine zweite Terminalanforderung.
 - Host-Isolationsmuster und sichere, feste Dienstnamen kontrollieren.
 - Konfigurationsparser: falsche und gültige Varianten, Duplikate, Pflichtschlüssel, begrenzte Ziele.
 - Reale HTTP-Tests mit temporären Loopback-Ports: tatsächlicher Startfehler, echter 502 durch nicht belegten Zielport, erfolgreicher Start, Listener/PID, Fehlerlog, Korrektur ohne Neustart, Wiederherstellung nach Restart, Nachricht durchgeleitet, Stop und Wiederanlauf.
@@ -34,6 +36,7 @@ Nicht auf einer produktiven Maschine ausführen. Vor Start Host-Resolverdateien 
 | Reset | frische VM stellt Ausgangsfehler reproduzierbar her |
 | Hostintegrität | Host-Resolver-Hashes/Inodes/Routen vor und nach identisch |
 | Plattform | Intro, Startbereitschaft, Skript-Exitcode, Details, CHECK, Finish, keine zusätzlichen Terminals |
+| Bilder | Alle sieben WEBP-Dateien werden an den vorgesehenen Stellen dargestellt; technische Beschriftungen sind lesbar |
 | Zeit | in tatsächlicher FREE-Sitzung inkl. Lesen, Bearbeiten, CHECK und Abruf messen |
 
 Bei Setup-/Isolationfehlern keine sudo-Ausnahmen generieren: technische Ursache prüfen, neue Wegwerf-VM verwenden. Tests und Status in TEST-RESULTS.md getrennt nach echter Ausführung und geplantem Plattformtest erfassen.
