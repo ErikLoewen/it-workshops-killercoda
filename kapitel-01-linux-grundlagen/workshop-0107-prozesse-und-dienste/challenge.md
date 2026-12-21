@@ -1,5 +1,11 @@
 # Wo ist der Wärter geblieben?
 
+> **Fortschritt:** Abschnitt 8 von 8 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
+Reiche den gefundenen Flag-Inhalt mit `flag-einreichen` ein. Du kannst entweder
+die vollständige Flag oder nur den Inhalt zwischen den geschweiften Klammern
+verwenden. Klicke anschließend auf CHECK.
+
 Der Rundlauf funktioniert wieder. Das Schiff ist inzwischen hinter dem
 Regenschleier verschwunden.
 

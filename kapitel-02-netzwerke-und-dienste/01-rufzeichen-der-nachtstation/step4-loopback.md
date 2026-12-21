@@ -1,5 +1,7 @@
 # Eine Nachricht an sich selbst
 
+> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+
 Da war noch eine Sache.
 
 Im Übergabeprotokoll steht die Adresse einer Gegenstation: `127.0.0.1`. Die hast du gerade schon einmal gesehen.

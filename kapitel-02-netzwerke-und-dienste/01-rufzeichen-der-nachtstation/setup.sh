@@ -37,10 +37,24 @@ for tool in ip hostname nano clear runuser useradd getent install; do
 done
 [[ -x /usr/bin/python3 ]] || fail 'System-Python fehlt.'
 
+
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/labforge-0201-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/labforge-0201-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] || fail 'Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden.'
 enter_lab() {
-  # Clear inside the final interactive participant shell, not before switching
-  # users. The welcome/status message is deliberately printed AFTER clear.
-  exec runuser -u "$lab_user" -- env LABFORGE_NOTICE="$1" /bin/bash --rcfile "$lab_home/.labforge-bashrc" -i
+  # Terminalstandard v1: Guard und Session-Keeper installieren; der
+  # Foreground startet daraus die Teilnehmer-Shell.
+  bash "${labforge_dir}/labforge-install" \
+    --user "$lab_user" --home "$lab_home" --rcfile "$lab_home/.labforge-bashrc" \
+    --notice "$1"
+  exit 0
 }
 
 # Existing user names are never silently taken over. Re-entry in the same

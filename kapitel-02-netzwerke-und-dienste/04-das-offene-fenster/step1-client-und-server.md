@@ -1,5 +1,7 @@
 # Wer fragt, wer antwortet?
 
+> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+
 Das Hafenrelais soll den neuen Prüfdienst später erreichen können. Zunächst kontrollierst du, ob das bekannte Netzwerk noch funktioniert.
 
 ## Dein erster Auftrag

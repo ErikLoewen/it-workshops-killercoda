@@ -1,5 +1,7 @@
 # Wie kehrst du zum alten Zustand zurück?
 
+> **Fortschritt:** Abschnitt 3 von 8 · `████░░░░░░` · 38 %
+
 Eine fehlerhafte Konfigurationsänderung kann ein Programm unbrauchbar machen.
 Verändere Konfigurationsdateien deshalb nicht blind. Lies zuerst den
 aktuellen Zustand und sichere die Datei, bevor du gezielt einen Wert änderst.

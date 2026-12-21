@@ -1,5 +1,11 @@
 # Abschluss: die Spur sichern und kontrolliert räumen
 
+> **Fortschritt:** Abschnitt 6 von 6 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
+Reiche den gefundenen Flag-Inhalt mit `flag-einreichen` ein. Du kannst entweder
+die vollständige Flag oder nur den Inhalt zwischen den geschweiften Klammern
+verwenden. Klicke anschließend auf CHECK.
+
 Arbeite im Kartenraum und löse den Auftrag zunächst ohne vollständige
 Befehlsfolge:
 

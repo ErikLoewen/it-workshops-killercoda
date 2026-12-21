@@ -1,5 +1,7 @@
 # Wohin geht die Nachricht?
 
+> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+
 Wir haben den Leitungsplan und die Routingtabelle gesehen. Was passiert, wenn wir eine Nachricht an das Hafenrelais senden wollen?
 
 ## Eine Route für ein bestimmtes Ziel finden

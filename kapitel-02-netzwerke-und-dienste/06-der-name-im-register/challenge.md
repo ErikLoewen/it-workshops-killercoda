@@ -1,5 +1,7 @@
 # Der Name im Register
 
+> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 Der Statusname funktioniert wieder. In den Stationsunterlagen findest du einen zweiten Namen: `xebico.example`.
 
 ![Aufgeschlagenes Stationsregister auf dem Schreibtisch der Nachtstation.](./assets/0206-06-das-stationsregister.webp)

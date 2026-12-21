@@ -1,5 +1,7 @@
 # Der Wärter
 
+> **Navigation:** 7 von 7 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Die schwarzen und weißen Schlieren ziehen sich zurück. Die unmöglichen Farben
 verlieren ihre Form und verschwinden aus den Wänden. Entfernungen stimmen
 wieder überein, Türen führen in jeweils einen Raum und die Teile des Archivs

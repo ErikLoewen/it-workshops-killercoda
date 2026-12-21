@@ -1,16 +1,23 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-readonly expected='FLAG{das_licht_brennt_wieder}'
+# Flag-Standard v1: Der Abgleich und der atomare Statusmarker liegen in der
+# gemeinsamen Bibliothek. Dieses Werkzeug legt nur Reveal-Voraussetzungen,
+# erwarteten Flag-Inhalt, Markerpfad und Hinweistext fest.
+readonly expected_content="$(printf '%s' 'ZGFzX2xpY2h0X2JyZW5udF93aWVkZXI=' | base64 -d)"
 readonly state_dir='/var/lib/labforge/serverressourcen-untersuchen'
 readonly session_file="${state_dir}/session-id"
 readonly started="${state_dir}/leuchtfeuer-started.marker"
 readonly submitted="${state_dir}/flag-submitted.marker"
+readonly lib='/usr/local/lib/labforge/flag-submit.lib'
 
-(( $# == 1 )) || {
-  printf '%s\n' "Aufruf: flag-einreichen 'GEFUNDENE_FLAG'" >&2
-  exit 2
+[[ -r "$lib" && ! -L "$lib" ]] || {
+  printf '%s\n' 'Die Flag-Abgabe ist nicht vorbereitet. Starte eine neue Sitzung.' >&2
+  exit 1
 }
+# shellcheck source=/dev/null
+. "$lib"
+
 [[ -f "$started" && ! -L "$started" ]] || {
   printf '%s\n' 'Das Leuchtfeuer wurde in dieser Sitzung noch nicht erfolgreich gestartet.' >&2
   exit 1
@@ -24,13 +31,6 @@ grep -qxF "session_id=${session_id}" "$started" || {
   printf '%s\n' 'Der Leuchtfeuer-Nachweis gehört nicht zur aktuellen Sitzung.' >&2
   exit 1
 }
-[[ "$1" == "$expected" ]] || {
-  printf '%s\n' 'Diese Flag ist nicht korrekt.' >&2
-  exit 1
-}
 
-tmp="$(mktemp "${state_dir}/flag-submitted.marker.tmp.XXXXXX")"
-printf '%s\n' 'workshop-0106-flag-submitted' >"$tmp"
-chmod 0640 "$tmp"
-mv -f -- "$tmp" "$submitted"
-printf '%s\n' 'Flag angenommen. Du kannst jetzt den CHECK ausführen.'
+labforge_submit_flag "$expected_content" "$submitted" 'workshop-0106-flag-submitted' \
+  'Prüfe die Ausgabe von leuchtfeuer-start noch einmal.' 0640 "$@"

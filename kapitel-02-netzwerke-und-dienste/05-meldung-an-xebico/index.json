@@ -2,6 +2,14 @@
   "title": "02.05 – Meldung an Xebico",
   "description": "Morgan erwartet eine Meldung an Xebico. Untersuche HTTP-Anfragen und Antworten, unterscheide Verbindungs- und Anwendungsfehler und übermittle den dokumentierten Auftrag mit POST.",
   "details": {
+    "assets": {
+      "host01": [
+        {"file": "labforge/labforge-session", "target": "/tmp/labforge-0205-assets/labforge"},
+        {"file": "labforge/labforge-guard", "target": "/tmp/labforge-0205-assets/labforge"},
+        {"file": "labforge/labforge-install", "target": "/tmp/labforge-0205-assets/labforge"},
+        {"file": "labforge/flag-submit.lib", "target": "/tmp/labforge-0205-assets/labforge"}
+      ]
+    },
     "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [
       {"title": "Die Gegenstelle", "text": "step1-die-gegenstelle.md"},

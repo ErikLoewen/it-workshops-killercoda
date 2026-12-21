@@ -1,5 +1,7 @@
 # Das richtige Format
 
+> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+
 Die Gegenstelle akzeptiert auf `/probe` ausschließlich POST. Nun möchtest du eine Prüfmeldung übermitteln, bevor du den eigentlichen Auftrag ausführst.
 
 ## Eine POST-Anfrage erzeugen

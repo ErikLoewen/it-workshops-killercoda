@@ -1,5 +1,7 @@
 # Klar Schiff: Abschlussaufgabe
 
+> **Fortschritt:** Abschnitt 7 von 7 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 Der Prompt blinkt wieder ruhig. Prüfe nun ohne anklickbare Befehle, ob du am
 Deichserver sicher handeln kannst.
 

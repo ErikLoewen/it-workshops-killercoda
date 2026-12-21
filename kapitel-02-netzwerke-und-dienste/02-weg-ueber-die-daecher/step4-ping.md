@@ -1,5 +1,7 @@
 # Antwort vom Dachrelais
 
+> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+
 Der Leitungsplan sieht ordentlich aus. Aber Papier ist geduldig.
 
 ![Oben: Echo-Anfrage und zurückkehrende Echo-Antwort. Unten: gesendete Anfrage ohne empfangene Echo-Antwort; die Ursache bleibt offen.](./assets/0202-06-ping-anfrage-und-antwort.webp)

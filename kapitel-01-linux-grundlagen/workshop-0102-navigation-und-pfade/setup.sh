@@ -20,6 +20,18 @@ fail() {
 [[ "${marker_dir}" == "/tmp/navigation-im-nebel" ]] ||
   fail "Unsicherer Markerpfad."
 
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/navigation-im-nebel-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/navigation-im-nebel-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] ||
+  fail "Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden."
+
 if ! getent group "${lab_user}" >/dev/null 2>&1; then
   groupadd "${lab_user}"
 fi
@@ -61,12 +73,14 @@ else
   printf '127.0.1.1 %s\n' "${lab_hostname}" >>/etc/hosts
 fi
 
-cat >"${lab_home}/.bash_profile" <<'PROFILE'
+cat >"${lab_home}/.labforge-bashrc" <<'PROFILE'
 if [[ -f "${HOME}/.bashrc" ]]; then
   source "${HOME}/.bashrc"
 fi
 
 clear 2>/dev/null || printf '\033[2J\033[H'
+if [[ -n "${LABFORGE_NOTICE:-}" ]]; then printf '%s\n' "${LABFORGE_NOTICE}"; fi
+true
 PROFILE
 
 cat >"${lab_home}/.bashrc" <<'BASHRC'
@@ -94,7 +108,7 @@ chown -R "${lab_user}:${lab_user}" "${lab_home}"
 chmod 0750 "${lab_home}"
 find "${lab_root}" -type d -exec chmod 0755 {} +
 chmod 0644 \
-  "${lab_home}/.bash_profile" \
+  "${lab_home}/.labforge-bashrc" \
   "${lab_home}/.bashrc" \
   "${lab_root}/untergeschoss/lagerraum/archiv/letzter_eintrag.txt"
 
@@ -119,5 +133,5 @@ install -o root -g root -m 0755 "${asset_source}" "${action_target}"
 [[ -r "${lab_root}/untergeschoss/lagerraum/archiv/letzter_eintrag.txt" ]] ||
   fail "Der letzte Eintrag fehlt."
 
-clear 2>/dev/null || printf '\033[2J\033[H'
-exec su - "${lab_user}"
+bash "${labforge_dir}/labforge-install" \
+  --user "${lab_user}" --home "${lab_home}" --rcfile "${lab_home}/.labforge-bashrc"

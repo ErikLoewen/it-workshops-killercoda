@@ -21,6 +21,18 @@ fail() {
 [[ "${state_dir}" == "/tmp/workshop-0103" ]] ||
   fail "Unsicherer Statuspfad."
 
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/workshop-0103-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/workshop-0103-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] ||
+  fail "Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden."
+
 install -d -m 0755 "${state_dir}"
 rm -f -- \
   "${state_dir}/ready" \
@@ -74,13 +86,15 @@ else
   printf '127.0.1.1 %s\n' "${lab_hostname}" >>/etc/hosts
 fi
 
-cat >"${lab_home}/.bash_profile" <<PROFILE
+cat >"${lab_home}/.labforge-bashrc" <<PROFILE
 if [[ -f "\${HOME}/.bashrc" ]]; then
   source "\${HOME}/.bashrc"
 fi
 
 cd "${archive_dir}"
 clear 2>/dev/null || printf '\\033[2J\\033[H'
+if [[ -n "\${LABFORGE_NOTICE:-}" ]]; then printf '%s\n' "\${LABFORGE_NOTICE}"; fi
+true
 PROFILE
 
 cat >"${lab_home}/.bashrc" <<'BASHRC'
@@ -126,7 +140,8 @@ ENTRY
 chown -R "${lab_user}:${lab_user}" "${lab_home}"
 chmod 0750 "${lab_home}"
 find "${lab_root}" -type d -exec chmod 0755 {} +
-chmod 0644 "${lab_home}/.bash_profile" "${lab_home}/.bashrc" "${source_file}"
+chown "${lab_user}:${lab_user}" "${lab_home}/.labforge-bashrc" "${lab_home}/.bashrc"
+chmod 0644 "${lab_home}/.labforge-bashrc" "${lab_home}/.bashrc" "${source_file}"
 
 install -d -m 0770 -o "${lab_user}" -g "${lab_user}" "${state_dir}"
 stat -c '%d:%i' "${source_file}" >"${state_dir}/source-identity"
@@ -157,5 +172,10 @@ chown "${lab_user}:${lab_user}" "${ready_tmp}"
 chmod 0644 "${ready_tmp}"
 mv -f -- "${ready_tmp}" "${state_dir}/ready"
 
-clear 2>/dev/null || printf '\033[2J\033[H'
-exec su - "${lab_user}"
+bash "${labforge_dir}/labforge-install" \
+  --user "${lab_user}" --home "${lab_home}" --rcfile "${lab_home}/.labforge-bashrc"
+
+# Der Reveal-Watcher meldet asynchron ins Teilnehmerterminal. Er wird vom
+# Setup entkoppelt gestartet, damit das Terminal nie das Setup erneut ausfuehrt.
+nohup setsid bash "${labforge_dir}/reveal-first-flag.sh" \
+  </dev/null >>"${state_dir}/reveal-watcher.log" 2>&1 &

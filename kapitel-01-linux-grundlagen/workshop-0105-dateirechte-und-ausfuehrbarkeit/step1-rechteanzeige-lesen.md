@@ -1,5 +1,7 @@
 # Rechte an der Schalttafel lesen
 
+> **Fortschritt:** Abschnitt 1 von 7 · `█░░░░░░░░░` · 14 %
+
 Du startest als `waerter` direkt an der Schalttafel:
 
 ```text

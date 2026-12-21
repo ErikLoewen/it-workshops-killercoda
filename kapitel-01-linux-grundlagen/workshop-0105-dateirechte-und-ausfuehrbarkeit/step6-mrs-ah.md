@@ -1,5 +1,7 @@
 # Weitere Spuren unter neuer Identität
 
+> **Fortschritt:** Abschnitt 6 von 7 · `█████████░` · 86 %
+
 Unter dem neuen Konto sind andere Inhalte erreichbar. Untersuche das
 Startverzeichnis, vergleiche Besitz und Rechte und lies zugängliche
 Protokolle. Kläre, ob sich daraus der Zugang zu einem weiteren Namen von der

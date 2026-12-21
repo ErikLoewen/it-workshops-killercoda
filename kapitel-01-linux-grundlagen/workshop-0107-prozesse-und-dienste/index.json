@@ -2,10 +2,31 @@
   "title": "01.07 – Falsches Signal: Die Konfiguration des Leuchtfeuers reparieren",
   "description": "Untersuche das Betriebsprotokoll der Lichtsteuerung, sichere und bearbeite eine Konfigurationsdatei mit Nano, prüfe die Änderung und richte das Leuchtfeuer auf die Küste.",
   "details": {
+    "assets": {
+      "host01": [
+        {
+          "file": "labforge/labforge-session",
+          "target": "/tmp/workshop-0107-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-guard",
+          "target": "/tmp/workshop-0107-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-install",
+          "target": "/tmp/workshop-0107-assets/labforge"
+        },
+        {
+          "file": "labforge/flag-submit.lib",
+          "target": "/tmp/workshop-0107-assets/labforge"
+        }
+      ]
+    },
     "intro": {
       "title": "Falsches Signal am Leuchtturm",
       "text": "intro.md",
-      "foreground": "setup.sh"
+      "background": "setup.sh",
+      "foreground": "foreground.sh"
     },
     "steps": [
       {

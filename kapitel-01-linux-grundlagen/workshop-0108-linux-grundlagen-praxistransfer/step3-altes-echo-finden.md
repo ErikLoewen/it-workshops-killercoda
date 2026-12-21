@@ -1,5 +1,7 @@
 # Welcher Vorgang erzeugt die Erinnerung?
 
+> **Fortschritt:** Abschnitt 3 von 7 · `████░░░░░░` · 43 %
+
 Die entfernte Datei ist zurückgekehrt. Lies sie noch einmal vollständig:
 
 ```bash

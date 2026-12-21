@@ -25,6 +25,24 @@ status_write() {
 }
 failure='Unerwarteter Setup-Fehler.'
 fail() { failure="$*"; printf 'Setup-Fehler: %s\n' "$*" >&2; exit 1; }
+
+# Terminalstandard v1: Guard, Session-Keeper und Teilnehmer-Konfiguration installieren.
+publish_terminal() {
+  bash "${labforge_dir}/labforge-install" \
+    --user "$lab_user" --home "$lab_home" --rcfile "$state/programs/bashrc" \
+    --netns "$station" --notice 'Nachtstation bereit.'
+}
+
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/labforge-0206-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/labforge-0206-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] || fail 'Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden.'
 created_ns=()
 created_lab=0
 created_svc=0
@@ -146,6 +164,7 @@ if [[ -f "$state/ready" ]]; then
   [[ $(<"$state/ready") == "$version" ]] || fail 'Andere Setup-Version. Starte eine frische Sitzung.'
   check_ready || fail "Vorbereitung nicht mehr bereit: ${ready_stage:-unbekannt}. Starte eine frische Sitzung."
   [[ "$(host_snapshot)" == "$host_before" ]] || fail 'Host-Konfiguration hat sich geaendert.'
+  publish_terminal
   status_write ready
   exit 0
 fi
@@ -586,4 +605,5 @@ tmp=$(mktemp "$state/.ready.XXXXXX")
 printf '%s\n' "$version" >"$tmp"
 chmod 0644 "$tmp"
 mv -f -- "$tmp" "$state/ready"
+publish_terminal
 status_write ready

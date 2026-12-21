@@ -1,5 +1,8 @@
 # Moin im Leuchtturm!
 
+> **Fortschritt:** 0 von 7 Abschnitten · `░░░░░░░░░░` · 0 %
+> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+
 ![Ein verlassener Leuchtturm im Sturm; im Wärterraum leuchtet noch ein Terminal](./assets/0101-einstieg-leuchtturm.png)
 
 Draußen drücken Sturm und Meer gegen den Deich. Im verlassenen Leuchtturm

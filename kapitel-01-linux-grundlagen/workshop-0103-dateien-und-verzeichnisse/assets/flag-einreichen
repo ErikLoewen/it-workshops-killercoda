@@ -1,15 +1,21 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-readonly expected_flag="FLAG{erste_spur_im_kartenraum}"
+# Flag-Standard v1: Der Abgleich und der atomare Statusmarker liegen in der
+# gemeinsamen Bibliothek. Dieses Werkzeug legt nur Reveal-Voraussetzung,
+# erwarteten Flag-Inhalt, Markerpfad und Hinweistext fest.
+readonly expected_content="$(printf '%s' 'ZXJzdGVfc3B1cl9pbV9rYXJ0ZW5yYXVt' | base64 -d)"
 readonly state_dir="/tmp/workshop-0103"
 readonly revealed="${state_dir}/flag-revealed"
 readonly submitted="${state_dir}/flag-submitted"
+readonly lib="/usr/local/lib/labforge/flag-submit.lib"
 
-if (( $# != 1 )); then
-  printf '%s\n' "Aufruf: flag-einreichen 'GEFUNDENE_FLAG'" >&2
-  exit 2
-fi
+[[ -r "${lib}" && ! -L "${lib}" ]] || {
+  printf '%s\n' "Die Flag-Abgabe ist nicht vorbereitet. Starte eine neue Sitzung." >&2
+  exit 1
+}
+# shellcheck source=/dev/null
+. "${lib}"
 
 if [[ ! -f "${revealed}" ]]; then
   printf '%s\n' "Die erste Spur wurde noch nicht vollständig sichtbar." >&2
@@ -17,16 +23,5 @@ if [[ ! -f "${revealed}" ]]; then
   exit 1
 fi
 
-if [[ "$1" != "${expected_flag}" ]]; then
-  printf '%s\n' "Diese Flag passt nicht zur ersten Spur." >&2
-  printf '%s\n' "Lies die Datei im Kartenraum noch einmal genau mit cat." >&2
-  exit 1
-fi
-
-marker_tmp="$(mktemp "${state_dir}/flag-submitted.XXXXXX")"
-printf '%s\n' "first-flag-submitted" >"${marker_tmp}"
-chown waerter:waerter "${marker_tmp}"
-chmod 0644 "${marker_tmp}"
-mv -f -- "${marker_tmp}" "${submitted}"
-
-printf '%s\n' "Flag angenommen. Du kannst jetzt den CHECK ausführen."
+labforge_submit_flag "${expected_content}" "${submitted}" "first-flag-submitted" \
+  "Lies die Datei im Kartenraum noch einmal genau mit cat." 0644 "$@"

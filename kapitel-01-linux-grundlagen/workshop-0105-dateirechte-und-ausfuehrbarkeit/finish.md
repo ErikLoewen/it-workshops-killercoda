@@ -1,5 +1,7 @@
 # Die Schalttafel gibt den Weg frei
 
+> **Navigation:** 7 von 7 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Die alte Schalttafel hat eine weitere Spur freigegeben. Hinter dem System
 stehen verschiedene Benutzer, Besitzer und Zugriffsgrenzen – und die
 Anmeldung entscheidet mit darüber, was verändert oder ausgeführt werden darf.

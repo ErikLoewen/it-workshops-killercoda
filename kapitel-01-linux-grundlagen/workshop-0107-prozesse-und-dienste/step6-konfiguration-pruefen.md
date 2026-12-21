@@ -1,5 +1,7 @@
 # Ist die Konfiguration wirklich gültig?
 
+> **Fortschritt:** Abschnitt 6 von 8 · `████████░░` · 75 %
+
 Nano konnte die Datei speichern. Das beweist aber nur, dass Text geschrieben
 wurde.
 

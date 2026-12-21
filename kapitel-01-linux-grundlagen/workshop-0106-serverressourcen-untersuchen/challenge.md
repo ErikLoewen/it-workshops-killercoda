@@ -1,5 +1,11 @@
 # Mission abgeschlossen? Licht durch den Nebel
 
+> **Fortschritt:** Abschnitt 7 von 7 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
+Reiche den gefundenen Flag-Inhalt mit `flag-einreichen` ein. Du kannst entweder
+die vollständige Flag oder nur den Inhalt zwischen den geschweiften Klammern
+verwenden. Klicke anschließend auf CHECK.
+
 Prüfe den Endzustand des Systems:
 
 - Der auffällige Ressourcenfresser läuft nicht mehr.
@@ -56,7 +62,7 @@ pgrep -a leuchtfeuer
 Reiche anschließend die beim erfolgreichen Start ausgegebene Flag ein:
 
 ```bash
-flag-einreichen 'FLAG{das_licht_brennt_wieder}'
+flag-einreichen 'GEFUNDENE_FLAG'
 ```
 
 Starte danach den CHECK.

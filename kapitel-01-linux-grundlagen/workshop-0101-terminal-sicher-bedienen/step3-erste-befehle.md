@@ -1,5 +1,7 @@
 # Schritt 3: Erste Meldung vom System – `whoami` und `echo`
 
+> **Fortschritt:** Abschnitt 3 von 7 · `████░░░░░░` · 43 %
+
 ## Der Befehl `whoami`
 
 Der Name kommt von der englischen Frage **„Who am I?“** – auf Deutsch:

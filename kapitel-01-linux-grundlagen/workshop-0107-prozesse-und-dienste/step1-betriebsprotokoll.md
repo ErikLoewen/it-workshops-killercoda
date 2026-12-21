@@ -1,5 +1,7 @@
 # Was meldet die Lichtsteuerung?
 
+> **Fortschritt:** Abschnitt 1 von 8 · `█░░░░░░░░░` · 13 %
+
 Programme halten wichtige Ereignisse häufig in **Protokoll-** oder
 **Logdateien** fest. Darin können Starts, geladene Einstellungen, Warnungen
 und Fehler stehen.

@@ -1,5 +1,7 @@
 # Zwei Namen, eine Gegenstelle
 
+> **Fortschritt:** Abschnitt 2 von 4 · `█████░░░░░` · 50 %
+
 Im Stationsregister stehen zwei Namen für dieselbe HTTP-Gegenstelle. Einer davon scheint weiterhin zu funktionieren.
 
 ![Vergleich direkter DNS-Abfrage mit der Systemauflösung über Hosts-Datei und DNS.](./assets/0208-03-dns-und-nss.webp)

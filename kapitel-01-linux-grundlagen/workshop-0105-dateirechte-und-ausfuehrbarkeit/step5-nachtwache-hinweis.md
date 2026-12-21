@@ -1,5 +1,7 @@
 # Zugang der Nachtwache
 
+> **Fortschritt:** Abschnitt 5 von 7 · `███████░░░` · 71 %
+
 Ein Benutzerwechsel mit `su - BENUTZER` startet eine Login-Shell des
 Zielkontos. Das System fragt dabei nach dessen Passwort. Während der Eingabe
 werden keine Zeichen angezeigt.

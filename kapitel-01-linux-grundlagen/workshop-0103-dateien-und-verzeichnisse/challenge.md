@@ -1,5 +1,11 @@
 # Abschluss: die erste Spur sichern
 
+> **Fortschritt:** Abschnitt 6 von 6 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
+Reiche den gefundenen Flag-Inhalt mit `flag-einreichen` ein. Du kannst entweder
+die vollständige Flag oder nur den Inhalt zwischen den geschweiften Klammern
+verwenden. Klicke anschließend auf CHECK.
+
 Das Logbuch liegt noch im Archiv. Im Kartenraum lassen sich die verwischten
 Zeilen vielleicht besser lesen.
 

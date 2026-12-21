@@ -1,5 +1,8 @@
 # Meldung an Xebico
 
+> **Fortschritt:** 0 von 5 Abschnitten · `░░░░░░░░░░` · 0 %
+> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+
 ![Nächtliche Telegraphenstation mit Blick auf den nebligen Hafen.](./assets/0205-01-nachtstation.webp)
 
 Das Fenster ist wieder geschlossen. Draußen hängt der Nebel über dem Hafen. Der Prüfdienst hat seine Aufgabe erfüllt, doch Leitung Zwei ist nicht verstummt.

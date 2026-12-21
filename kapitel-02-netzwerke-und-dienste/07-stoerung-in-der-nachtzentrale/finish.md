@@ -1,5 +1,7 @@
 # Die Leitung ist wieder frei
 
+> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Die Nachtzentrale arbeitet wieder. Der Zielport ist korrekt, die Gegenstelle antwortet.
 
 ## Was ist hängen geblieben?

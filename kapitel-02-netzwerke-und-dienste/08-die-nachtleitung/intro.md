@@ -1,5 +1,8 @@
 # Die Nachtleitung
 
+> **Fortschritt:** 0 von 4 Abschnitten · `░░░░░░░░░░` · 0 %
+> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+
 ![Nächtlicher Schreibtisch mit Vorfallbericht und unvollständigem Telegraphenstreifen.](./assets/0208-01-letzte-schicht.webp)
 
 Der Vorfallbericht liegt noch auf deinem Schreibtisch. John Morgan ist seit vier Tagen tot. Trotzdem wusste die letzte Nachricht, was in dem Bericht steht.

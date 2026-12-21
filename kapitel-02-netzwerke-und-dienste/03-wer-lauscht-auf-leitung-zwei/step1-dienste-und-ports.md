@@ -1,5 +1,7 @@
 # Die Empfänger der Nachtstation
 
+> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+
 ## Wo kommen die Daten an?
 
 Untersuche die vorbereiteten Dienste nur lesend. Ändere keine

@@ -1,5 +1,7 @@
 # Was frisst die Ressourcen?
 
+> **Fortschritt:** Abschnitt 5 von 7 · `███████░░░` · 71 %
+
 Das Schiff ist inzwischen näher gekommen. Der Sturm verdeckt immer wieder
 seine Positionslichter.
 

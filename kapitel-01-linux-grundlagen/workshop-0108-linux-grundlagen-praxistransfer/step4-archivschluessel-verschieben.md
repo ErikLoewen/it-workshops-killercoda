@@ -1,5 +1,7 @@
 # Wo gehört der Schlüssel hin?
 
+> **Fortschritt:** Abschnitt 4 von 7 · `██████░░░░` · 57 %
+
 Nachdem der erzeugende Vorgang beendet und seine Datei entfernt wurde, prüfst
 du den Gesamtzustand erneut:
 

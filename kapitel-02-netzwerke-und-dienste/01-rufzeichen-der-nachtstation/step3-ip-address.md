@@ -1,5 +1,7 @@
 # Die Anschlüsse der Nachtstation
 
+> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+
 Gut. Das Rufzeichen stimmt wieder.
 
 Eine Nachrichtenstation braucht allerdings mehr als einen Namen. Sie benötigt Anschlüsse, über die sie kommunizieren kann. Welche davon kennt unser Rechner eigentlich?

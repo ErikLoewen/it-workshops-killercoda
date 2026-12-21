@@ -1,5 +1,7 @@
 # Nur das benötigte Recht ergänzen
 
+> **Fortschritt:** Abschnitt 3 von 7 · `████░░░░░░` · 43 %
+
 `chmod` verändert Dateirechte. Das symbolische Argument wird aus
 Rechtebereich, Operation und Recht zusammengesetzt:
 

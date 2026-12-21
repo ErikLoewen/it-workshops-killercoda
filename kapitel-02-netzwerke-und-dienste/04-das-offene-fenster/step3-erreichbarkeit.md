@@ -1,5 +1,7 @@
 # Der Blick vom Hafenrelais
 
+> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+
 ![Ein beleuchtetes Telegraphenrelais am nebligen Hafen.](./assets/0204-04-hafenrelais.webp)
 
 Der Prüfdienst antwortet innerhalb der Nachtstation. Morgan möchte allerdings wissen, ob er auch vom Hafenrelais aus erreichbar ist.

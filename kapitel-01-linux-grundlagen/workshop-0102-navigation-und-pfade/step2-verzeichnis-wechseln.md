@@ -1,5 +1,7 @@
 # Durch den Leuchtturm: Verzeichnisse wechseln
 
+> **Fortschritt:** Abschnitt 2 von 6 · `███░░░░░░░` · 33 %
+
 Du hast den Bereich `leuchtturm` mit `ls` entdeckt. Jetzt wechselst du hinein.
 
 ## `cd`: den Standort ändern

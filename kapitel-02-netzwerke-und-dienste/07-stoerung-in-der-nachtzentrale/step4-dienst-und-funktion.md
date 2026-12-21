@@ -1,5 +1,7 @@
 # Der Dienst läuft. Warum kommt nichts an?
 
+> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+
 Der Prüfdienst liefert wieder eine Antwort. Aus der Nachtzentrale kommt noch immer keine Meldung.
 
 Beide Dienste arbeiten nach demselben Prinzip: Das Programm in der Nachtstation nimmt deine HTTP-Anfrage entgegen. Es fragt selbst die Gegenstelle an und gibt deren Antwort an dich weiter. Eine solche Anwendung kann also zugleich Server und Client sein.

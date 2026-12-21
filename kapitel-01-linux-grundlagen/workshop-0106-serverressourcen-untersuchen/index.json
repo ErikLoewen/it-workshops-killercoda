@@ -5,21 +5,38 @@
     "assets": {
       "host01": [
         {
-          "file": "assets/flag-einreichen",
+          "file": "labforge/labforge-session",
+          "target": "/tmp/workshop-0106-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-guard",
+          "target": "/tmp/workshop-0106-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-install",
+          "target": "/tmp/workshop-0106-assets/labforge"
+        },
+        {
+          "file": "labforge/flag-submit.lib",
+          "target": "/tmp/workshop-0106-assets/labforge"
+        },
+        {
+          "file": "flag-einreichen",
           "target": "/tmp/workshop-0106-assets",
           "chmod": "+x"
         },
         {
-          "file": "assets/prepare-workshop",
+          "file": "prepare-workshop",
           "target": "/tmp/workshop-0106-assets",
           "chmod": "+x"
         }
       ]
     },
     "intro": {
-      "title": "01.06 – Licht aus im Sturm: Was blockiert den Leuchtturm?",
+      "title": "01.06 \u2013 Licht aus im Sturm: Was blockiert den Leuchtturm?",
       "text": "intro.md",
-      "foreground": "setup.sh"
+      "background": "setup.sh",
+      "foreground": "foreground.sh"
     },
     "steps": [
       {

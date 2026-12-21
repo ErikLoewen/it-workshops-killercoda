@@ -1,5 +1,7 @@
 # Wurzel, Home und absolute Wege
 
+> **Fortschritt:** Abschnitt 3 von 6 · `█████░░░░░` · 50 %
+
 Ein Pfad beschreibt einen Weg zu einem Verzeichnis. Jetzt vergleichst du zwei
 wichtige Ausgangspunkte.
 

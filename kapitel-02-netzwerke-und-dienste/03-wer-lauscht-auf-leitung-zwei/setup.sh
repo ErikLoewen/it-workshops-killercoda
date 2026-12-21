@@ -38,8 +38,25 @@ done
 
 namespace_exists() { [[ -e "/run/netns/$1" ]]; }
 lab_as_user() { timeout --kill-after=1s 5s ip netns exec "$station" runuser -u "$lab_user" -- "$@"; }
+
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/labforge-0203-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/labforge-0203-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] || fail 'Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden.'
 enter_lab() {
-  exec ip netns exec "$station" runuser -u "$lab_user" -- env HOME="$lab_home" LABFORGE_NOTICE="$1" /bin/bash --rcfile "$lab_home/.labforge-bashrc" -i
+  # Terminalstandard v1: Guard und Session-Keeper installieren; der
+  # Foreground startet daraus die Teilnehmer-Shell.
+  bash "${labforge_dir}/labforge-install" \
+    --user "$lab_user" --home "$lab_home" --rcfile "$lab_home/.labforge-bashrc" \
+    --netns "$station" \
+    --notice "$1"
+  exit 0
 }
 check_ready() {
   local entry name uid home shell ignored1 ignored2 ignored3

@@ -1,5 +1,7 @@
 # Wie änderst du genau eine Einstellung?
 
+> **Fortschritt:** Abschnitt 5 von 8 · `██████░░░░` · 63 %
+
 Die Sicherung liegt bereit. Die Wartungsanleitung hat gezeigt, welcher Wert
 einen normalen Rundlauf erzeugt.
 

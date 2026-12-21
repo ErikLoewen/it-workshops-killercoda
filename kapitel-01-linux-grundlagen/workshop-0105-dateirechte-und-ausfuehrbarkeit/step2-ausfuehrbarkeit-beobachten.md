@@ -1,5 +1,7 @@
 # Warum startet die Datei nicht?
 
+> **Fortschritt:** Abschnitt 2 von 7 · `███░░░░░░░` · 29 %
+
 Eine Datei kann vorhanden und lesbar sein, ohne direkt ausführbar zu sein.
 Der relative Aufruf `./dateiname` bedeutet: Starte die Datei dieses Namens aus
 dem aktuellen Verzeichnis.

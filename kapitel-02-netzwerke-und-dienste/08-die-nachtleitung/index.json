@@ -2,6 +2,14 @@
   "title": "02.08 – Die Nachtleitung",
   "description": "Eine letzte Übertragung bleibt unvollständig. Kombiniere Netzwerk-, Namens- und Dienstdiagnose, stelle die Kommunikationskette wieder her und rufe die abschließende Nachricht ab.",
   "details": {
+    "assets": {
+      "host01": [
+        {"file": "labforge/labforge-session", "target": "/tmp/labforge-0208-assets/labforge"},
+        {"file": "labforge/labforge-guard", "target": "/tmp/labforge-0208-assets/labforge"},
+        {"file": "labforge/labforge-install", "target": "/tmp/labforge-0208-assets/labforge"},
+        {"file": "labforge/flag-submit.lib", "target": "/tmp/labforge-0208-assets/labforge"}
+      ]
+    },
     "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [
       {"title": "Ist die Leitung wirklich unterbrochen?", "text": "step1-netzwerkweg.md"},

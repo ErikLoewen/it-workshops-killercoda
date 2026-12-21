@@ -1,5 +1,7 @@
 # Quelle, Ziel und sichere Namen
 
+> **Fortschritt:** Abschnitt 5 von 6 · `████████░░` · 83 %
+
 Für die gefundene Spur gelten zwei feste Pfade:
 
 - **Quelle:** das vorhandene Logbuch im Archiv;

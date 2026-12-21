@@ -2,7 +2,15 @@
   "title": "02.02 – Der Weg über die Dächer",
   "description": "Eine Nachricht soll den Hafen erreichen. Untersuche IPv4-Subnetze, Gateways und Linux-Routen und prüfe mit Ping, welche Ziele tatsächlich antworten.",
   "details": {
-    "intro": {"text": "intro.md", "foreground": "setup.sh"},
+    "assets": {
+      "host01": [
+        {"file": "labforge/labforge-session", "target": "/tmp/labforge-0202-assets/labforge"},
+        {"file": "labforge/labforge-guard", "target": "/tmp/labforge-0202-assets/labforge"},
+        {"file": "labforge/labforge-install", "target": "/tmp/labforge-0202-assets/labforge"},
+        {"file": "labforge/flag-submit.lib", "target": "/tmp/labforge-0202-assets/labforge"}
+      ]
+    },
+    "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [
       {"title": "Die eigene Station", "text": "step1-subnetz.md"},
       {"title": "Der Leitungsplan", "text": "step2-routing.md"},

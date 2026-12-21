@@ -1,5 +1,7 @@
 # Das offene Fenster
 
+> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+
 Die Ursache ist gefunden. Jetzt vergleichst du zwei weitere Möglichkeiten, einen Dienst bereitzustellen. Verändere jeweils nur die Bind-Adresse, nicht den Port, die Dateien oder das Netz.
 
 ## Alle lokalen IPv4-Adressen

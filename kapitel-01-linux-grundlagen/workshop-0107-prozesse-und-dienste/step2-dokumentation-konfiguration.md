@@ -1,5 +1,7 @@
 # Welche Einstellungen versteht das Leuchtfeuer?
 
+> **Fortschritt:** Abschnitt 2 von 8 · `███░░░░░░░` · 25 %
+
 Das Betriebsprotokoll verweist auf eine Wartungsanleitung. Im kleinen Archiv
 der Lichtsteuerung liegen technische Hinweise zu den zulässigen
 Betriebsarten.

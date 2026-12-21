@@ -1,5 +1,11 @@
 # Abschlussmission: die letzte Nachricht
 
+> **Fortschritt:** Abschnitt 7 von 7 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
+Reiche den gefundenen Flag-Inhalt mit `flag-einreichen` ein. Du kannst entweder
+die vollständige Flag oder nur den Inhalt zwischen den geschweiften Klammern
+verwenden. Klicke anschließend auf CHECK.
+
 Führe die Untersuchung zu Ende:
 
 - vergewissere dich, dass du Rechte und Besitzverhältnisse an der

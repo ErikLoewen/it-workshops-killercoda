@@ -1,5 +1,7 @@
 # Leitung Zwei
 
+> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Der Empfangsdienst ist tatsächlich in Betrieb. Das Dienstprotokoll entspricht dem beobachteten Netzwerkzustand.
 
 ## Was ist hängen geblieben?

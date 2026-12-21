@@ -1,5 +1,7 @@
 # Eine alte Abschrift entfernen
 
+> **Fortschritt:** Abschnitt 2 von 6 · `███░░░░░░░` · 33 %
+
 `rm` entfernt hier eine einzelne, eindeutig entbehrliche Datei. Es gibt in
 diesem Ablauf keinen Papierkorb.
 

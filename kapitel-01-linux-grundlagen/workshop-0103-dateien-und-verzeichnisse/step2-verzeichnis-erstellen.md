@@ -1,5 +1,7 @@
 # Ein Platz für Notizen
 
+> **Fortschritt:** Abschnitt 2 von 6 · `███░░░░░░░` · 33 %
+
 Wechsle mit dem bekannten absoluten Pfad in den Kartenraum:
 
 ```text

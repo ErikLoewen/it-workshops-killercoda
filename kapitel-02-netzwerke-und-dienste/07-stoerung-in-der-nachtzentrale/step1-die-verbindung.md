@@ -1,5 +1,7 @@
 # Ist die Leitung unterbrochen?
 
+> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+
 Du arbeitest als `telegrafist` im Verzeichnis `~/nachtstation`. Beginne erst,
 wenn das Terminal „Nachtstation bereit“ meldet. Bei einem Root-Prompt oder
 verlassenem Teilnehmerkontext starte eine frische Sitzung.

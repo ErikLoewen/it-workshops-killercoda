@@ -2,6 +2,14 @@
   "title": "02.07 – Störung in der Nachtzentrale",
   "description": "Der Nachrichtenbetrieb der Nachtzentrale stockt. Untersuche Dienststatus, Listener und Logs, repariere die Konfiguration und prüfe, ob die Anwendung ihre Aufgabe wieder erfüllt.",
   "details": {
+    "assets": {
+      "host01": [
+        {"file": "labforge/labforge-session", "target": "/tmp/labforge-0207-assets/labforge"},
+        {"file": "labforge/labforge-guard", "target": "/tmp/labforge-0207-assets/labforge"},
+        {"file": "labforge/labforge-install", "target": "/tmp/labforge-0207-assets/labforge"},
+        {"file": "labforge/flag-submit.lib", "target": "/tmp/labforge-0207-assets/labforge"}
+      ]
+    },
     "intro": {
       "text": "intro.md",
       "background": "setup.sh",

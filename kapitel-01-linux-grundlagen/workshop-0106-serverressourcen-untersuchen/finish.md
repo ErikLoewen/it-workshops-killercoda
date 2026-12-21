@@ -1,5 +1,7 @@
 # Das Licht brennt wieder
 
+> **Navigation:** 7 von 7 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Ein tiefes mechanisches Klicken zieht durch den Turm.
 
 Dann schneidet ein heller Lichtstrahl durch Regen und Nebel. Draußen

@@ -23,6 +23,18 @@ fail() {
   exit 1
 }
 
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/workshop-0108-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/workshop-0108-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] ||
+  fail "Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden."
+
 guard_tree_path() {
   local actual="$1"
   local expected="$2"
@@ -656,30 +668,27 @@ cat >"$flag_submitter" <<'FLAG_SUBMIT'
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-readonly expected='FLAG{du_warst_schon_immer_der_waerter}'
+readonly expected_content="$(printf '%s' 'ZHVfd2Fyc3Rfc2Nob25faW1tZXJfZGVyX3dhZXJ0ZXI=' | base64 -d)"
+readonly lib='/usr/local/lib/labforge/flag-submit.lib'
 readonly session_file='/var/lib/labforge/fragmentiertes-archiv/session-id'
 readonly submitted='/home/waerter/leuchtturm/archiv/protokolle/flag-submitted.marker'
 
-(( $# == 1 )) || {
-  printf '%s\n' "Aufruf: flag-einreichen 'GEFUNDENE_FLAG'" >&2
-  exit 2
+[[ -r "$lib" && ! -L "$lib" ]] || {
+  printf '%s\n' 'Die Flag-Abgabe ist nicht vorbereitet. Starte eine neue Sitzung.' >&2
+  exit 1
 }
+# shellcheck source=/dev/null
+. "$lib"
+
 [[ -f "$session_file" && ! -L "$session_file" ]] || {
   printf '%s\n' 'Die aktuelle Workshop-Sitzung ist nicht vorbereitet.' >&2
   exit 1
 }
-[[ "$1" == "$expected" ]] || {
-  printf '%s\n' 'Diese Flag ist nicht korrekt.' >&2
-  exit 1
-}
 
 session_id="$(<"$session_file")"
-tmp="$(mktemp "${submitted}.tmp.XXXXXX")"
-printf 'session_id=%s\nresult=workshop-0108-flag-submitted\n' \
-  "$session_id" >"$tmp"
-chmod 0644 "$tmp"
-mv -f -- "$tmp" "$submitted"
-printf '%s\n' 'Flag angenommen. Du kannst jetzt den CHECK ausführen.'
+labforge_submit_flag "$expected_content" "$submitted" \
+  "session_id=${session_id}"$'\n'"result=workshop-0108-flag-submitted" \
+  'Fuehre ./leuchtturm-stabilisieren aus und lies die Ausgabe noch einmal.' 0644 "$@"
 FLAG_SUBMIT
 chmod 0755 "$flag_submitter"
 chown root:root "$flag_submitter"
@@ -788,18 +797,20 @@ cat /proc/sys/kernel/random/uuid >"$state_dir/session-id"
 chmod 0644 "$state_dir/session-id"
 chown root:root "$state_dir/session-id"
 
-cat >"$lab_home/.bash_profile" <<PROFILE
+cat >"$lab_home/.labforge-bashrc" <<PROFILE
 if [[ -f "\${HOME}/.bashrc" ]]; then source "\${HOME}/.bashrc"; fi
 cd "$work_dir"
 clear 2>/dev/null || printf '\\033[2J\\033[H'
+if [[ -n "\${LABFORGE_NOTICE:-}" ]]; then printf '%s\n' "\${LABFORGE_NOTICE}"; fi
+true
 PROFILE
 cat >"$lab_home/.bashrc" <<'BASHRC'
 PS1='\u@\h:\w\$ '
 eval "$(dircolors -b)"
 alias ls='ls --color=auto'
 BASHRC
-chown "$lab_user:$lab_group" "$lab_home/.bash_profile" "$lab_home/.bashrc"
-chmod 0644 "$lab_home/.bash_profile" "$lab_home/.bashrc"
+chown "$lab_user:$lab_group" "$lab_home/.labforge-bashrc" "$lab_home/.bashrc"
+chmod 0644 "$lab_home/.labforge-bashrc" "$lab_home/.bashrc"
 
 "$echo_starter" >"$state_dir/setup.log" 2>&1 ||
   fail "altes_echo konnte nicht gestartet werden. Details: ${state_dir}/setup.log"
@@ -829,5 +840,5 @@ chown root:root "$state_dir/setup.log"
 [[ -x "$work_dir/leuchtturm-stabilisieren" ]] ||
   fail 'Das Stabilisierungsskript ist nicht ausführbar.'
 
-clear 2>/dev/null || printf '\033[2J\033[H'
-exec su - "$lab_user"
+bash "${labforge_dir}/labforge-install" \
+  --user "$lab_user" --home "$lab_home" --rcfile "$lab_home/.labforge-bashrc"

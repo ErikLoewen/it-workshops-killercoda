@@ -1,5 +1,7 @@
 # Leitung Zwei
 
+> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Moin, das sieht ordentlich aus.
 
 Das Stationsregister stimmt jetzt mit dem tatsächlichen Zustand des Rechners überein. Du weißt, wie deine Station heißt, welche Netzwerkanschlüsse sie besitzt und welche Adresse zurück zur eigenen Umgebung führt.

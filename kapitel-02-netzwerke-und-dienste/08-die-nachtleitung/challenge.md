@@ -1,5 +1,7 @@
 # Die Nachtleitung
 
+> **Fortschritt:** Abschnitt 4 von 4 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 Die Anzeige am Prüfdienst steht wieder auf bereit. Die Nachtzentrale empfängt weiterhin keine vollständige Nachricht.
 
 Der Vorfallbericht liegt neben dem Empfangsgerät. Du schiebst ihn zur Seite.

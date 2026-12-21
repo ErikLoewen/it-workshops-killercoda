@@ -1,5 +1,7 @@
 # Der Mann im Register
 
+> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Die Namensauflösung ist berichtigt. Beide Namen führen zur vorgesehenen HTTP-Anwendung.
 
 ## Was ist hängen geblieben?

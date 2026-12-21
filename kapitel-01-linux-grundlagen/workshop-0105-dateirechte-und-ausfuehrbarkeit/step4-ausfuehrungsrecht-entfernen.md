@@ -1,5 +1,7 @@
 # Fremde Besitzverhältnisse
 
+> **Fortschritt:** Abschnitt 4 von 7 · `██████░░░░` · 57 %
+
 Das Signal reagiert, doch an der Schalttafel liegen weitere Dateien. Nicht
 alles gehört `waerter`. Untersuche Rechte, Besitzer, Gruppe und lesbare
 Inhalte, ohne fremde Dateien zu verändern.

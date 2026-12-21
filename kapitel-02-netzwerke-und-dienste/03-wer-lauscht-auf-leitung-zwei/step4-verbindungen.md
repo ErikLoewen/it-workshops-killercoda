@@ -1,5 +1,7 @@
 # Bereit oder bereits verbunden?
 
+> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+
 Ein Listener wartet auf eingehende TCP-Verbindungen. Ob schon eine Verbindung aufgebaut wurde, ist eine andere Frage.
 
 `ss -tan`{{exec}}

@@ -1,5 +1,7 @@
 # Wer lauscht auf Leitung Zwei?
 
+> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 ![Aufgeschlagenes historisches Dienstregister neben einem Telegraphenapparat.](./assets/0203-06-dienstregister.webp)
 
 Ein Blick ins Dienstregister könnte den Widerspruch aufklären.

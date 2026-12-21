@@ -1,5 +1,7 @@
 # Eine Anfrage, eine Antwort
 
+> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+
 Der Leitungsweg ist bekannt. Jetzt wollen wir herausfinden, ob die Gegenstelle tatsächlich über HTTP antwortet.
 
 ## Eine Ressource abrufen

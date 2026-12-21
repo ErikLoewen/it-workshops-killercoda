@@ -1,5 +1,7 @@
 # Die letzte Übertragung
 
+> **Navigation:** 4 von 4 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Die Prüfleuchte bleibt grün. Die Nachtzentrale erhält wieder Antworten.
 
 Im Betriebsbuch steht eine letzte Nachricht aus. Rufe sie über den gerade reparierten Dienst im Terminal ab:

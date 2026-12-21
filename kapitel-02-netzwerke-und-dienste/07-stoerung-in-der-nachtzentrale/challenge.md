@@ -1,5 +1,7 @@
 # Störung in der Nachtzentrale
 
+> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 Der Schalter steht auf Empfang. Kein neues Telegramm.
 
 Die Gegenstelle ist erreichbar, aber die Nachtzentrale kann ihre Aufgabe noch nicht erfüllen. Finde den Grund.

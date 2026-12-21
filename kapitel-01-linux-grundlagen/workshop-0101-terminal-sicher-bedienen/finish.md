@@ -1,5 +1,7 @@
 # Sicher im Hafen
 
+> **Navigation:** 7 von 7 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 ![Das Terminal im Leuchtturm ist bereit, während draußen weiter der Sturm über dem Meer liegt.](./assets/0101-abschluss-terminal.png)
 
 Der Sturm ist noch da, und das Verschwinden des Leuchtturmwärters bleibt

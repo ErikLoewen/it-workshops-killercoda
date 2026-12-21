@@ -4,6 +4,19 @@ set -Eeuo pipefail
 readonly lab_user="waerter"
 readonly lab_home="/home/${lab_user}"
 readonly work_dir="${lab_home}/leuchtturm/aussenstation"
+fail() { printf 'Setup-Fehler: %s\n' "$1" >&2; exit 1; }
+
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/workshop-0106-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/workshop-0106-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] ||
+  fail "Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden."
 readonly state_dir="/var/lib/labforge/serverressourcen-untersuchen"
 
 getent group "$lab_user" >/dev/null 2>&1 || groupadd "$lab_user"
@@ -50,18 +63,20 @@ install -d -m 0755 -o "$lab_user" -g "$lab_user" \
 printf '%s\n' 'leuchtturm' >/etc/hostname
 hostname leuchtturm >/dev/null 2>&1 || true
 
-cat >"$lab_home/.bash_profile" <<PROFILE
+cat >"$lab_home/.labforge-bashrc" <<PROFILE
 if [[ -f "\${HOME}/.bashrc" ]]; then source "\${HOME}/.bashrc"; fi
 cd "$work_dir"
 clear 2>/dev/null || printf '\\033[2J\\033[H'
+if [[ -n "\${LABFORGE_NOTICE:-}" ]]; then printf '%s\n' "\${LABFORGE_NOTICE}"; fi
+true
 PROFILE
 cat >"$lab_home/.bashrc" <<'BASHRC'
 PS1='\u@\h:\w\$ '
 eval "$(dircolors -b)"
 alias ls='ls --color=auto'
 BASHRC
-chown "$lab_user:$lab_user" "$lab_home/.bash_profile" "$lab_home/.bashrc"
-chmod 0644 "$lab_home/.bash_profile" "$lab_home/.bashrc"
+chown "$lab_user:$lab_user" "$lab_home/.labforge-bashrc" "$lab_home/.bashrc"
+chmod 0644 "$lab_home/.labforge-bashrc" "$lab_home/.bashrc"
 
 /tmp/workshop-0106-assets/prepare-workshop \
   >/tmp/workshop-0106-prepare.log 2>&1 || true
@@ -150,16 +165,20 @@ cat >/usr/local/bin/flag-einreichen <<'FLAG_EINREICHEN'
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-readonly expected='FLAG{das_licht_brennt_wieder}'
+readonly expected_content="$(printf '%s' 'ZGFzX2xpY2h0X2JyZW5udF93aWVkZXI=' | base64 -d)"
+readonly lib='/usr/local/lib/labforge/flag-submit.lib'
 readonly state_dir='/var/lib/labforge/serverressourcen-untersuchen'
 readonly session_file="${state_dir}/session-id"
 readonly started="${state_dir}/leuchtfeuer-started.marker"
 readonly submitted="${state_dir}/flag-submitted.marker"
 
-(( $# == 1 )) || {
-  printf '%s\n' "Aufruf: flag-einreichen 'GEFUNDENE_FLAG'" >&2
-  exit 2
+[[ -r "$lib" && ! -L "$lib" ]] || {
+  printf '%s\n' 'Die Flag-Abgabe ist nicht vorbereitet. Starte eine neue Sitzung.' >&2
+  exit 1
 }
+# shellcheck source=/dev/null
+. "$lib"
+
 [[ -f "$started" && ! -L "$started" ]] || {
   printf '%s\n' 'Das Leuchtfeuer wurde in dieser Sitzung noch nicht erfolgreich gestartet.' >&2
   exit 1
@@ -173,19 +192,11 @@ grep -qxF "session_id=${session_id}" "$started" || {
   printf '%s\n' 'Der Leuchtfeuer-Nachweis gehört nicht zur aktuellen Sitzung.' >&2
   exit 1
 }
-[[ "$1" == "$expected" ]] || {
-  printf '%s\n' 'Diese Flag ist nicht korrekt.' >&2
-  exit 1
-}
-
-tmp="$(mktemp "${state_dir}/flag-submitted.marker.tmp.XXXXXX")"
-printf '%s\n' 'workshop-0106-flag-submitted' >"$tmp"
-chmod 0640 "$tmp"
-mv -f -- "$tmp" "$submitted"
-printf '%s\n' 'Flag angenommen. Du kannst jetzt den CHECK ausführen.'
+labforge_submit_flag "$expected_content" "$submitted" 'workshop-0106-flag-submitted' \
+  'Pruefe die Ausgabe von leuchtfeuer-start noch einmal.' 0640 "$@"
 FLAG_EINREICHEN
 chmod 0755 /usr/local/bin/flag-einreichen
 chown root:root /usr/local/bin/flag-einreichen
 
-clear 2>/dev/null || printf '\033[2J\033[H'
-exec su - "$lab_user"
+bash "${labforge_dir}/labforge-install" \
+  --user "$lab_user" --home "$lab_home" --rcfile "$lab_home/.labforge-bashrc"

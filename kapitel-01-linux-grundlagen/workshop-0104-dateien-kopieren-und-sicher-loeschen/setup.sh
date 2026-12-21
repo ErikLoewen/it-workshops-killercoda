@@ -17,6 +17,18 @@ fail() { printf 'Setup-Fehler: %s\n' "$1" >&2; exit 1; }
 [[ "${room}" == "/home/waerter/leuchtturm/obergeschoss/kartenraum" ]] || fail "Unsicherer Workshop-Pfad."
 [[ "${state_root}" == "/var/lib/labforge/workshop-0104" ]] || fail "Unsicherer Statuspfad."
 
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/workshop-0104-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/workshop-0104-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] ||
+  fail "Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden."
+
 if ! getent group "${lab_user}" >/dev/null 2>&1; then groupadd "${lab_user}"; fi
 if ! id "${lab_user}" >/dev/null 2>&1; then
   useradd --create-home --home-dir "${lab_home}" --shell /bin/bash --gid "${lab_user}" "${lab_user}"
@@ -40,10 +52,12 @@ else
   printf '127.0.1.1 %s\n' "${lab_hostname}" >>/etc/hosts
 fi
 
-cat >"${lab_home}/.bash_profile" <<PROFILE
+cat >"${lab_home}/.labforge-bashrc" <<PROFILE
 if [[ -f "\${HOME}/.bashrc" ]]; then source "\${HOME}/.bashrc"; fi
 cd "${room}"
 clear 2>/dev/null || printf '\\033[2J\\033[H'
+if [[ -n "\${LABFORGE_NOTICE:-}" ]]; then printf '%s\n' "\${LABFORGE_NOTICE}"; fi
+true
 PROFILE
 cat >"${lab_home}/.bashrc" <<'BASHRC'
 PS1='\u@\h:\w\$ '
@@ -88,12 +102,17 @@ chmod 0555 "${room}/original"
 chmod 0444 "${room}/original/erste-spur.txt"
 chmod 0750 "${state_root}"
 chmod 0400 "${state_root}"/*.ref "${state_root}/setup-version"
-chown "${lab_user}:${lab_user}" "${lab_home}/.bash_profile" "${lab_home}/.bashrc"
-chmod 0644 "${lab_home}/.bash_profile" "${lab_home}/.bashrc"
+chown "${lab_user}:${lab_user}" "${lab_home}/.labforge-bashrc" "${lab_home}/.bashrc"
+chmod 0644 "${lab_home}/.labforge-bashrc" "${lab_home}/.bashrc"
 
 [[ "$(id -u "${lab_user}")" != 0 ]] || fail "Der Workshop-Benutzer darf nicht Root sein."
 [[ "$(hostname)" == "${lab_hostname}" ]] || fail "Der aktive Hostname ist nicht korrekt."
 su -s /bin/bash -c "test -r '${room}/original/erste-spur.txt' && test ! -w '${room}/original/erste-spur.txt' && test ! -w '${room}/original'" "${lab_user}" || fail "Das Original ist nicht korrekt geschützt."
 
-clear 2>/dev/null || printf '\033[2J\033[H'
-exec su - "${lab_user}"
+bash "${labforge_dir}/labforge-install" \
+  --user "${lab_user}" --home "${lab_home}" --rcfile "${lab_home}/.labforge-bashrc"
+
+# Der Reveal-Watcher meldet asynchron ins Teilnehmerterminal. Er wird vom
+# Setup entkoppelt gestartet, damit das Terminal nie das Setup erneut ausfuehrt.
+nohup setsid bash "${labforge_dir}/reveal-wall-note.sh" \
+  </dev/null >>"${state_root}/reveal-watcher.log" 2>&1 &

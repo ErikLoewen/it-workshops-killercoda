@@ -1,5 +1,8 @@
 # Dateien, Ordner und die erste Spur
 
+> **Fortschritt:** 0 von 6 Abschnitten · `░░░░░░░░░░` · 0 %
+> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+
 ![Im Archiv des Lagerraums hält der Wärter das noch geschlossene Logbuch in den Händen.](./assets/0103-vorher-logbuch-in-der-hand.png)
 
 Im Archiv des Lagerraums hast du den letzten Eintrag des verschwundenen

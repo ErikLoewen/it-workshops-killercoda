@@ -1,5 +1,8 @@
 # Navigation im Nebel: Wo bin ich hier?
 
+> **Fortschritt:** 0 von 6 Abschnitten · `░░░░░░░░░░` · 0 %
+> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+
 ![Ein Steinpfad führt durch Sturm und Nebel vom Leuchtturm zur norddeutschen Küste.](./assets/0102-einstieg-navigation-im-nebel.png)
 
 Der Leuchtturmwärter ist verschwunden. Draußen liegen Sturm und Nebel über

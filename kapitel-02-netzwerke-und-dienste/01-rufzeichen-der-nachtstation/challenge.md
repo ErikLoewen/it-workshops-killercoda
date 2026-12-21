@@ -1,5 +1,7 @@
 # Das Stationsregister
 
+> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 Die Schichtübergabe ist korrigiert. Im offiziellen Stationsregister stehen allerdings noch die alten Angaben. Einige davon stimmen, andere nicht.
 
 Zeit für eine letzte Kontrolle. Diesmal weißt du, wonach du suchen musst.

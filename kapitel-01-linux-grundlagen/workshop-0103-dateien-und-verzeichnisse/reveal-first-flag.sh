@@ -85,8 +85,7 @@ NOTICE
         printf '\r\n'
         cat "${notification}"
       } >"/dev/${participant_tty}"
-      [[ "${participant_pid}" =~ ^[0-9]+$ ]] &&
-        kill -INT "${participant_pid}" 2>/dev/null || true
+      printf '\r\n[ Drücke Enter, um den Prompt neu anzuzeigen. ]\r\n' >"/dev/${participant_tty}"
       : >"${shown}"
       chown waerter:waerter "${shown}"
       chmod 0644 "${shown}"

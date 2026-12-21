@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-readonly expected="FLAG{mrs_a_h_war_nie_ihr_name}"
+# Flag-Standard v1: Der Abgleich und der atomare Statusmarker liegen in der
+# gemeinsamen Bibliothek. Dieses Werkzeug legt nur erwarteten Flag-Inhalt,
+# Markerpfad und Hinweistext fest.
+readonly expected_content="$(printf '%s' 'bXJzX2FfaF93YXJfbmllX2locl9uYW1l' | base64 -d)"
 readonly submitted="/home/mrs_ah/.flag-submitted"
-(( $# == 1 )) || { printf '%s\n' "Aufruf: flag-einreichen 'GEFUNDENE_FLAG'" >&2; exit 2; }
-[[ "$1" == "${expected}" ]] || { printf '%s\n' 'Diese Flag ist nicht korrekt.' >&2; exit 1; }
-tmp="$(mktemp /home/mrs_ah/.flag-submitted.XXXXXX)"
-printf '%s\n' 'workshop-0105-flag-submitted' >"${tmp}"
-chmod 0640 "${tmp}"
-mv -f -- "${tmp}" "${submitted}"
-printf '%s\n' 'Flag angenommen. Du kannst jetzt den CHECK ausführen.'
+readonly lib="/usr/local/lib/labforge/flag-submit.lib"
+[[ -r "$lib" && ! -L "$lib" ]] || {
+  printf '%s\n' 'Die Flag-Abgabe ist nicht vorbereitet. Starte eine neue Sitzung.' >&2
+  exit 1
+}
+# shellcheck source=/dev/null
+. "$lib"
+labforge_submit_flag "$expected_content" "$submitted" 'workshop-0105-flag-submitted' \
+  'Lies die letzte Nachricht als mrs_ah noch einmal genau mit cat.' 0640 "$@"

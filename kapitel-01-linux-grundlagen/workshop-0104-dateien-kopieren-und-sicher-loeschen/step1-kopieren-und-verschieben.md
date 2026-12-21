@@ -1,5 +1,7 @@
 # Die Kopie bleibt
 
+> **Fortschritt:** Abschnitt 1 von 6 · `██░░░░░░░░` · 17 %
+
 Du arbeitest als `waerter` am Rechner `leuchtturm` und startest hier:
 
 ```text

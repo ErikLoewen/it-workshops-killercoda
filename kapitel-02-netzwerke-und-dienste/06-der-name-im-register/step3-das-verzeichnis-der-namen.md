@@ -1,5 +1,7 @@
 # Das Verzeichnis der Namen
 
+> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+
 DNS steht für Domain Name System. Es ist ein System, in dem Namensinformationen über DNS-Server bereitgestellt werden.
 
 Ein DNS-Server kann einem Client beispielsweise mitteilen, welche IPv4-Adresse zu einem Namen gehört. Ein solcher IPv4-Adressdatensatz heißt A-Record.

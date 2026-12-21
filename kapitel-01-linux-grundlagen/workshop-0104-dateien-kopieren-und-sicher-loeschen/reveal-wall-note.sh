@@ -72,6 +72,5 @@ if [[ "${shell_is_waiting}" == "true" &&
 [ Prüfe den Kartenraum mit ls und lies die neue Datei mit cat. ]
 NOTICE
   } >"/dev/${participant_tty}"
-  [[ "${participant_pid}" =~ ^[0-9]+$ ]] &&
-    kill -INT "${participant_pid}" 2>/dev/null || true
+  printf '\r\n[ Drücke Enter, um den Prompt neu anzuzeigen. ]\r\n' >"/dev/${participant_tty}"
 fi

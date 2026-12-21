@@ -1,5 +1,7 @@
 # Das Loch in der Wand
 
+> **Navigation:** 6 von 6 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Der Staub legt sich langsam. Dort, wo eben noch Trümmer, morsche Bretter und
 alte Kisten lagen, ist nun ein schmales Loch in der Wand zu erkennen. Der
 Bereich ist nicht durch einen Befehl verschwunden: Du hast den bereits

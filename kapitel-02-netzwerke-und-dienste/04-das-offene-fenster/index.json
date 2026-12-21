@@ -2,6 +2,14 @@
   "title": "02.04 – Das offene Fenster",
   "description": "Richte einen separaten HTTP-Prüfdienst ein. Vergleiche Loopback, konkrete IPv4-Bindung und Wildcard und teste den Zugriff aus der Nachtstation und vom Hafenrelais.",
   "details": {
+    "assets": {
+      "host01": [
+        {"file": "labforge/labforge-session", "target": "/tmp/labforge-0204-assets/labforge"},
+        {"file": "labforge/labforge-guard", "target": "/tmp/labforge-0204-assets/labforge"},
+        {"file": "labforge/labforge-install", "target": "/tmp/labforge-0204-assets/labforge"},
+        {"file": "labforge/flag-submit.lib", "target": "/tmp/labforge-0204-assets/labforge"}
+      ]
+    },
     "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [
       {"title": "Wer fragt, wer antwortet?", "text": "step1-client-und-server.md"},

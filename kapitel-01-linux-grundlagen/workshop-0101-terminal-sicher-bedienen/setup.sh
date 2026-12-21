@@ -22,6 +22,18 @@ fail() {
   exit 1
 }
 
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/workshop-0101-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/workshop-0101-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] ||
+  fail "Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden."
+
 configure_user() {
   if ! getent group "${lab_user}" >/dev/null 2>&1; then
     groupadd "${lab_user}"
@@ -44,25 +56,28 @@ configure_user() {
   install -d -m 0750 -o "${lab_user}" -g "${lab_user}" "${lab_home}"
   chown -R "${lab_user}:${lab_user}" "${lab_home}"
 
-  cat >"${lab_home}/.bash_profile" <<'PROFILE'
+  cat >"${lab_home}/.labforge-bashrc" <<'RCFILE'
 if [[ -f "${HOME}/.bashrc" ]]; then
   source "${HOME}/.bashrc"
 fi
 
 clear 2>/dev/null || printf '\033[2J\033[H'
-PROFILE
+if [[ -n "${LABFORGE_NOTICE:-}" ]]; then printf '%s\n' "${LABFORGE_NOTICE}"; fi
+true
+RCFILE
 
   cat >"${lab_home}/.bashrc" <<'BASHRC'
 PS1='\u@\h:\w\$ '
+bind 'set echo-control-characters off'
 eval "$(dircolors -b)"
 alias ls='ls --color=auto'
 BASHRC
 
   chown "${lab_user}:${lab_user}" \
-    "${lab_home}/.bash_profile" \
+    "${lab_home}/.labforge-bashrc" \
     "${lab_home}/.bashrc"
   chmod 0644 \
-    "${lab_home}/.bash_profile" \
+    "${lab_home}/.labforge-bashrc" \
     "${lab_home}/.bashrc"
 }
 
@@ -261,6 +276,9 @@ target_uid="$(id -u "${lab_user}")"
 nohup "${watcher_script}" "${state_dir}" "${target_uid}" >"${watcher_log}" 2>&1 &
 watcher_pid=$!
 printf '%s\n' "${watcher_pid}" >"${watcher_pid_file}"
+
+bash "${labforge_dir}/labforge-install" \
+  --user "${lab_user}" --home "${lab_home}" --rcfile "${lab_home}/.labforge-bashrc"
 
 printf 'ready\n' >"${ready_file}.tmp"
 mv "${ready_file}.tmp" "${ready_file}"

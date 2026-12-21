@@ -1,5 +1,7 @@
 # Die Verbindung zum Hafen
 
+> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 ![Eine kleine Backstein-Relaisstation am menschenleeren Hafen bei Nacht.](./assets/0202-07-hafenrelais-im-nebel.webp)
 
 Morgan meldet sich wieder. Neben der bereits geprüften Adresse besitzt das Hafenrelais eine zweite Prüfadresse. Du sollst den Weg dorthin und die Antwort im Verbindungsprotokoll festhalten. Eine weitere Adresse dient zum Vergleich.

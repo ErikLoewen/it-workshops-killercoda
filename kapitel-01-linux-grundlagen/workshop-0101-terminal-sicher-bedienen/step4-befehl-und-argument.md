@@ -1,5 +1,7 @@
 # Schritt 4: Klare Anweisung – Befehl und Argument
 
+> **Fortschritt:** Abschnitt 4 von 7 · `██████░░░░` · 57 %
+
 ## Das Ziel
 
 Du zerlegst eine einfache Eingabe in Befehl und Argument.

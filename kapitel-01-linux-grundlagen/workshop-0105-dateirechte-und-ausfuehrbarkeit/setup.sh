@@ -5,6 +5,19 @@ readonly lab_home="/home/${lab_user}"
 readonly panel="${lab_home}/leuchtturm/flur/schalttafel"
 readonly asset="/tmp/workshop-0105-assets/flag-einreichen"
 fail() { printf 'Setup-Fehler: %s\n' "$1" >&2; exit 1; }
+readonly labforge_rcfile="${lab_home}/.labforge-bashrc"
+
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/workshop-0105-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/workshop-0105-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] ||
+  fail "Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden."
 for account in waerter nachtwache mrs_ah; do
   getent group "${account}" >/dev/null 2>&1 || groupadd "${account}"
   if ! id "${account}" >/dev/null 2>&1; then
@@ -54,10 +67,12 @@ chmod 0750 "/home/nachtwache" "/home/mrs_ah"
 rm -f -- "/home/mrs_ah/.flag-submitted"
 [[ -f "${asset}" && ! -L "${asset}" ]] || fail "flag-einreichen fehlt."
 install -m 0755 -o root -g root "${asset}" /usr/local/bin/flag-einreichen
-cat >"${lab_home}/.bash_profile" <<PROFILE
+cat >"${lab_home}/.labforge-bashrc" <<PROFILE
 if [[ -f "\${HOME}/.bashrc" ]]; then source "\${HOME}/.bashrc"; fi
 cd "${panel}"
 clear 2>/dev/null || printf '\\033[2J\\033[H'
+if [[ -n "\${LABFORGE_NOTICE:-}" ]]; then printf '%s\n' "\${LABFORGE_NOTICE}"; fi
+true
 PROFILE
 cat >"${lab_home}/.bashrc" <<'BASHRC'
 PS1='\u@\h:\w\$ '
@@ -75,7 +90,8 @@ eval "$(dircolors -b)"
 alias ls='ls --color=auto'
 BASHRC
 done
-chown waerter:waerter "${lab_home}/.bash_profile" "${lab_home}/.bashrc"
+chown waerter:waerter "${labforge_rcfile}" "${lab_home}/.bashrc"
+chmod 0644 "${labforge_rcfile}" "${lab_home}/.bashrc"
 chown nachtwache:nachtwache /home/nachtwache/.bash_profile /home/nachtwache/.bashrc
 chown mrs_ah:mrs_ah /home/mrs_ah/.bash_profile /home/mrs_ah/.bashrc
 [[ "$(stat -c '%U:%G:%a' "${panel}/signaltest")" == "waerter:waerter:644" ]] ||
@@ -86,5 +102,5 @@ chown mrs_ah:mrs_ah /home/mrs_ah/.bash_profile /home/mrs_ah/.bashrc
   fail "sicherheitsnotiz.log besitzt einen falschen Ausgangszustand."
 [[ "$(stat -c '%U:%G:%a' "/home/mrs_ah/letzte-nachricht")" == "mrs_ah:mrs_ah:644" ]] ||
   fail "letzte-nachricht besitzt einen falschen Ausgangszustand."
-clear 2>/dev/null || printf '\033[2J\033[H'
-exec su - "${lab_user}"
+bash "${labforge_dir}/labforge-install" \
+  --user "${lab_user}" --home "${lab_home}" --rcfile "${labforge_rcfile}"

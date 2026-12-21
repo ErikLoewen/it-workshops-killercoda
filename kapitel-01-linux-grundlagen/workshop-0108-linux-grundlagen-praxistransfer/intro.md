@@ -1,5 +1,8 @@
 # 01.08 – Das fragmentierte Archiv
 
+> **Fortschritt:** 0 von 7 Abschnitten · `░░░░░░░░░░` · 0 %
+> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+
 ![Ein zunehmend abstraktes Archiv unter dem Leuchtturm, in dem schwarze und weiße Schlieren sowie unmögliche Farbspektren Räume und Gegenstände überlagern.](./assets/0108-einstieg-fragmentiertes-archiv.png)
 
 Der Lichtstrahl wandert über Deich und Küste. Im Regen wird eine verlassene

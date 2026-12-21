@@ -1,5 +1,7 @@
 # Das Fenster ist offen
 
+> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Der Freigabedienst antwortet vom Hafenrelais aus. Du hast selbst einen Netzwerkdienst eingerichtet, den tatsächlichen Listener untersucht und die gewünschte Erreichbarkeit geprüft.
 
 ## Was ist hängen geblieben?

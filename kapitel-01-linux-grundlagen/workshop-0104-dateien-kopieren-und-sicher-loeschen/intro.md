@@ -1,5 +1,8 @@
 # Kopieren, aufräumen, nichts versenken
 
+> **Fortschritt:** 0 von 6 Abschnitten · `░░░░░░░░░░` · 0 %
+> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+
 ![Im alten Kartenraum liegen nach dem Einsturz Karten, Abschriften und Kisten durcheinander. Im Licht einer Laterne ist die erste Spur noch zu erkennen.](./assets/0104-vorher-einsturz-im-kartenraum.png)
 
 Ein dumpfes Knacken geht durch den Kartenraum. Morsches Holz gibt nach, ein

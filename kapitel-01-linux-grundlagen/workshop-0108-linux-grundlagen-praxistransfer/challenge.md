@@ -1,5 +1,7 @@
 # Stabilisiere den Leuchtturm
 
+> **Fortschritt:** Abschnitt 7 von 7 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 Alle bekannten Teilzustände sind vorbereitet. Führe jetzt die finale
 Stabilisierung aus:
 
@@ -12,9 +14,9 @@ die dort angezeigte Flag vollständig und reiche sie ein:
 flag-einreichen 'GEFUNDENE_FLAG'
 ```
 
-Ersetze `GEFUNDENE_FLAG` durch den exakten Text aus der Erfolgsausgabe. Die
-einfachen Anführungszeichen bleiben stehen. Starte nach der angenommenen
-Eingabe den CHECK.
+Ersetze `GEFUNDENE_FLAG` durch die gefundene Flag oder den vollständigen Inhalt
+zwischen den geschweiften Klammern. Zusätzliche Wörter sind erlaubt.
+Klicke nach der Meldung „Flag angenommen“ auf CHECK.
 
 Der CHECK bestätigt ausschließlich, dass du die richtige Flag eingereicht
 hast. Er bewertet weder deine Befehlsreihenfolge noch den aktuellen Zustand
@@ -122,5 +124,5 @@ Starte nach der Meldung „Flag angenommen“ den CHECK.
 ## Abschluss
 
 Die Erfolgsausgabe der Stabilisierung enthält alles, was du für die
-Flag-Abgabe benötigst. Übernimm den Wert exakt, ohne zusätzliche Zeichen oder
-Leerzeichen.
+Flag-Abgabe benötigst. Der vollständige Inhalt zwischen den geschweiften
+Klammern muss unverändert in deiner Eingabe vorkommen.

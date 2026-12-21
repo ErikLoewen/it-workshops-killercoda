@@ -1,5 +1,7 @@
 # Bekannte Wege selbst übertragen
 
+> **Fortschritt:** Abschnitt 5 von 6 · `████████░░` · 83 %
+
 Du befindest dich im `kontrollraum`. Jetzt setzt du die bekannten
 Navigationsbausteine selbst zusammen.
 

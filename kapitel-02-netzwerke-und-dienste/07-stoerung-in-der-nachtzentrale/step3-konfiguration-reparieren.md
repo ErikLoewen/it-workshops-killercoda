@@ -1,5 +1,7 @@
 # Den Dienst wieder in Betrieb nehmen
 
+> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+
 Das kennst du noch vom Leuchtfeuer: sichern, gezielt korrigieren, prüfen und anwenden.
 
 ## Dein Auftrag

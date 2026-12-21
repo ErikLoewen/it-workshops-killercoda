@@ -2,7 +2,7 @@
   "title": "01.05 – Gesperrtes Signal: Wer darf das ausführen?",
   "description": "An der alten Schalttafel Dateirechte, Besitzer und Benutzergrenzen untersuchen und ein gesperrtes Signal freigeben.",
   "details": {
-    "intro": { "text": "intro.md", "foreground": "setup.sh" },
+    "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [
       { "title": "Rechte an der Schalttafel lesen", "text": "step1-rechteanzeige-lesen.md" },
       { "title": "Das Signal testen", "text": "step2-ausfuehrbarkeit-beobachten.md" },
@@ -15,6 +15,22 @@
     "finish": { "text": "finish.md" },
     "assets": {
       "host01": [
+        {
+          "file": "labforge/labforge-session",
+          "target": "/tmp/workshop-0105-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-guard",
+          "target": "/tmp/workshop-0105-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-install",
+          "target": "/tmp/workshop-0105-assets/labforge"
+        },
+        {
+          "file": "labforge/flag-submit.lib",
+          "target": "/tmp/workshop-0105-assets/labforge"
+        },
         { "file": "flag-einreichen", "target": "/tmp/workshop-0105-assets", "chmod": "+x" }
       ]
     }

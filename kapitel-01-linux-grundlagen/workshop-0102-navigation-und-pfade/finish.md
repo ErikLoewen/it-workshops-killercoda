@@ -1,5 +1,7 @@
 # Die erste Spur: Rückblick
 
+> **Navigation:** 6 von 6 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 ![Im dunklen Lagerraum liegt das gefundene Logbuch in einer geöffneten Holzkiste.](./assets/0102-abschluss-logbuch.png)
 
 Du hast dich mit drei Linux-Befehlen durch den Leuchtturm orientiert:

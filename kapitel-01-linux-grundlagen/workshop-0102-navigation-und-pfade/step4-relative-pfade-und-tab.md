@@ -1,5 +1,7 @@
 # Relative Wege im Nebel und Tab
 
+> **Fortschritt:** Abschnitt 4 von 6 · `███████░░░` · 67 %
+
 Ein relativer Pfad wird vom aktuellen Standort aus gelesen. Du startest im
 `eingang`.
 

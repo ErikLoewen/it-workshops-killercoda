@@ -1,5 +1,7 @@
 # Das Rufzeichen der Station
 
+> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+
 `telegrafist` steht im Protokoll als Name der Station. Unter diesem Namen arbeitest allerdings auch du gerade am Rechner.
 
 Das sind zwei verschiedene Dinge. Schauen wir uns an, wie der Rechner tatsächlich heißt.

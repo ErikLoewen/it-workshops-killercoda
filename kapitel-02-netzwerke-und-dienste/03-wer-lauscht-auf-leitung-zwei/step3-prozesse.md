@@ -1,5 +1,7 @@
 # Der Prozess hinter dem Port
 
+> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+
 Welches Programm betreibt den Empfänger auf Port 4101?
 
 Ein **Prozess** ist ein gerade ausgeführtes Programm. Linux weist ihm eine Kennnummer zu, die **PID**. Mehrere Prozesse können dasselbe Programm ausführen und dennoch unterschiedliche Aufgaben übernehmen.

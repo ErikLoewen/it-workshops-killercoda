@@ -2,7 +2,15 @@
   "title": "02.03 – Wer lauscht auf Leitung Zwei?",
   "description": "Leitung Zwei gilt als stillgelegt, doch ein Empfänger wartet auf Verbindungen. Ordne TCP- und UDP-Endpunkte ihren Prozessen zu und unterscheide Empfangsbereitschaft von aufgebauten Verbindungen.",
   "details": {
-    "intro": {"text": "intro.md", "foreground": "setup.sh"},
+    "assets": {
+      "host01": [
+        {"file": "labforge/labforge-session", "target": "/tmp/labforge-0203-assets/labforge"},
+        {"file": "labforge/labforge-guard", "target": "/tmp/labforge-0203-assets/labforge"},
+        {"file": "labforge/labforge-install", "target": "/tmp/labforge-0203-assets/labforge"},
+        {"file": "labforge/flag-submit.lib", "target": "/tmp/labforge-0203-assets/labforge"}
+      ]
+    },
+    "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [
       {"title": "Die Empfänger der Nachtstation", "text": "step1-dienste-und-ports.md"},
       {"title": "Wer wartet auf eine Verbindung?", "text": "step2-listener.md"},

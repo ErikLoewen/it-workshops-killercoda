@@ -1,0 +1,61 @@
+# LabForge flag submission library (Flag-Standard v1).
+#
+# Canonical source: skills/labforge-runtime/flag-submit.lib
+# Scenario copy:    <scenario>/assets/labforge/flag-submit.lib
+# Installed as:     /usr/local/lib/labforge/flag-submit.lib (root:root 0644)
+#
+# A scenario's flag-einreichen script keeps its own reveal preconditions and
+# marker location, then calls:
+#
+#   labforge_submit_flag "${expected_content}" "${submitted}" "${marker_content}" "${hint}" "${mode}" "$@"
+#
+#   expected_content  complete text between the braces, e.g. beispiel_123
+#   submitted          path of the success marker
+#   marker_content     text written into the marker (may contain newlines)
+#   hint               one sentence naming where to look again
+#   mode               permissions of the marker, 0644 or 0640
+#   "$@"               the participant arguments, passed through unchanged
+#
+# Matching rule: the submission is accepted if and only if the complete
+# expected content occurs as a literal, case-sensitive substring of all
+# arguments joined with single spaces. Quoting, the FLAG prefix, the braces
+# and additional words are irrelevant. No eval, no regular expression.
+# Failures never write the marker; success is repeatable and atomic.
+labforge_submit_flag() {
+  local _lf_expected="$1" _lf_submitted="$2" _lf_marker_content="$3" _lf_hint="$4" _lf_mode="$5"
+  local _lf_input _lf_marker_dir _lf_marker_tmp
+  shift 5
+  _lf_input="$*"
+
+  if [[ -z "${_lf_input//[[:space:]]/}" ]]; then
+    printf 'Aufruf: flag-einreichen GEFUNDENE_FLAG\n' >&2
+    printf 'Du kannst die vollstaendige Flag oder nur den Inhalt zwischen den geschweiften Klammern angeben.\n' >&2
+    exit 2
+  fi
+
+  if [[ -z "${_lf_expected}" ]]; then
+    printf 'Die Flag-Prüfung ist nicht vorbereitet. Starte eine neue Sitzung.\n' >&2
+    exit 1
+  fi
+
+  if [[ "${_lf_input}" != *"${_lf_expected}"* ]]; then
+    printf 'Diese Eingabe passt nicht zur gesuchten Flag.\n' >&2
+    printf '%s\n' "${_lf_hint}" >&2
+    exit 1
+  fi
+
+  [[ "${_lf_mode}" =~ ^06[0-7][0-7]$ ]] || _lf_mode=0644
+  _lf_marker_dir="$(dirname -- "${_lf_submitted}")"
+  _lf_marker_tmp="$(mktemp "${_lf_submitted}.tmp.XXXXXX" 2>/dev/null)" || {
+    printf 'Die Flag-Abgabe kann ihren Status nicht speichern. Starte eine neue Sitzung.\n' >&2
+    exit 1
+  }
+  printf '%s\n' "${_lf_marker_content}" >"${_lf_marker_tmp}"
+  chmod "${_lf_mode}" "${_lf_marker_tmp}"
+  if ! mv -f -- "${_lf_marker_tmp}" "${_lf_submitted}"; then
+    rm -f -- "${_lf_marker_tmp}"
+    printf 'Die Flag-Abgabe kann ihren Status nicht speichern. Starte eine neue Sitzung.\n' >&2
+    exit 1
+  fi
+  printf 'Flag angenommen. Du kannst jetzt den CHECK ausführen.\n'
+}

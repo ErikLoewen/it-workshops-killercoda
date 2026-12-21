@@ -1,5 +1,7 @@
 # Die Leitung bleibt offen
 
+> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Du hast die Übermittlungsanweisungen abgerufen und der Gegenstelle eine vollständige HTTP-Anfrage geschickt. Die erwartete Meldung wurde verarbeitet und bestätigt.
 
 ## Was ist hängen geblieben?

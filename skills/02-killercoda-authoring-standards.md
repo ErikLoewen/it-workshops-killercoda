@@ -522,6 +522,13 @@ Nicht prüfen, welchen exakten Befehl der Lernende verwendet hat, sofern dies ni
 
 # 10. Foreground- und Background-Skripte
 
+Für Teilnehmerterminals in Kapitel 01 und 02 gilt ergänzend der Laufzeitstandard
+in `skills/labforge-runtime/README.md`. Szenarioerstellung läuft im Background,
+Wiederherstellung ausschließlich über den Session-Keeper. Kein erneutes Setup
+zum Wiederherstellen eines Terminals. Neue Workshops übernehmen die
+synchronisierten Laufzeitkopien und deklarieren deren Assets ausdrücklich.
+Die Positionsanzeige ist kein Nachweis eines bestandenen CHECKs.
+
 Killercoda unterstützt Skripte für Intro, einzelne Schritte und Finish.
 
 ## Foreground

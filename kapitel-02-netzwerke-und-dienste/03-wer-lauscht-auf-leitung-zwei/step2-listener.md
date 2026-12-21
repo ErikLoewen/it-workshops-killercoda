@@ -1,5 +1,7 @@
 # Wer wartet auf eine Verbindung?
 
+> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+
 Ein TCP-Dienst kann einen **Listener** einrichten: einen Kommunikationsendpunkt, der auf eingehende TCP-Verbindungen wartet. Er kann warten, auch wenn gerade niemand verbunden ist.
 
 Mit `ss` untersuchst du solche Endpunkte und Verbindungszustände. Der Befehl verändert nichts.

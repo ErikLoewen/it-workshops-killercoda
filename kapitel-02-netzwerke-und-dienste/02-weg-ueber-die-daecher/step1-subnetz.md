@@ -1,5 +1,7 @@
 # Die eigene Station
 
+> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+
 ## Was ist ein Netzwerk?
 
 Ein Netzwerk besteht aus Geräten, die Daten miteinander austauschen können. So bilden beispielsweise dein Computer und andere Geräte im Heimnetz ein Netzwerk.

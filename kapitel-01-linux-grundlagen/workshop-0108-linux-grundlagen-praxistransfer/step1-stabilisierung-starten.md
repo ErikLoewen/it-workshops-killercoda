@@ -1,5 +1,7 @@
 # Was verhindert die Stabilisierung?
 
+> **Fortschritt:** Abschnitt 1 von 7 · `█░░░░░░░░░` · 14 %
+
 Du startest als `waerter@leuchtturm` direkt im Archiv. Führe erstmals das
 zentrale Diagnosekommando aus und lies seine vollständige Ausgabe:
 

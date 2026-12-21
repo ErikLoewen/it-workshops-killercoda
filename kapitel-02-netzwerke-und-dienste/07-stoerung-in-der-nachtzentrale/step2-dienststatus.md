@@ -1,5 +1,7 @@
 # Was meldet der Prüfdienst?
 
+> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+
 Neben dem Hauptgerät steht ein kleiner Prüfdienst. Auch er reagiert nicht. An ihm kannst du den Wartungsablauf nachvollziehen, bevor du an der Nachtzentrale arbeitest.
 
 ![Historisches Prüfgerät mit Wartungsunterlagen neben der Telegraphenausrüstung.](./assets/0207-03-pruefdienst.webp)

@@ -1,5 +1,7 @@
 # Ist die Leitung wirklich unterbrochen?
 
+> **Fortschritt:** Abschnitt 1 von 4 · `███░░░░░░░` · 25 %
+
 Alle Unterlagen und die isolierte Umgebung sind vorbereitet; frühere
 Sitzungen werden nicht benötigt. Beginne erst, wenn das Terminal
 **Nachtstation bereit** meldet. Arbeite als `telegrafist` im vorgesehenen

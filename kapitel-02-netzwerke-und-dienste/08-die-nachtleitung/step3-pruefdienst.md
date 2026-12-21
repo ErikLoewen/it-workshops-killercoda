@@ -1,5 +1,7 @@
 # Die unabhängige Kontrolle
 
+> **Fortschritt:** Abschnitt 3 von 4 · `████████░░` · 75 %
+
 Die direkte Gegenstelle antwortet jetzt auch über beide Namen. Der lokale Prüfdienst liefert aber weiterhin keine Statusantwort.
 
 Du brauchst eine belastbare Vergleichsmöglichkeit, bevor du die Nachtzentrale untersuchst.

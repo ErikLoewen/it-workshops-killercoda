@@ -2,6 +2,26 @@
   "title": "01.01 – Moin Terminal: Nachtschicht im Leuchtturm",
   "description": "Absolute Terminalanfänger orientieren sich auf einem Ubuntu-System, führen einfache Befehle aus, lesen Rückmeldungen und behalten mit Strg+C die Kontrolle.",
   "details": {
+    "assets": {
+      "host01": [
+        {
+          "file": "labforge/labforge-session",
+          "target": "/tmp/workshop-0101-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-guard",
+          "target": "/tmp/workshop-0101-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-install",
+          "target": "/tmp/workshop-0101-assets/labforge"
+        },
+        {
+          "file": "labforge/flag-submit.lib",
+          "target": "/tmp/workshop-0101-assets/labforge"
+        }
+      ]
+    },
     "intro": {
       "text": "intro.md",
       "background": "setup.sh",

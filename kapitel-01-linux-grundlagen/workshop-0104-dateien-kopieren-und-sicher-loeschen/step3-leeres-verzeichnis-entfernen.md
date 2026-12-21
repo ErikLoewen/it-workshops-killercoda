@@ -1,5 +1,7 @@
 # Eine leere Mappe entfernen
 
+> **Fortschritt:** Abschnitt 3 von 6 · `█████░░░░░` · 50 %
+
 `rmdir` entfernt ausschließlich ein leeres Verzeichnis. Prüfe die vorbereitete
 Mappe:
 

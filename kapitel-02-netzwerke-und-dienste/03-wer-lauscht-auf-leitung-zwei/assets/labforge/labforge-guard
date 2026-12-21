@@ -1,0 +1,19 @@
+# LabForge participant terminal guard (Terminalstandard v1).
+#
+# Canonical source: skills/labforge-runtime/labforge-guard
+# Installed as:      /usr/local/lib/labforge/labforge-guard
+# Sourced by:        /etc/profile.d/labforge-participant.sh, /etc/bash.bashrc,
+#                    /root/.bashrc, /root/.bash_profile
+#
+# Every interactive root shell that starts after the scenario preparation
+# hands the terminal to the participant session keeper. This covers terminal
+# restarts, reconnects and new tabs opened by the platform. Non-interactive
+# root processes (setup, background, verify, sudo <command>) never match.
+# Administrative shells stay root: anything started through sudo (SUDO_USER)
+# or with LABFORGE_ADMIN set.
+if (( EUID == 0 )) && [[ $- == *i* &&
+  -z ${LABFORGE_ADMIN:-} && -z ${SUDO_USER:-} &&
+  -r /etc/labforge/participant.conf && -x /usr/local/lib/labforge/labforge-session ]]; then
+  /usr/local/lib/labforge/labforge-session
+  exit $?
+fi

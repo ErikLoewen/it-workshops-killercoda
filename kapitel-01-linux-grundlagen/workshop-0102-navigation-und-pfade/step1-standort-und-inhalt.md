@@ -1,5 +1,7 @@
 # Wo bin ich? Standort und Umgebung
 
+> **Fortschritt:** Abschnitt 1 von 6 · `██░░░░░░░░` · 17 %
+
 Im Nebel hilft zuerst ein sicherer Standort. Ein Terminalbefehl wirkt immer
 in einem aktuellen Verzeichnis.
 

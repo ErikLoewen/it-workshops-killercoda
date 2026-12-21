@@ -72,8 +72,25 @@ ROUTES
   lab_as_user ping -n -c 1 -W 2 10.26.2.99 >/dev/null 2>&1 || result=$?
   [[ "$result" == 1 ]] || return 1
 }
+
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/labforge-0202-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/labforge-0202-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] || fail 'Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden.'
 enter_lab() {
-  exec ip netns exec "$station" runuser -u "$lab_user" -- env HOME="$lab_home" LABFORGE_NOTICE="$1" /bin/bash --rcfile "$lab_home/.labforge-bashrc" -i
+  # Terminalstandard v1: Guard und Session-Keeper installieren; der
+  # Foreground startet daraus die Teilnehmer-Shell.
+  bash "${labforge_dir}/labforge-install" \
+    --user "$lab_user" --home "$lab_home" --rcfile "$lab_home/.labforge-bashrc" \
+    --netns "$station" \
+    --notice "$1"
+  exit 0
 }
 if [[ -f "$state/ready" ]]; then
   [[ $(<"$state/ready") == '0202-v1.0-rc3' ]] || fail 'Andere Setup-Version vorhanden. Starte eine frische Sitzung.'

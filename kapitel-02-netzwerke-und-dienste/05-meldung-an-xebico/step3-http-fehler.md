@@ -1,5 +1,7 @@
 # Wenn die Gegenstelle nicht antwortet
 
+> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+
 Die Statusmeldung ist angekommen. Allerdings muss nicht jede Anfrage an dieselbe Gegenstelle erfolgreich sein. Wir prüfen, was passiert, wenn sich jeweils ein Teil der Anfrage ändert.
 
 ## 1. Falscher TCP-Port

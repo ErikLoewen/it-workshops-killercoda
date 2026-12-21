@@ -15,6 +15,20 @@ description: Standardisiert Flaggen, Flag-Abgaben, Hintergrund-Watcher, asynchro
 4. Bash-Syntax, JSON, Dateireferenzen und den positiven sowie negativen
    Flag-Ablauf prüfen.
 
+## Laufzeitstandard
+
+Für Kapitel 01 und 02 gilt der neue Laufzeitstandard in
+`skills/labforge-runtime/README.md`.
+Watcher senden keine Signale an Teilnehmer-Shells. Hinweise beginnen und enden
+mit Zeilenumbrüchen. Bei Bedarf erscheint der Prompt nach Enter erneut.
+
+Für die Flag-Abgabe gilt:
+Der vollständige erwartete Inhalt zwischen den geschweiften Klammern muss
+literal und unter Beachtung der Groß- und Kleinschreibung in den mit Leerzeichen
+verbundenen Argumenten vorkommen. Reveal-Voraussetzungen und Marker bleiben
+unverändert. Die Bibliothek `flag-submit.lib` übernimmt Vergleich und atomare
+Markerablage. Bash muss die Eingabe zuvor erfolgreich geparst haben.
+
 ## Watcher und Terminalausgabe
 
 - Statusdateien atomar über eine temporäre Datei und `mv` schreiben.
@@ -22,14 +36,10 @@ description: Standardisiert Flaggen, Flag-Abgaben, Hintergrund-Watcher, asynchro
 - PID und TTY der interaktiven Bash gemeinsam bestimmen.
 - Vor der Meldung `\r\n` ausgeben.
 - Vor der Ausgabe mindestens zweimal prüfen, dass Bash schläft und selbst die
-  Vordergrund-Prozessgruppe des TTY ist. So wird kein laufender
-  Vordergrundbefehl unterbrochen.
-- Danach `SIGINT` direkt an die wartende Bash senden. Ein extern gesendetes
-  Signal beendet bei der geprüften Vordergrundlage keinen Lernendenbefehl und
-  lässt Bash zuverlässig einen vollständigen neuen Prompt ausgeben.
-- In der vom Setup erzeugten interaktiven `.bashrc`
-  `bind 'set echo-control-characters off'` setzen. Dadurch zeigt das für die
-  Neuzeichnung verwendete Signal kein verwirrendes `^C`.
+  Vordergrund-Prozessgruppe des TTY ist. Ohne Signale bleibt ein laufender
+  Vordergrundbefehl auch bei einem Rennen zwischen Prüfung und Ausgabe unberührt.
+- Niemals Signale zur Prompt-Neuzeichnung senden. Nach der Meldung darauf
+  hinweisen, dass Enter den Prompt erneut anzeigt.
 - Fehlt ein beschreibbares Teilnehmer-TTY, ohne Fehler weiterarbeiten und die
   Benachrichtigung bei Bedarf als Statusdatei für einen späteren Abruf erhalten.
 - Niemals Tastatureingaben injizieren oder einen `PS1` nachbauen.
@@ -69,16 +79,16 @@ if [[ "${shell_is_waiting}" == "true" &&
     printf '\r\n'
     cat "${notification}"
   } >"/dev/${participant_tty}"
-  [[ "${participant_pid}" =~ ^[0-9]+$ ]] &&
-    kill -INT "${participant_pid}" 2>/dev/null || true
+  printf '\r\n[ Drücke Enter, um den Prompt neu anzuzeigen. ]\r\n' >"/dev/${participant_tty}"
 fi
 ```
 
 ## Flag-Abgabe und CHECK
 
 - Die Flag erst durch die vorgesehene Lernhandlung sichtbar machen.
-- `flag-einreichen` erhält genau eine Flagge, vergleicht sie exakt und erzeugt
-  nur bei korrektem Wert atomar einen eindeutigen Abgabemarker.
+- `flag-einreichen` akzeptiert ein oder mehrere Argumente. Der vollständige
+  erwartete Klammerinhalt muss darin zusammenhängend und literal vorkommen.
+  Nur bei korrektem Inhalt entsteht atomar ein eindeutiger Abgabemarker.
 - Der CHECK prüft ausschließlich diesen erfolgreichen Flag-Status. Er prüft
   weder Befehlsreihenfolge noch weitere Dateien, Verzeichnisse oder
   Watcher-Marker.
@@ -104,8 +114,8 @@ git diff --check
 Zusätzlich testen:
 
 - Watcher-Meldung beginnt getrennt vom vorhandenen Prompt.
-- Nach der Meldung erscheint ohne Benutzereingabe und ohne sichtbares `^C`
-  der vollständige neue Prompt.
+- Nach der Meldung erscheint der vollständige Prompt spätestens nach Enter.
+  Die Meldung selbst erzeugt weder ein künstliches Strg+C noch einen Shell-Abbruch.
 - Ein während der Erkennung laufender Vordergrundbefehl wird nicht unterbrochen.
 - Falsche Flag wird abgelehnt und erzeugt keinen gültigen Status.
 - Korrekte Flag wird angenommen; der CHECK besteht sofort und wiederholt.

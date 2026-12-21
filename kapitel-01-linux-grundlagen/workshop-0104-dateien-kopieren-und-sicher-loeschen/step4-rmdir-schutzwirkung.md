@@ -1,5 +1,7 @@
 # Die volle Kiste schützt ihren Inhalt
 
+> **Fortschritt:** Abschnitt 4 von 6 · `███████░░░` · 67 %
+
 Untersuche zuerst die volle Kiste:
 
 ```bash

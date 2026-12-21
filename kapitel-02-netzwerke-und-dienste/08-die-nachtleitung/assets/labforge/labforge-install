@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# LabForge terminal installer (Terminalstandard v1).
+#
+# Canonical source: skills/labforge-runtime/labforge-install
+# Scenario copy:    <scenario>/assets/labforge/labforge-install
+#
+# Called by setup.sh as root. Three modes:
+#   --deactivate                 remove the participant configuration
+#                                (call before a destructive re-run of the setup)
+#   --check                      verify the installed guard, keeper and
+#                                configuration; read-only, exit 0 on success
+#   --user U --home H --rcfile R [--netns N] [--notice TEXT]
+#                                install guard + keeper + shell hooks and
+#                                publish the participant configuration
+#                                atomically. Call as the LAST step of setup.sh.
+set -Eeuo pipefail
+export LC_ALL=C
+
+readonly lib_dir=/usr/local/lib/labforge
+readonly conf=/etc/labforge/participant.conf
+readonly hook='[ -r /usr/local/lib/labforge/labforge-guard ] && . /usr/local/lib/labforge/labforge-guard'
+readonly -a hook_files=(/etc/profile.d/labforge-participant.sh /etc/bash.bashrc /root/.bashrc /root/.bash_profile)
+
+fail() { printf 'Terminal-Standard: %s\n' "$1" >&2; exit 1; }
+
+(( EUID == 0 )) || fail 'Die Installation benoetigt root.'
+asset_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+publish_conf() {
+  local tmp
+  install -d -m 0755 -o root -g root /etc/labforge
+  tmp="$(mktemp /etc/labforge/.participant.conf.XXXXXX)"
+  {
+    printf 'LABFORGE_USER=%q\n' "${opt_user}"
+    printf 'LABFORGE_HOME=%q\n' "${opt_home}"
+    printf 'LABFORGE_RCFILE=%q\n' "${opt_rcfile}"
+    [[ -n "${opt_netns}" ]] && printf 'LABFORGE_NETNS=%q\n' "${opt_netns}"
+    [[ -n "${opt_notice}" ]] && printf 'LABFORGE_NOTICE=%q\n' "${opt_notice}"
+    true
+  } >"${tmp}"
+  chown root:root "${tmp}"
+  chmod 0644 "${tmp}"
+  mv -f -- "${tmp}" "${conf}"
+}
+
+install_hooks() {
+  local file
+  for file in "${hook_files[@]}"; do
+    if [[ -e "${file}" && ! -f "${file}" ]]; then fail "Shell-Startdatei ist keine regulaere Datei: ${file}"; fi
+    if ! grep -Fqx -- "${hook}" "${file}" 2>/dev/null; then
+      printf '%s\n' "${hook}" >>"${file}"
+    fi
+    [[ "${file}" == /etc/* ]] && chown root:root "${file}"
+    [[ "$(stat -c '%a' "${file}")" =~ ^0?644$ ]] || chmod 0644 "${file}"
+  done
+}
+
+check_install() {
+  [[ -x "${lib_dir}/labforge-session" ]] || fail 'Der Session-Keeper fehlt.'
+  [[ -r "${lib_dir}/labforge-guard" && ! -L "${lib_dir}/labforge-guard" ]] || fail 'Der Terminal-Guard fehlt.'
+  [[ -r "${conf}" && ! -L "${conf}" ]] || fail 'Die Teilnehmer-Konfiguration fehlt.'
+  local file
+  for file in "${hook_files[@]}"; do
+    grep -Fqx -- "${hook}" "${file}" 2>/dev/null || fail "Shell-Startdatei ist nicht verankert: ${file}"
+  done
+  # shellcheck source=/dev/null
+  . "${conf}"
+  local key value
+  for key in LABFORGE_USER LABFORGE_HOME LABFORGE_RCFILE; do
+    value="${!key:-}"
+    [[ -n "${value}" ]] || fail "Konfigurationswert fehlt: ${key}"
+  done
+  [[ "$(id -u "${LABFORGE_USER}")" =~ ^[1-9][0-9]*$ ]] || fail 'Teilnehmerkonto fehlt oder ist Root.'
+  [[ -r "${LABFORGE_RCFILE}" ]] || fail 'Shell-Konfiguration des Teilnehmers fehlt.'
+  [[ -z "${LABFORGE_NETNS:-}" || -e "/run/netns/${LABFORGE_NETNS}" ]] || fail 'Uebungsnetz fehlt.'
+  cmp -s "${asset_dir}/labforge-session" "${lib_dir}/labforge-session" ||
+    fail 'Der installierte Session-Keeper weicht von der Szenariodatei ab.'
+  return 0
+}
+
+opt_user="" opt_home="" opt_rcfile="" opt_netns="" opt_notice=""
+mode=""
+while (($#)); do
+  case "$1" in
+    --deactivate) mode=deactivate; shift ;;
+    --check) mode=check; shift ;;
+    --user) opt_user="${2:-}"; shift 2 ;;
+    --home) opt_home="${2:-}"; shift 2 ;;
+    --rcfile) opt_rcfile="${2:-}"; shift 2 ;;
+    --netns) opt_netns="${2:-}"; shift 2 ;;
+    --notice) opt_notice="${2:-}"; shift 2 ;;
+    *) fail "Unbekannte Option: $1" ;;
+  esac
+done
+
+case "${mode}" in
+  deactivate)
+    rm -f -- "${conf}"
+    [[ ! -e "${conf}" ]] || fail 'Die Teilnehmer-Konfiguration konnte nicht entfernt werden.'
+    exit 0
+    ;;
+  check)
+    check_install
+    exit 0
+    ;;
+  "")
+    [[ -n "${opt_user}" && -n "${opt_home}" && -n "${opt_rcfile}" ]] || fail 'Es fehlen --user, --home oder --rcfile.'
+    for tool in runuser env install mktemp id stat; do
+      command -v "${tool}" >/dev/null 2>&1 || fail "Werkzeug fehlt: ${tool}"
+    done
+    [[ "${opt_user}" =~ ^[a-z_][a-z0-9_-]*$ ]] || fail 'Ungueltiger Teilnehmername.'
+    [[ "$(id -u "${opt_user}")" =~ ^[1-9][0-9]*$ ]] || fail 'Teilnehmerkonto fehlt oder ist Root.'
+    [[ "${opt_home}" == /home/* || "${opt_home}" == /* ]] || fail 'Ungueltiges Home-Verzeichnis.'
+    [[ -d "${opt_home}" ]] || fail 'Home-Verzeichnis fehlt.'
+    [[ -r "${opt_rcfile}" ]] || fail 'Shell-Konfiguration des Teilnehmers fehlt.'
+    [[ -z "${opt_netns}" || "${opt_netns}" =~ ^[A-Za-z0-9_.-]+$ ]] || fail 'Ungueltiger Namespace-Name.'
+    [[ -z "${opt_netns}" || -e "/run/netns/${opt_netns}" ]] || fail 'Uebungsnetz fehlt.'
+    for file in labforge-session labforge-guard; do
+      [[ -f "${asset_dir}/${file}" && ! -L "${asset_dir}/${file}" ]] || fail "Laufzeitdatei fehlt: ${file}"
+    done
+    install -d -m 0755 -o root -g root "${lib_dir}"
+    install -m 0755 -o root -g root "${asset_dir}/labforge-session" "${lib_dir}/labforge-session"
+    install -m 0644 -o root -g root "${asset_dir}/labforge-guard" "${lib_dir}/labforge-guard"
+    bash -n "${lib_dir}/labforge-session" || fail 'Der Session-Keeper hat einen Syntaxfehler.'
+    install -d -m 0755 -o root -g root /etc/profile.d
+    install_hooks
+    if [[ -f "${asset_dir}/flag-submit.lib" && ! -L "${asset_dir}/flag-submit.lib" ]]; then
+      install -m 0644 -o root -g root "${asset_dir}/flag-submit.lib" "${lib_dir}/flag-submit.lib"
+    elif [[ ! -r "${lib_dir}/flag-submit.lib" ]]; then
+      fail 'Die Flag-Bibliothek fehlt.'
+    fi
+    publish_conf
+    check_install
+    ;;
+esac

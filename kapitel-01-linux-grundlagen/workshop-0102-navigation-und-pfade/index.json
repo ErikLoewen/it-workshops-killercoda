@@ -5,7 +5,8 @@
     "intro": {
       "title": "Orientierung im Nebel",
       "text": "intro.md",
-      "foreground": "setup.sh"
+      "background": "setup.sh",
+      "foreground": "foreground.sh"
     },
     "steps": [
       {
@@ -40,6 +41,22 @@
     },
     "assets": {
       "host01": [
+        {
+          "file": "labforge/labforge-session",
+          "target": "/tmp/navigation-im-nebel-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-guard",
+          "target": "/tmp/navigation-im-nebel-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-install",
+          "target": "/tmp/navigation-im-nebel-assets/labforge"
+        },
+        {
+          "file": "labforge/flag-submit.lib",
+          "target": "/tmp/navigation-im-nebel-assets/labforge"
+        },
         {
           "file": "eintrag-bestaetigen",
           "target": "/tmp/navigation-im-nebel-assets",

@@ -1,5 +1,7 @@
 # Abschluss: den letzten Eintrag finden
 
+> **Fortschritt:** Abschnitt 6 von 6 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 Im Untergeschoss könnte eine erste Spur liegen. Wechsle mit diesem
 anklickbaren Befehl zum Ausgangsort:
 

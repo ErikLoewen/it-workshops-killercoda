@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# LabForge participant session keeper (Terminalstandard v1).
+#
+# Canonical source: skills/labforge-runtime/labforge-session
+# Scenario copy:    <scenario>/assets/labforge/labforge-session
+# Installed as:     /usr/local/lib/labforge/labforge-session
+# Started by:       <scenario>/foreground.sh (intro foreground) and
+#                   /usr/local/lib/labforge/labforge-guard
+#
+# The keeper is the only way a participant terminal is handed to the
+# workshop account. It starts the interactive participant shell and
+# restarts it if it ends (exit, Ctrl+D). Waiting for the scenario
+# preparation is done by foreground.sh; running that preparation is done
+# by setup.sh. The keeper never touches learner files.
+set -u
+
+if (( EUID != 0 )); then
+  printf 'Der Session-Keeper benötigt die Setup-Identität.\n' >&2
+  exit 1
+fi
+
+readonly conf=/etc/labforge/participant.conf
+
+# shellcheck source=/dev/null
+. "${conf}"
+: "${LABFORGE_USER:?}" "${LABFORGE_HOME:?}" "${LABFORGE_RCFILE:?}"
+readonly user="${LABFORGE_USER}" home="${LABFORGE_HOME}" rcfile="${LABFORGE_RCFILE}"
+readonly netns="${LABFORGE_NETNS:-}"
+readonly first_notice="${LABFORGE_NOTICE:-}"
+
+if ! [[ "$(id -u "${user}" 2>/dev/null)" =~ ^[1-9][0-9]*$ ]]; then
+  printf 'Das Teilnehmerkonto %s fehlt oder ist Root. Starte eine neue Sitzung.\n' "${user}" >&2
+  exit 1
+fi
+[[ -r "${rcfile}" ]] || { printf 'Die Shell-Konfiguration %s fehlt. Starte eine neue Sitzung.\n' "${rcfile}" >&2; exit 1; }
+if [[ -n "${netns}" && ! -e "/run/netns/${netns}" ]]; then
+  printf 'Das Übungsnetz %s fehlt. Starte eine neue Sitzung.\n' "${netns}" >&2
+  exit 1
+fi
+
+# Ctrl+C and Ctrl+Z belong to the participant shell, never to the keeper.
+trap ':' INT
+trap ':' TSTP
+
+# A login shell starts in the account's home; the rcfile may still change it.
+cd -- "${home}" || {
+  printf 'Das Home-Verzeichnis %s fehlt. Starte eine neue Sitzung.\n' "${home}" >&2
+  exit 1
+}
+
+launch_shell() {
+  local notice="$1"
+  local -a cmd=()
+  if [[ -n "${netns}" ]]; then
+    cmd=(ip netns exec "${netns}")
+  fi
+  cmd+=(
+    runuser -u "${user}" --
+    env -i HOME="${home}" PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+    TERM="${TERM:-xterm}" LABFORGE_NOTICE="${notice}"
+    /bin/bash --rcfile "${rcfile}" -i
+  )
+  "${cmd[@]}"
+}
+
+quick_exits=0
+notice="${first_notice}"
+while :; do
+  started=${SECONDS}
+  launch_shell "${notice}"
+  rc=$?
+  # A shell that ends immediately signals a broken environment. Stop instead
+  # of spinning; the guard then reports the error instead of looping.
+  if (( SECONDS - started < 2 )); then quick_exits=$((quick_exits + 1)); else quick_exits=0; fi
+  if (( quick_exits >= 5 )); then
+    printf '[Die Teilnehmer-Shell als %s konnte nicht gestartet werden (Status %s). Starte eine neue Sitzung.]\n' "${user}" "${rc}" >&2
+    exit 1
+  fi
+  notice="Shell neu gestartet - du arbeitest weiterhin als ${user}. Deine Dateien sind erhalten."
+done

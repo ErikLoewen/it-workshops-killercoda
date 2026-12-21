@@ -2,6 +2,26 @@
   "title": "02.06 – Der Name im Register",
   "description": "Die Gegenstelle antwortet per IP-Adresse, aber nicht unter ihrem Namen. Vergleiche DNS und Systemauflösung, korrigiere lokale Namenszuordnungen und prüfe den HTTP-Zugriff erneut.",
   "details": {
+    "assets": {
+      "host01": [
+        {
+          "file": "labforge/labforge-session",
+          "target": "/tmp/labforge-0206-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-guard",
+          "target": "/tmp/labforge-0206-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-install",
+          "target": "/tmp/labforge-0206-assets/labforge"
+        },
+        {
+          "file": "labforge/flag-submit.lib",
+          "target": "/tmp/labforge-0206-assets/labforge"
+        }
+      ]
+    },
     "intro": {
       "text": "intro.md",
       "background": "setup.sh",

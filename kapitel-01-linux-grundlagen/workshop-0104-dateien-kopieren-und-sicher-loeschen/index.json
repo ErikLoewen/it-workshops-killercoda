@@ -5,8 +5,8 @@
     "intro": {
       "title": "Ein Knacken im Kartenraum",
       "text": "intro.md",
-      "foreground": "setup.sh",
-      "background": "reveal-wall-note.sh"
+      "background": "setup.sh",
+      "foreground": "foreground.sh"
     },
     "steps": [
       { "title": "Die Kopie bleibt", "text": "step1-kopieren-und-verschieben.md" },
@@ -22,6 +22,26 @@
     },
     "assets": {
       "host01": [
+        {
+          "file": "labforge/reveal-wall-note.sh",
+          "target": "/tmp/workshop-0104-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-session",
+          "target": "/tmp/workshop-0104-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-guard",
+          "target": "/tmp/workshop-0104-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-install",
+          "target": "/tmp/workshop-0104-assets/labforge"
+        },
+        {
+          "file": "labforge/flag-submit.lib",
+          "target": "/tmp/workshop-0104-assets/labforge"
+        },
         {
           "file": "flag-einreichen",
           "target": "/tmp/workshop-0104-assets",

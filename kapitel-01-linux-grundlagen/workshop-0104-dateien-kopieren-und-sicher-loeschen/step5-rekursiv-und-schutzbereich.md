@@ -1,5 +1,7 @@
 # Die eingestürzte Ecke beurteilen
 
+> **Fortschritt:** Abschnitt 5 von 6 · `████████░░` · 83 %
+
 `rm -r VERZEICHNIS` entfernt rekursiv den genannten Ordner, alle enthaltenen
 Dateien und alle Unterverzeichnisse. Deshalb muss der vollständige Zielbaum
 vorher bekannt sein. Das einzige freigegebene rekursive Ziel ist:

@@ -1,5 +1,8 @@
 # Das offene Fenster
 
+> **Fortschritt:** 0 von 5 Abschnitten · `░░░░░░░░░░` · 0 %
+> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+
 ![Historische Telegraphenstation bei Nacht mit Blick auf den nebligen Hafen.](./assets/0204-01-offenes-fenster.webp)
 
 Der Papierstreifen liegt noch immer neben dem Empfänger.

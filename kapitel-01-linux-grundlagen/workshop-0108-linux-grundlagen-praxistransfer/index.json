@@ -2,9 +2,30 @@
   "title": "01.08 – Das fragmentierte Archiv",
   "description": "Stabilisiere den zerfallenden Leuchtturm, indem du fremde Dateifragmente entfernst, einen wiederkehrenden Prozess stoppst, einen Archivschlüssel richtig zuordnest und die echte letzte Nachricht anhand ihrer Metadaten identifizierst.",
   "details": {
+    "assets": {
+      "host01": [
+        {
+          "file": "labforge/labforge-session",
+          "target": "/tmp/workshop-0108-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-guard",
+          "target": "/tmp/workshop-0108-assets/labforge"
+        },
+        {
+          "file": "labforge/labforge-install",
+          "target": "/tmp/workshop-0108-assets/labforge"
+        },
+        {
+          "file": "labforge/flag-submit.lib",
+          "target": "/tmp/workshop-0108-assets/labforge"
+        }
+      ]
+    },
     "intro": {
       "text": "intro.md",
-      "foreground": "setup.sh"
+      "background": "setup.sh",
+      "foreground": "foreground.sh"
     },
     "steps": [
       {

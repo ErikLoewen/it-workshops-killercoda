@@ -1,5 +1,7 @@
 # Meldung an Xebico
 
+> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+
 Die Prüfmeldung ist angekommen. Nun folgt Morgans eigentlicher Übermittlungsauftrag.
 
 ![Telegraphengerät und Telegrammstreifen auf einem Schreibtisch vor dem nebligen Hafen.](./assets/0205-07-meldung-an-xebico.webp)

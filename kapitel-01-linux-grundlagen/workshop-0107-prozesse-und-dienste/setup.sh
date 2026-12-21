@@ -12,6 +12,18 @@ readonly state_dir="/var/lib/labforge/leuchtfeuer-konfiguration"
 readonly internal_dir="/usr/local/lib/labforge/workshop-0107"
 readonly nano_log="${state_dir}/nano-install.log"
 
+# Terminalstandard v1: Die Laufzeitdateien liegen im hochgeladenen Asset-Ordner.
+labforge_dir=""
+for _ in {1..60}; do
+  if [[ -f "/tmp/workshop-0107-assets/labforge/labforge-install" ]]; then
+    labforge_dir="/tmp/workshop-0107-assets/labforge"
+    break
+  fi
+  sleep 0.5
+done
+[[ -n "${labforge_dir}" ]] ||
+  fail "Die Terminal-Laufzeitdateien wurden nicht als Asset gefunden."
+
 fail() {
   printf 'Setup-Fehler: %s\n' "$1" >&2
   exit 1
@@ -354,17 +366,22 @@ cat >/usr/local/bin/flag-einreichen <<'FLAG_SUBMIT'
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-readonly expected='FLAG{die_spur_fuehrt_vom_turm_fort}'
+readonly expected_content="$(printf '%s' 'ZGllX3NwdXJfZnVlaHJ0X3ZvbV90dXJtX2ZvcnQ=' | base64 -d)"
+readonly expected="FLAG{${expected_content}}"
+readonly lib='/usr/local/lib/labforge/flag-submit.lib'
 readonly work_dir='/home/waerter/leuchtturm/lichtsteuerung'
 readonly state_dir='/var/lib/labforge/leuchtfeuer-konfiguration'
 readonly session_file="${state_dir}/session-id"
 readonly flag_file="${work_dir}/status/abschlussflagge"
 readonly submitted="${work_dir}/status/flag-submitted.marker"
 
-(( $# == 1 )) || {
-  printf '%s\n' "Aufruf: flag-einreichen 'GEFUNDENE_FLAG'" >&2
-  exit 2
+[[ -r "$lib" && ! -L "$lib" ]] || {
+  printf '%s\n' 'Die Flag-Abgabe ist nicht vorbereitet. Starte eine neue Sitzung.' >&2
+  exit 1
 }
+# shellcheck source=/dev/null
+. "$lib"
+
 [[ -f "$session_file" && ! -L "$session_file" ]] || {
   printf '%s\n' 'Die aktuelle Workshop-Sitzung ist nicht vorbereitet.' >&2
   exit 1
@@ -374,17 +391,10 @@ readonly submitted="${work_dir}/status/flag-submitted.marker"
     printf '%s\n' 'Die Abschlussflagge wurde in dieser Sitzung noch nicht freigelegt.' >&2
     exit 1
   }
-[[ "$1" == "$expected" ]] || {
-  printf '%s\n' 'Diese Flag ist nicht korrekt.' >&2
-  exit 1
-}
-
 session_id="$(<"$session_file")"
-tmp="$(mktemp "${submitted}.tmp.XXXXXX")"
-printf 'session_id=%s\nresult=workshop-0107-flag-submitted\n' "$session_id" >"$tmp"
-chmod 0644 "$tmp"
-mv -f -- "$tmp" "$submitted"
-printf '%s\n' 'Flag angenommen. Du kannst jetzt den CHECK ausführen.'
+labforge_submit_flag "$expected_content" "$submitted" \
+  "session_id=${session_id}"$'\n'"result=workshop-0107-flag-submitted" \
+  'Lies status/abschlussflagge noch einmal genau mit cat.' 0644 "$@"
 FLAG_SUBMIT
 chmod 0755 /usr/local/bin/flag-einreichen
 chown root:root /usr/local/bin/flag-einreichen
@@ -413,18 +423,20 @@ chmod 0755 \
 cat /proc/sys/kernel/random/uuid >"$state_dir/session-id"
 chmod 0644 "$state_dir/session-id"
 
-cat >"$lab_home/.bash_profile" <<PROFILE
+cat >"$lab_home/.labforge-bashrc" <<PROFILE
 if [[ -f "\${HOME}/.bashrc" ]]; then source "\${HOME}/.bashrc"; fi
 cd "$work_dir"
 clear 2>/dev/null || printf '\\033[2J\\033[H'
+if [[ -n "\${LABFORGE_NOTICE:-}" ]]; then printf '%s\n' "\${LABFORGE_NOTICE}"; fi
+true
 PROFILE
 cat >"$lab_home/.bashrc" <<'BASHRC'
 PS1='\u@\h:\w\$ '
 eval "$(dircolors -b)"
 alias ls='ls --color=auto'
 BASHRC
-chown "$lab_user:$lab_user" "$lab_home/.bash_profile" "$lab_home/.bashrc"
-chmod 0644 "$lab_home/.bash_profile" "$lab_home/.bashrc"
+chown "$lab_user:$lab_user" "$lab_home/.labforge-bashrc" "$lab_home/.bashrc"
+chmod 0644 "$lab_home/.labforge-bashrc" "$lab_home/.bashrc"
 
 [[ "$(id -un "$lab_user")" == "$lab_user" ]] || fail "Der Benutzer waerter fehlt."
 [[ "$(getent passwd "$lab_user" | cut -d: -f6)" == "$lab_home" ]] ||
@@ -439,5 +451,5 @@ chmod 0644 "$lab_home/.bash_profile" "$lab_home/.bashrc"
 [[ "$(stat -c '%U:%G:%a' /usr/local/bin/flag-einreichen)" == "root:root:755" ]] ||
   fail "Das Werkzeug flag-einreichen besitzt falsche Rechte."
 
-clear 2>/dev/null || printf '\033[2J\033[H'
-exec su - "$lab_user"
+bash "${labforge_dir}/labforge-install" \
+  --user "$lab_user" --home "$lab_home" --rcfile "$lab_home/.labforge-bashrc"

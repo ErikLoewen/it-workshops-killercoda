@@ -1,5 +1,7 @@
 # Eine Adresse, zwei Namen
 
+> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+
 Arbeite nur im vorgesehenen Terminal der Nachtstation als `telegrafist`.
 Die Hosts-Datei ist ausschließlich für dieses Lab eingebunden. Ändere
 keine anderen System- oder Netzwerkeinstellungen. Wenn du den

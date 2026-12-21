@@ -1,5 +1,8 @@
 # 01.07 – Falsches Signal: Die Konfiguration des Leuchtfeuers reparieren
 
+> **Fortschritt:** 0 von 8 Abschnitten · `░░░░░░░░░░` · 0 %
+> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+
 ![Im dunklen Leuchtturm greift eine Hand nach einer Laterne, während draußen der Sturm über das Meer zieht.](./assets/0107-einstieg-falsches-signal.png)
 
 Der Sturm hat nicht nachgelassen. Über dem Meer verschwindet das Schiff

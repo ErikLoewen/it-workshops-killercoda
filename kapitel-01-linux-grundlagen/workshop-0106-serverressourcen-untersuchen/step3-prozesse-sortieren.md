@@ -1,5 +1,7 @@
 # Wer verbraucht die Rechenleistung?
 
+> **Fortschritt:** Abschnitt 3 von 7 · `████░░░░░░` · 43 %
+
 `top` eignet sich zum Beobachten. Für eine ruhige Momentaufnahme verwenden wir
 `ps`.
 

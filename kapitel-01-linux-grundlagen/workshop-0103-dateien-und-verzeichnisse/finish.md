@@ -1,5 +1,7 @@
 # Die erste Spur ist sichtbar
 
+> **Navigation:** 6 von 6 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+
 Du hast den letzten Eintrag aus dem Archiv in den Kartenraum verschoben,
 dabei umbenannt, erneut gelesen und die gefundene Flag eingereicht.
 

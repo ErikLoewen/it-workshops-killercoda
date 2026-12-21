@@ -2,7 +2,15 @@
   "title": "02.01 – Das Rufzeichen der Nachtstation",
   "description": "Übernimm die Nachtstation und überprüfe ihre widersprüchliche Schichtübergabe. Unterscheide Benutzername und Hostname, ordne Schnittstellen ihre IPv4-Adressen zu und berichtige das Stationsregister.",
   "details": {
-    "intro": {"text": "intro.md", "foreground": "setup.sh"},
+    "assets": {
+      "host01": [
+        {"file": "labforge/labforge-session", "target": "/tmp/labforge-0201-assets/labforge"},
+        {"file": "labforge/labforge-guard", "target": "/tmp/labforge-0201-assets/labforge"},
+        {"file": "labforge/labforge-install", "target": "/tmp/labforge-0201-assets/labforge"},
+        {"file": "labforge/flag-submit.lib", "target": "/tmp/labforge-0201-assets/labforge"}
+      ]
+    },
+    "intro": {"text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh"},
     "steps": [
       {"title": "Wer hat hier eigentlich Dienst?", "text": "step1-orientierung.md"},
       {"title": "Das Rufzeichen der Station", "text": "step2-hostname.md"},
