@@ -1,6 +1,7 @@
-# Die Nachtleitung
+Schritt 4/4  
+████████████████████
 
-> **Fortschritt:** Abschnitt 4 von 4 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Die Nachtleitung
 
 Die Anzeige am Prüfdienst steht wieder auf bereit. Die Nachtzentrale empfängt weiterhin keine vollständige Nachricht.
 

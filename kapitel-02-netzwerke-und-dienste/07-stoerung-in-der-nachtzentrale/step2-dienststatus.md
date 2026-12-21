@@ -1,6 +1,7 @@
-# Was meldet der Prüfdienst?
+Schritt 2/5  
+████████░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+# Was meldet der Prüfdienst?
 
 Neben dem Hauptgerät steht ein kleiner Prüfdienst. Auch er reagiert nicht. An ihm kannst du den Wartungsablauf nachvollziehen, bevor du an der Nachtzentrale arbeitest.
 

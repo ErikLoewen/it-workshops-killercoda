@@ -1,7 +1,7 @@
-# Der Weg über die Dächer
+Schritt 0/5  
+░░░░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** 0 von 5 Abschnitten · `░░░░░░░░░░` · 0 %
-> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+# Der Weg über die Dächer
 
 ![Blick über regennasse Dächer und Telegraphenleitungen zum nebelverhangenen Hafen.](./assets/0202-01-der-weg-ueber-die-daecher.webp)
 

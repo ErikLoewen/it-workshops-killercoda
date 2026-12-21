@@ -1,7 +1,7 @@
-# Gesperrtes Signal
+Schritt 0/7  
+░░░░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** 0 von 7 Abschnitten · `░░░░░░░░░░` · 0 %
-> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+# Gesperrtes Signal
 
 ![Im dunklen Flur des Leuchtturms steht neben der verriegelten Eingangstür eine alte Schalttafel mit drei Namensschildern.](./assets/0105-einstieg-schalttafel.png)
 

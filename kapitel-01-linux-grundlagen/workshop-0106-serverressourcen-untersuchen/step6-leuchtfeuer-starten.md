@@ -1,6 +1,7 @@
-# Das Leuchtfeuer wieder starten
+Schritt 6/7  
+█████████████████░░░
 
-> **Fortschritt:** Abschnitt 6 von 7 · `█████████░` · 86 %
+# Das Leuchtfeuer wieder starten
 
 Die hohe Last ist verschwunden. Damit ist die Ursache beseitigt – das Licht
 läuft dadurch aber noch nicht automatisch.

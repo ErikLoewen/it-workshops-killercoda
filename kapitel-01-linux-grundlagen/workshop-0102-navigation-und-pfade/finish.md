@@ -1,6 +1,7 @@
-# Die erste Spur: Rückblick
+Schritt 6/6  
+████████████████████
 
-> **Navigation:** 6 von 6 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Die erste Spur: Rückblick
 
 ![Im dunklen Lagerraum liegt das gefundene Logbuch in einer geöffneten Holzkiste.](./assets/0102-abschluss-logbuch.png)
 

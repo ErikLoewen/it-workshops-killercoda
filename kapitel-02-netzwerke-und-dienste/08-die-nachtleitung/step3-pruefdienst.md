@@ -1,6 +1,7 @@
-# Die unabhängige Kontrolle
+Schritt 3/4  
+███████████████░░░░░
 
-> **Fortschritt:** Abschnitt 3 von 4 · `████████░░` · 75 %
+# Die unabhängige Kontrolle
 
 Die direkte Gegenstelle antwortet jetzt auch über beide Namen. Der lokale Prüfdienst liefert aber weiterhin keine Statusantwort.
 

@@ -1,6 +1,7 @@
-# Die volle Kiste schützt ihren Inhalt
+Schritt 4/6  
+█████████████░░░░░░░
 
-> **Fortschritt:** Abschnitt 4 von 6 · `███████░░░` · 67 %
+# Die volle Kiste schützt ihren Inhalt
 
 Untersuche zuerst die volle Kiste:
 

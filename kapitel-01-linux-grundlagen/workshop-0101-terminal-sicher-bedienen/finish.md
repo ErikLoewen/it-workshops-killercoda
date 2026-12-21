@@ -1,6 +1,7 @@
-# Sicher im Hafen
+Schritt 7/7  
+████████████████████
 
-> **Navigation:** 7 von 7 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Sicher im Hafen
 
 ![Das Terminal im Leuchtturm ist bereit, während draußen weiter der Sturm über dem Meer liegt.](./assets/0101-abschluss-terminal.png)
 

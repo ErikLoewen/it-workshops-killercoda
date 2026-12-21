@@ -1,6 +1,7 @@
-# Ein Dienst für die Nachtstation
+Schritt 2/5  
+████████░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+# Ein Dienst für die Nachtstation
 
 Der Empfänger von Leitung Zwei ist kein HTTP-Server. Er bleibt unverändert. Wir richten einen separaten Prüfdienst ein, den wir gefahrlos verändern können.
 

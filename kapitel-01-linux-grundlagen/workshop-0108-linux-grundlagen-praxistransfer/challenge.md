@@ -1,6 +1,7 @@
-# Stabilisiere den Leuchtturm
+Schritt 7/7  
+████████████████████
 
-> **Fortschritt:** Abschnitt 7 von 7 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Stabilisiere den Leuchtturm
 
 Alle bekannten Teilzustände sind vorbereitet. Führe jetzt die finale
 Stabilisierung aus:

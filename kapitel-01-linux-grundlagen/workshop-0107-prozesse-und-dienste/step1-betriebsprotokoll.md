@@ -1,6 +1,7 @@
-# Was meldet die Lichtsteuerung?
+Schritt 1/8  
+███░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 8 · `█░░░░░░░░░` · 13 %
+# Was meldet die Lichtsteuerung?
 
 Programme halten wichtige Ereignisse häufig in **Protokoll-** oder
 **Logdateien** fest. Darin können Starts, geladene Einstellungen, Warnungen

@@ -1,7 +1,7 @@
-# Der Name im Register
+Schritt 0/5  
+░░░░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** 0 von 5 Abschnitten · `░░░░░░░░░░` · 0 %
-> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+# Der Name im Register
 
 ![Nächtliche Telegraphenstation mit offenem Register und Blick auf den regnerischen Hafen.](./assets/0206-01-nachtstation-register.webp)
 

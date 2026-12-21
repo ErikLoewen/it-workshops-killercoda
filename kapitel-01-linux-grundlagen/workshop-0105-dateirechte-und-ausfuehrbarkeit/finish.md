@@ -1,6 +1,7 @@
-# Die Schalttafel gibt den Weg frei
+Schritt 7/7  
+████████████████████
 
-> **Navigation:** 7 von 7 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Die Schalttafel gibt den Weg frei
 
 Die alte Schalttafel hat eine weitere Spur freigegeben. Hinter dem System
 stehen verschiedene Benutzer, Besitzer und Zugriffsgrenzen – und die

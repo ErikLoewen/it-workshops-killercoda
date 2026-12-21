@@ -1,6 +1,7 @@
-# Wer lauscht auf Leitung Zwei?
+Schritt 5/5  
+████████████████████
 
-> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Wer lauscht auf Leitung Zwei?
 
 ![Aufgeschlagenes historisches Dienstregister neben einem Telegraphenapparat.](./assets/0203-06-dienstregister.webp)
 

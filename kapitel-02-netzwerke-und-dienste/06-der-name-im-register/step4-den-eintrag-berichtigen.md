@@ -1,6 +1,7 @@
-# Den Eintrag berichtigen
+Schritt 4/5  
+████████████████░░░░
 
-> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+# Den Eintrag berichtigen
 
 Jetzt prüfen wir den Statusnamen aus dem Übertragungsvermerk. Der DNS-Server kennt ihn bereits.
 

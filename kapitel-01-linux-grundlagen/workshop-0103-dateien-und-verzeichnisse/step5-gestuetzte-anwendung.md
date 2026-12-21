@@ -1,6 +1,7 @@
-# Quelle, Ziel und sichere Namen
+Schritt 5/6  
+█████████████████░░░
 
-> **Fortschritt:** Abschnitt 5 von 6 · `████████░░` · 83 %
+# Quelle, Ziel und sichere Namen
 
 Für die gefundene Spur gelten zwei feste Pfade:
 

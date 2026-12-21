@@ -1,6 +1,7 @@
-# Abschlussmission: die letzte Nachricht
+Schritt 7/7  
+████████████████████
 
-> **Fortschritt:** Abschnitt 7 von 7 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Abschlussmission: die letzte Nachricht
 
 Reiche den gefundenen Flag-Inhalt mit `flag-einreichen` ein. Du kannst entweder
 die vollständige Flag oder nur den Inhalt zwischen den geschweiften Klammern

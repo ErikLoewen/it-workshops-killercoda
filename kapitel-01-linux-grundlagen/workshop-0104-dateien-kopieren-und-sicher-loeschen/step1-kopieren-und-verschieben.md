@@ -1,6 +1,7 @@
-# Die Kopie bleibt
+Schritt 1/6  
+███░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 6 · `██░░░░░░░░` · 17 %
+# Die Kopie bleibt
 
 Du arbeitest als `waerter` am Rechner `leuchtturm` und startest hier:
 

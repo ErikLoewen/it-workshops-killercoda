@@ -1,6 +1,7 @@
-# Wo gehört der Schlüssel hin?
+Schritt 4/7  
+███████████░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 4 von 7 · `██████░░░░` · 57 %
+# Wo gehört der Schlüssel hin?
 
 Nachdem der erzeugende Vorgang beendet und seine Datei entfernt wurde, prüfst
 du den Gesamtzustand erneut:

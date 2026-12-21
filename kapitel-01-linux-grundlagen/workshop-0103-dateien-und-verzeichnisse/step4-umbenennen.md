@@ -1,6 +1,7 @@
-# Mit `mv` Namen und Orte ändern
+Schritt 4/6  
+█████████████░░░░░░░
 
-> **Fortschritt:** Abschnitt 4 von 6 · `███████░░░` · 67 %
+# Mit `mv` Namen und Orte ändern
 
 `mv` steht für **move**. Das Grundmuster lautet:
 

@@ -1,6 +1,7 @@
-# Rechte an der Schalttafel lesen
+Schritt 1/7  
+███░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 7 · `█░░░░░░░░░` · 14 %
+# Rechte an der Schalttafel lesen
 
 Du startest als `waerter` direkt an der Schalttafel:
 

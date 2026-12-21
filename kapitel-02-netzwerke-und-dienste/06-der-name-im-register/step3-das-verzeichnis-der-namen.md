@@ -1,6 +1,7 @@
-# Das Verzeichnis der Namen
+Schritt 3/5  
+████████████░░░░░░░░
 
-> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+# Das Verzeichnis der Namen
 
 DNS steht für Domain Name System. Es ist ein System, in dem Namensinformationen über DNS-Server bereitgestellt werden.
 

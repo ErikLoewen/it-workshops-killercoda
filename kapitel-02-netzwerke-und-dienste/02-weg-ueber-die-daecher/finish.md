@@ -1,6 +1,7 @@
-# Leitung geprüft
+Schritt 5/5  
+████████████████████
 
-> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Leitung geprüft
 
 Die Netzwerkuntersuchung ist abgeschlossen. Du hast gelernt, wie Linux zwischen direkt erreichbaren Zielen und Zielen in anderen Netzwerken unterscheidet. Außerdem hast du den gewählten Weg und die tatsächlichen Antworten getrennt untersucht.
 

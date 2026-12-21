@@ -1,6 +1,7 @@
-# Wie bedienst du Nano?
+Schritt 4/8  
+██████████░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 4 von 8 · `█████░░░░░` · 50 %
+# Wie bedienst du Nano?
 
 Nano ist ein Texteditor, der direkt im Terminal läuft. Im Gegensatz zu `cat`
 zeigt Nano eine Datei nicht nur an – du kannst ihren Inhalt bearbeiten.

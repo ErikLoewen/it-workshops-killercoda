@@ -1,6 +1,7 @@
-# Die eingestürzte Ecke beurteilen
+Schritt 5/6  
+█████████████████░░░
 
-> **Fortschritt:** Abschnitt 5 von 6 · `████████░░` · 83 %
+# Die eingestürzte Ecke beurteilen
 
 `rm -r VERZEICHNIS` entfernt rekursiv den genannten Ordner, alle enthaltenen
 Dateien und alle Unterverzeichnisse. Deshalb muss der vollständige Zielbaum

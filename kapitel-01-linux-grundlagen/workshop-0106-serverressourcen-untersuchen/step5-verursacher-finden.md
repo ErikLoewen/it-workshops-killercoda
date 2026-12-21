@@ -1,6 +1,7 @@
-# Was frisst die Ressourcen?
+Schritt 5/7  
+██████████████░░░░░░
 
-> **Fortschritt:** Abschnitt 5 von 7 · `███████░░░` · 71 %
+# Was frisst die Ressourcen?
 
 Das Schiff ist inzwischen näher gekommen. Der Sturm verdeckt immer wieder
 seine Positionslichter.

@@ -1,6 +1,7 @@
-# Der letzte Eintrag
+Schritt 1/6  
+███░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 6 · `██░░░░░░░░` · 17 %
+# Der letzte Eintrag
 
 Du arbeitest als `waerter` am Rechner `leuchtturm` und startest direkt im
 Archiv:

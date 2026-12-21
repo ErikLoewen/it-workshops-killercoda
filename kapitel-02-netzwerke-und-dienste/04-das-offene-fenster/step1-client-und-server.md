@@ -1,6 +1,7 @@
-# Wer fragt, wer antwortet?
+Schritt 1/5  
+████░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+# Wer fragt, wer antwortet?
 
 Das Hafenrelais soll den neuen Prüfdienst später erreichen können. Zunächst kontrollierst du, ob das bekannte Netzwerk noch funktioniert.
 

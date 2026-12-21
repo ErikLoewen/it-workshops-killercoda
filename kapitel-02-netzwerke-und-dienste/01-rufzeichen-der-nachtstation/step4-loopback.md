@@ -1,6 +1,7 @@
-# Eine Nachricht an sich selbst
+Schritt 4/5  
+████████████████░░░░
 
-> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+# Eine Nachricht an sich selbst
 
 Da war noch eine Sache.
 

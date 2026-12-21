@@ -1,6 +1,7 @@
-# Ist die Leitung wirklich unterbrochen?
+Schritt 1/4  
+█████░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 4 · `███░░░░░░░` · 25 %
+# Ist die Leitung wirklich unterbrochen?
 
 Alle Unterlagen und die isolierte Umgebung sind vorbereitet; frühere
 Sitzungen werden nicht benötigt. Beginne erst, wenn das Terminal

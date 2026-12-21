@@ -1,6 +1,7 @@
-# Das Licht brennt wieder
+Schritt 7/7  
+████████████████████
 
-> **Navigation:** 7 von 7 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Das Licht brennt wieder
 
 Ein tiefes mechanisches Klicken zieht durch den Turm.
 

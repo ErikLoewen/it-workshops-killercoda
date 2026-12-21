@@ -1,6 +1,7 @@
-# Was steht dem System zur Verfügung?
+Schritt 1/7  
+███░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 7 · `█░░░░░░░░░` · 14 %
+# Was steht dem System zur Verfügung?
 
 Bevor du nach einem Fehler suchst, brauchst du ein grobes Bild des Systems.
 Drei Ressourcen spielen dabei eine zentrale Rolle:

@@ -1,6 +1,7 @@
-# Der Wärter
+Schritt 7/7  
+████████████████████
 
-> **Navigation:** 7 von 7 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Der Wärter
 
 Die schwarzen und weißen Schlieren ziehen sich zurück. Die unmöglichen Farben
 verlieren ihre Form und verschwinden aus den Wänden. Entfernungen stimmen

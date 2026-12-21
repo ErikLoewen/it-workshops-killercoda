@@ -1,6 +1,7 @@
-# Warum startet die Datei nicht?
+Schritt 2/7  
+██████░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 7 · `███░░░░░░░` · 29 %
+# Warum startet die Datei nicht?
 
 Eine Datei kann vorhanden und lesbar sein, ohne direkt ausführbar zu sein.
 Der relative Aufruf `./dateiname` bedeutet: Starte die Datei dieses Namens aus

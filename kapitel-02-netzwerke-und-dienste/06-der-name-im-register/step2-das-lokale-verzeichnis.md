@@ -1,6 +1,7 @@
-# Das lokale Verzeichnis
+Schritt 2/5  
+████████░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+# Das lokale Verzeichnis
 
 Die Nachtstation besitzt ein eigenes kleines Verzeichnis für Namenszuordnungen: die Datei `/etc/hosts`.
 

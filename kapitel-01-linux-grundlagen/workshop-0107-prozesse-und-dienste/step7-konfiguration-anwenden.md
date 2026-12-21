@@ -1,6 +1,7 @@
-# Wie übernimmt das Leuchtfeuer die neue Einstellung?
+Schritt 7/8  
+██████████████████░░
 
-> **Fortschritt:** Abschnitt 7 von 8 · `█████████░` · 88 %
+# Wie übernimmt das Leuchtfeuer die neue Einstellung?
 
 Die Datei ist gespeichert und gültig. Die Lichtsteuerung kann trotzdem noch
 mit der zuvor geladenen Einstellung arbeiten.

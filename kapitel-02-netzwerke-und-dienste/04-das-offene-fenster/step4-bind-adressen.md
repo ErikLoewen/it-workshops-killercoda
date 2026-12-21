@@ -1,6 +1,7 @@
-# Das offene Fenster
+Schritt 4/5  
+████████████████░░░░
 
-> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+# Das offene Fenster
 
 Die Ursache ist gefunden. Jetzt vergleichst du zwei weitere Möglichkeiten, einen Dienst bereitzustellen. Verändere jeweils nur die Bind-Adresse, nicht den Port, die Dateien oder das Netz.
 

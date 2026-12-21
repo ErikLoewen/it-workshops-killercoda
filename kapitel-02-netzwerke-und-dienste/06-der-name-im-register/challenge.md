@@ -1,6 +1,7 @@
-# Der Name im Register
+Schritt 5/5  
+████████████████████
 
-> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Der Name im Register
 
 Der Statusname funktioniert wieder. In den Stationsunterlagen findest du einen zweiten Namen: `xebico.example`.
 

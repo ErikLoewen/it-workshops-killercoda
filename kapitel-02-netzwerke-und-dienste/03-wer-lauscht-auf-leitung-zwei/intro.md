@@ -1,7 +1,7 @@
-# Wer lauscht auf Leitung Zwei?
+Schritt 0/5  
+░░░░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** 0 von 5 Abschnitten · `░░░░░░░░░░` · 0 %
-> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+# Wer lauscht auf Leitung Zwei?
 
 ![Historische Telegraphenstation bei Nacht mit Papierstreifen, Kontrollleuchten und Hafenblick.](./assets/0203-01-nachtstation.webp)
 

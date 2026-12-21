@@ -1,6 +1,7 @@
-# Das Loch in der Wand
+Schritt 6/6  
+████████████████████
 
-> **Navigation:** 6 von 6 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Das Loch in der Wand
 
 Der Staub legt sich langsam. Dort, wo eben noch Trümmer, morsche Bretter und
 alte Kisten lagen, ist nun ein schmales Loch in der Wand zu erkennen. Der

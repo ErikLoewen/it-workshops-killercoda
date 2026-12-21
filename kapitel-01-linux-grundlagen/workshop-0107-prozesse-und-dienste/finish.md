@@ -1,6 +1,7 @@
-# Das Signal folgt wieder seinem Kurs
+Schritt 8/8  
+████████████████████
 
-> **Navigation:** 8 von 8 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Das Signal folgt wieder seinem Kurs
 
 Der Sturm hält an. Regen treibt über die Küste, während der Lichtstrahl
 langsam über den Deich fährt.

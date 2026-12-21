@@ -1,6 +1,7 @@
-# Schritt 3: Erste Meldung vom System – `whoami` und `echo`
+Schritt 3/7  
+█████████░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 3 von 7 · `████░░░░░░` · 43 %
+# Schritt 3: Erste Meldung vom System – `whoami` und `echo`
 
 ## Der Befehl `whoami`
 

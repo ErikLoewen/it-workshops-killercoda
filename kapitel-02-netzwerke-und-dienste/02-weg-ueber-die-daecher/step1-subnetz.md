@@ -1,6 +1,7 @@
-# Die eigene Station
+Schritt 1/5  
+████░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+# Die eigene Station
 
 ## Was ist ein Netzwerk?
 

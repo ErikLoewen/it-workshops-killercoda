@@ -1,6 +1,7 @@
-# Die Empfänger der Nachtstation
+Schritt 1/5  
+████░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+# Die Empfänger der Nachtstation
 
 ## Wo kommen die Daten an?
 

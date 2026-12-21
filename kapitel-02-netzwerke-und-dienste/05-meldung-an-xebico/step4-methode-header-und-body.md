@@ -1,6 +1,7 @@
-# Das richtige Format
+Schritt 4/5  
+████████████████░░░░
 
-> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+# Das richtige Format
 
 Die Gegenstelle akzeptiert auf `/probe` ausschließlich POST. Nun möchtest du eine Prüfmeldung übermitteln, bevor du den eigentlichen Auftrag ausführst.
 

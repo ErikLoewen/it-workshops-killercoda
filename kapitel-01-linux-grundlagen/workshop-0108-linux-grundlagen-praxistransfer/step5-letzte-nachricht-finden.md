@@ -1,6 +1,7 @@
-# Welche Nachricht stammt aus der richtigen Quelle?
+Schritt 5/7  
+██████████████░░░░░░
 
-> **Fortschritt:** Abschnitt 5 von 7 · `███████░░░` · 71 %
+# Welche Nachricht stammt aus der richtigen Quelle?
 
 Der Archivschlüssel liegt jetzt im vorgesehenen Bereich. Starte die Diagnose
 erneut:

@@ -1,6 +1,7 @@
-# Weitere Spuren unter neuer Identität
+Schritt 6/7  
+█████████████████░░░
 
-> **Fortschritt:** Abschnitt 6 von 7 · `█████████░` · 86 %
+# Weitere Spuren unter neuer Identität
 
 Unter dem neuen Konto sind andere Inhalte erreichbar. Untersuche das
 Startverzeichnis, vergleiche Besitz und Rechte und lies zugängliche

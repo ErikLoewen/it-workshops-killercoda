@@ -1,6 +1,7 @@
-# Die Leitung ist wieder frei
+Schritt 5/5  
+████████████████████
 
-> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Die Leitung ist wieder frei
 
 Die Nachtzentrale arbeitet wieder. Der Zielport ist korrekt, die Gegenstelle antwortet.
 

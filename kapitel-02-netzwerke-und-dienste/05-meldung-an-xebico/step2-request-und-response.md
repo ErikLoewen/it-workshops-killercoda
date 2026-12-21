@@ -1,6 +1,7 @@
-# Eine Anfrage, eine Antwort
+Schritt 2/5  
+████████░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+# Eine Anfrage, eine Antwort
 
 Der Leitungsweg ist bekannt. Jetzt wollen wir herausfinden, ob die Gegenstelle tatsächlich über HTTP antwortet.
 

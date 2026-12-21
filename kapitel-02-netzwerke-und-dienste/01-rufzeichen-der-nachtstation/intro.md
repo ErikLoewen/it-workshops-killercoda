@@ -1,7 +1,7 @@
-# Das Rufzeichen der Nachtstation
+Schritt 0/5  
+░░░░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** 0 von 5 Abschnitten · `░░░░░░░░░░` · 0 %
-> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+# Das Rufzeichen der Nachtstation
 
 ![Aus der Sicht des Telegraphisten: Eingang der Nachtstation, Laterne und nebelverhangener Hafen.](./assets/0201-nachtstation.webp)
 

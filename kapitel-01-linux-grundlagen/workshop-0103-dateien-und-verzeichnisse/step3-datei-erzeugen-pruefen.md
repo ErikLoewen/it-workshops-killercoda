@@ -1,6 +1,7 @@
-# Eine Arbeitsnotiz schreiben
+Schritt 3/6  
+██████████░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 3 von 6 · `█████░░░░░` · 50 %
+# Eine Arbeitsnotiz schreiben
 
 `echo` kennst du bereits: Der Befehl erzeugt Textausgabe. Das Zeichen `>`
 wird von der Shell verarbeitet und leitet diese Ausgabe in eine Datei um.

@@ -7,12 +7,13 @@
 #          challenge step); intro and finish are not counted.
 # POSITION 1-based index of the step, or "intro" or "finish".
 #
-# Prints the markdown lines that are inserted directly below the first
-# level-1 heading of a step file (line 1 heading, line 2 blank, then the
-# blockquote, then a blank line).
+# Prints two lines above the heading, followed by a blank line.
+# Two trailing spaces on the first line provide a Markdown hard line break.
+# The bar has 20 characters. Intro is 0/total; finish is total/total.
 #
 #   skills/labforge-runtime/progress.sh 6 3
-#   > **Fortschritt:** Abschnitt 3 von 6 · `█████░░░░░` · 50 %
+#   Schritt 3/6
+#   ██████████░░░░░░░░░░
 #
 #   skills/labforge-runtime/progress.sh --write SCENARIO_DIR
 #   inserts or replaces the indicator in intro, every step and finish of
@@ -28,32 +29,22 @@ export LC_ALL=C
 
 bar() {
   local total="$1" position="$2" filled out="" i
-  filled=$(( (10 * position + total / 2) / total ))
-  for ((i = 0; i < 10; i++)); do
+  filled=$(( (20 * position + total / 2) / total ))
+  for ((i = 0; i < 20; i++)); do
     if ((i < filled)); then out+="█"; else out+="░"; fi
   done
-  printf '`%s`' "${out}"
+  printf '%s' "${out}"
 }
 
 render() {
   local total="$1" position="$2"
   case "${position}" in
-    intro)
-      printf '> **Fortschritt:** 0 von %s Abschnitten · %s · 0 %%\n' "${total}" "$(bar "${total}" 0)"
-      printf '> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.\n'
-      ;;
-    finish)
-      printf '> **Navigation:** %s von %s Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.\n' "${total}" "${total}"
-      ;;
-    "$total")
-      printf '> **Fortschritt:** Abschnitt %s von %s · %s · %s %% · Abschlussaufgabe: Der CHECK entscheidet\n' \
-        "${position}" "${total}" "$(bar "${total}" "${position}")" "$(( (100 * position + total / 2) / total ))"
-      ;;
-    *)
-      printf '> **Fortschritt:** Abschnitt %s von %s · %s · %s %%\n' \
-        "${position}" "${total}" "$(bar "${total}" "${position}")" "$(( (100 * position + total / 2) / total ))"
-      ;;
+    intro) position=0 ;;
+    finish) position="${total}" ;;
   esac
+  [[ "${total}" =~ ^[1-9][0-9]*$ && "${position}" =~ ^[0-9]+$ ]] &&
+    ((position <= total)) || { printf 'Ungueltige Schrittposition.\n' >&2; return 1; }
+  printf 'Schritt %s/%s  \n%s\n' "${position}" "${total}" "$(bar "${total}" "${position}")"
 }
 
 scenario_files() {
@@ -76,9 +67,16 @@ update_scenario() {
   for i in "${!files[@]}"; do
     file="${scenario}/${files[$i]}"
     [[ -f "${file}" ]] || { printf 'Datei fehlt: %s\n' "${file}"; status=1; continue; }
-    [[ "$(sed -n 1p "${file}")" == '#'* ]] || { printf 'Zeile 1 ist keine Ueberschrift: %s\n' "${file}"; status=1; continue; }
     if [[ "${write}" == write ]]; then
-      if [[ "$(sed -n 3p "${file}")" == '> **Fortschritt:**'* ||
+      if [[ "$(sed -n 1p "${file}")" == Schritt\ * ]]; then
+        [[ "$(sed -n 3p "${file}")" == '' && "$(sed -n 4p "${file}")" == '# '* ]] ||
+          { printf 'Ungueltiger Fortschrittskopf: %s\n' "${file}"; status=1; continue; }
+        {
+          printf '%s\n\n' "${expected[$i]}"
+          sed -n '4,$p' "${file}"
+        } >"${file}.progress.tmp"
+      elif [[ "$(sed -n 1p "${file}")" == '# '* && "$(sed -n 3p "${file}")" == '> **Fortschritt:**'* ||
+              "$(sed -n 1p "${file}")" == '# '* &&
             "$(sed -n 3p "${file}")" == '> **Navigation:**'* ]]; then
         # replace existing indicator block (one or two blockquote lines)
         local block_end=3
@@ -86,26 +84,28 @@ update_scenario() {
         local block_end2="${block_end}"
         [[ "$(sed -n "$((block_end2 + 1))p" "${file}")" == '' ]] && block_end2=$((block_end2 + 1))
         {
-          sed -n '1,2p' "${file}"
           printf '%s\n\n' "${expected[$i]}"
+          sed -n '1,2p' "${file}"
           sed -n "$((block_end2 + 1)),\$p" "${file}"
         } >"${file}.progress.tmp"
-        mv -f -- "${file}.progress.tmp" "${file}"
       else
-        [[ "$(sed -n 2p "${file}")" == '' ]] || { printf 'Zeile 2 ist nicht leer: %s\n' "${file}"; status=1; continue; }
+        [[ "$(sed -n 1p "${file}")" == '# '* && "$(sed -n 2p "${file}")" == '' ]] ||
+          { printf 'Ungueltiger Abschnittskopf: %s\n' "${file}"; status=1; continue; }
         {
-          sed -n '1,2p' "${file}"
           printf '%s\n\n' "${expected[$i]}"
-          sed -n '3,$p' "${file}"
+          cat "${file}"
         } >"${file}.progress.tmp"
-        mv -f -- "${file}.progress.tmp" "${file}"
       fi
+      mv -f -- "${file}.progress.tmp" "${file}"
     fi
     # verify
     local lines=() n=1
     while IFS= read -r line; do lines+=("$line"); done < <(printf '%s\n' "${expected[$i]}")
-    actual="$(sed -n "3,$((2 + ${#lines[@]}))p" "${file}")"
-    if [[ "${actual}" != "$(printf '%s\n' "${expected[$i]}")" ]]; then
+    actual="$(sed -n '1,2p' "${file}")"
+    if [[ "${actual}" != "${expected[$i]}" ||
+          "$(sed -n 3p "${file}")" != '' ||
+          "$(sed -n 4p "${file}")" != '# '* ]] ||
+       grep -qE '^> \*\*(Fortschritt|Navigation):\*\*|^> Die Anzeige zeigt deine Position' "${file}"; then
       printf 'FORTSCHRITT-ABWEICHUNG: %s\n' "${file}"
       status=1
     fi

@@ -1,6 +1,7 @@
-# Was arbeitet gerade im Turm?
+Schritt 2/7  
+██████░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 7 · `███░░░░░░░` · 29 %
+# Was arbeitet gerade im Turm?
 
 Die bisherigen Befehle zeigen, was dem System zur Verfügung steht. Sie zeigen
 aber nicht ausreichend, was gerade Rechenzeit verbraucht.

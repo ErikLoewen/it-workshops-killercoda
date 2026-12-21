@@ -1,6 +1,7 @@
-# Was verhindert die Stabilisierung?
+Schritt 1/7  
+███░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 7 · `█░░░░░░░░░` · 14 %
+# Was verhindert die Stabilisierung?
 
 Du startest als `waerter@leuchtturm` direkt im Archiv. Führe erstmals das
 zentrale Diagnosekommando aus und lies seine vollständige Ausgabe:

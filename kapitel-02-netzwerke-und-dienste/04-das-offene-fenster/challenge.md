@@ -1,6 +1,7 @@
-# Die Freigabe
+Schritt 5/5  
+████████████████████
 
-> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Die Freigabe
 
 Morgan wartet auf einen funktionierenden Prüfdienst, bevor die Nachtstation eine Meldung an Xebico sendet.
 

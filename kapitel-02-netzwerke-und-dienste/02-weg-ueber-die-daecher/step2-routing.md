@@ -1,6 +1,7 @@
-# Der Leitungsplan
+Schritt 2/5  
+████████░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+# Der Leitungsplan
 
 In der Geschichte ist ein **Relais** eine Zwischenstation, die Nachrichten weiterleitet. Das Hafenrelais ist unser Prüfziel. Das Dachrelais übernimmt im Linux-Übungsnetz eine besondere Aufgabe: Es verbindet zwei getrennte Netzwerke.
 

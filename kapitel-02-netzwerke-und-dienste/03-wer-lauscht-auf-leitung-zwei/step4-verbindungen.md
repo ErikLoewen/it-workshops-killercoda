@@ -1,6 +1,7 @@
-# Bereit oder bereits verbunden?
+Schritt 4/5  
+████████████████░░░░
 
-> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+# Bereit oder bereits verbunden?
 
 Ein Listener wartet auf eingehende TCP-Verbindungen. Ob schon eine Verbindung aufgebaut wurde, ist eine andere Frage.
 

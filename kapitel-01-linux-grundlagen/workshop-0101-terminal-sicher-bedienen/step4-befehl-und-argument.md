@@ -1,6 +1,7 @@
-# Schritt 4: Klare Anweisung – Befehl und Argument
+Schritt 4/7  
+███████████░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 4 von 7 · `██████░░░░` · 57 %
+# Schritt 4: Klare Anweisung – Befehl und Argument
 
 ## Das Ziel
 

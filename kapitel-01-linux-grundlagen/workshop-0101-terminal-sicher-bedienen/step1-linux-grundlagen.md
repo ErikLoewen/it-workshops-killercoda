@@ -1,6 +1,7 @@
-# Schritt 1: Was läuft hier eigentlich?
+Schritt 1/7  
+███░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 7 · `█░░░░░░░░░` · 14 %
+# Schritt 1: Was läuft hier eigentlich?
 
 Im Leuchtturm steht ein Server. Damit du weißt, womit du arbeitest, brauchst
 du sechs Begriffe. Du musst sie noch nicht auswendig lernen.

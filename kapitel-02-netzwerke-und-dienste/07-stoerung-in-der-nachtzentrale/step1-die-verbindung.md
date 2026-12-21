@@ -1,6 +1,7 @@
-# Ist die Leitung unterbrochen?
+Schritt 1/5  
+████░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+# Ist die Leitung unterbrochen?
 
 Du arbeitest als `telegrafist` im Verzeichnis `~/nachtstation`. Beginne erst,
 wenn das Terminal „Nachtstation bereit“ meldet. Bei einem Root-Prompt oder

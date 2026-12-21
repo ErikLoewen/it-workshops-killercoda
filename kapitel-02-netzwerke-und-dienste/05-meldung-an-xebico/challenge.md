@@ -1,6 +1,7 @@
-# Meldung an Xebico
+Schritt 5/5  
+████████████████████
 
-> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Meldung an Xebico
 
 Die Prüfmeldung ist angekommen. Nun folgt Morgans eigentlicher Übermittlungsauftrag.
 

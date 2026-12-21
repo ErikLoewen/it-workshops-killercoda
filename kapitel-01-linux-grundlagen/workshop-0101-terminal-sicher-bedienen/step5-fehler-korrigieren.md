@@ -1,6 +1,7 @@
-# Schritt 5: Kein Grund zur Panik – einen Tippfehler korrigieren
+Schritt 5/7  
+██████████████░░░░░░
 
-> **Fortschritt:** Abschnitt 5 von 7 · `███████░░░` · 71 %
+# Schritt 5: Kein Grund zur Panik – einen Tippfehler korrigieren
 
 Auch im Leuchtturm vertippt man sich. Fehlermeldungen sind normale,
 verwertbare Rückmeldungen. Sie zeigen, was die Shell mit deiner Eingabe nicht

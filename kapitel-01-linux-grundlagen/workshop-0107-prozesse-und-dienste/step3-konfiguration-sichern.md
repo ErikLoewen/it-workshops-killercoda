@@ -1,6 +1,7 @@
-# Wie kehrst du zum alten Zustand zurück?
+Schritt 3/8  
+████████░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 3 von 8 · `████░░░░░░` · 38 %
+# Wie kehrst du zum alten Zustand zurück?
 
 Eine fehlerhafte Konfigurationsänderung kann ein Programm unbrauchbar machen.
 Verändere Konfigurationsdateien deshalb nicht blind. Lies zuerst den

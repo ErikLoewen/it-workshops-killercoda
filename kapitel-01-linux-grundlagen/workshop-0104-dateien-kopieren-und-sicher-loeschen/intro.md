@@ -1,7 +1,7 @@
-# Kopieren, aufräumen, nichts versenken
+Schritt 0/6  
+░░░░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** 0 von 6 Abschnitten · `░░░░░░░░░░` · 0 %
-> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+# Kopieren, aufräumen, nichts versenken
 
 ![Im alten Kartenraum liegen nach dem Einsturz Karten, Abschriften und Kisten durcheinander. Im Licht einer Laterne ist die erste Spur noch zu erkennen.](./assets/0104-vorher-einsturz-im-kartenraum.png)
 

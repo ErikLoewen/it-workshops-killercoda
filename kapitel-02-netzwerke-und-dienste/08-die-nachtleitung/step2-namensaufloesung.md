@@ -1,6 +1,7 @@
-# Zwei Namen, eine Gegenstelle
+Schritt 2/4  
+██████████░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 4 · `█████░░░░░` · 50 %
+# Zwei Namen, eine Gegenstelle
 
 Im Stationsregister stehen zwei Namen für dieselbe HTTP-Gegenstelle. Einer davon scheint weiterhin zu funktionieren.
 

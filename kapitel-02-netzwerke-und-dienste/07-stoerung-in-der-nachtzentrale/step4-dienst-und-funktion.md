@@ -1,6 +1,7 @@
-# Der Dienst läuft. Warum kommt nichts an?
+Schritt 4/5  
+████████████████░░░░
 
-> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+# Der Dienst läuft. Warum kommt nichts an?
 
 Der Prüfdienst liefert wieder eine Antwort. Aus der Nachtzentrale kommt noch immer keine Meldung.
 

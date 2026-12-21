@@ -1,6 +1,7 @@
-# Schritt 6: Die Kontrolle behalten – `sleep` abbrechen
+Schritt 6/7  
+█████████████████░░░
 
-> **Fortschritt:** Abschnitt 6 von 7 · `█████████░` · 86 %
+# Schritt 6: Die Kontrolle behalten – `sleep` abbrechen
 
 Für einen Moment scheint der Deichserver nur noch zu warten. Du lernst jetzt
 eine wichtige Sicherheitsleine kennen: **Strg+C**.

@@ -1,6 +1,7 @@
-# Der Prozess hinter dem Port
+Schritt 3/5  
+████████████░░░░░░░░
 
-> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+# Der Prozess hinter dem Port
 
 Welches Programm betreibt den Empfänger auf Port 4101?
 

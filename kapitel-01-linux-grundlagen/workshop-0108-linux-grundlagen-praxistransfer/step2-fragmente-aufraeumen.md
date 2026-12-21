@@ -1,6 +1,7 @@
-# Was gehört nicht zur Ordnung?
+Schritt 2/7  
+██████░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 7 · `███░░░░░░░` · 29 %
+# Was gehört nicht zur Ordnung?
 
 Die erste Diagnose hat mehrere Bereiche mit dem Präfix `fragment_` gemeldet.
 Vergleiche diese Namen erneut mit `stabilisierungsplan.txt`. Nur der

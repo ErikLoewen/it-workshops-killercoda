@@ -1,6 +1,7 @@
-# Wie wird die Erinnerung klar?
+Schritt 6/7  
+█████████████████░░░
 
-> **Fortschritt:** Abschnitt 6 von 7 · `█████████░` · 86 %
+# Wie wird die Erinnerung klar?
 
 Du hast die Nachricht aus der dokumentierten Quelle identifiziert. Sie nennt
 den Pfad der Steuerungsdatei und den stabilen Zielwert:

@@ -1,7 +1,7 @@
-# Die Nachtleitung
+Schritt 0/4  
+░░░░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** 0 von 4 Abschnitten · `░░░░░░░░░░` · 0 %
-> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+# Die Nachtleitung
 
 ![Nächtlicher Schreibtisch mit Vorfallbericht und unvollständigem Telegraphenstreifen.](./assets/0208-01-letzte-schicht.webp)
 

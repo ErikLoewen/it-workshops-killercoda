@@ -1,6 +1,7 @@
-# Fremde Besitzverhältnisse
+Schritt 4/7  
+███████████░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 4 von 7 · `██████░░░░` · 57 %
+# Fremde Besitzverhältnisse
 
 Das Signal reagiert, doch an der Schalttafel liegen weitere Dateien. Nicht
 alles gehört `waerter`. Untersuche Rechte, Besitzer, Gruppe und lesbare

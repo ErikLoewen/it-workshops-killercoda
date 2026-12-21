@@ -1,6 +1,7 @@
-# Abschluss: die erste Spur sichern
+Schritt 6/6  
+████████████████████
 
-> **Fortschritt:** Abschnitt 6 von 6 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Abschluss: die erste Spur sichern
 
 Reiche den gefundenen Flag-Inhalt mit `flag-einreichen` ein. Du kannst entweder
 die vollständige Flag oder nur den Inhalt zwischen den geschweiften Klammern

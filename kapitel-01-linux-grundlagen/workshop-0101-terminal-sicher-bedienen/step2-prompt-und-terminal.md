@@ -1,6 +1,7 @@
-# Schritt 2: Das blinkende Signal – Prompt und Terminal
+Schritt 2/7  
+██████░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 7 · `███░░░░░░░` · 29 %
+# Schritt 2: Das blinkende Signal – Prompt und Terminal
 
 Der Bildschirm im Wärterraum ist nicht eingefroren. Vor der Eingabestelle
 steht der **Prompt**. Er kann etwa so aussehen:

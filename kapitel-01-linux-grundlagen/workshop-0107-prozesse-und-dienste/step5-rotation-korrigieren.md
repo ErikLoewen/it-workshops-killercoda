@@ -1,6 +1,7 @@
-# Wie änderst du genau eine Einstellung?
+Schritt 5/8  
+█████████████░░░░░░░
 
-> **Fortschritt:** Abschnitt 5 von 8 · `██████░░░░` · 63 %
+# Wie änderst du genau eine Einstellung?
 
 Die Sicherung liegt bereit. Die Wartungsanleitung hat gezeigt, welcher Wert
 einen normalen Rundlauf erzeugt.

@@ -1,6 +1,7 @@
-# Leitung Zwei
+Schritt 5/5  
+████████████████████
 
-> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Leitung Zwei
 
 Der Empfangsdienst ist tatsächlich in Betrieb. Das Dienstprotokoll entspricht dem beobachteten Netzwerkzustand.
 

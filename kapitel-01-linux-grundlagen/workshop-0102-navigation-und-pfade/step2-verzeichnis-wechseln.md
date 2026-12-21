@@ -1,6 +1,7 @@
-# Durch den Leuchtturm: Verzeichnisse wechseln
+Schritt 2/6  
+███████░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 6 · `███░░░░░░░` · 33 %
+# Durch den Leuchtturm: Verzeichnisse wechseln
 
 Du hast den Bereich `leuchtturm` mit `ls` entdeckt. Jetzt wechselst du hinein.
 

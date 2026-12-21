@@ -1,6 +1,7 @@
-# Welcher Vorgang erzeugt die Erinnerung?
+Schritt 3/7  
+█████████░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 3 von 7 · `████░░░░░░` · 43 %
+# Welcher Vorgang erzeugt die Erinnerung?
 
 Die entfernte Datei ist zurückgekehrt. Lies sie noch einmal vollständig:
 

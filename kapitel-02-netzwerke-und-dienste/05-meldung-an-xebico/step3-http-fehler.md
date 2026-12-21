@@ -1,6 +1,7 @@
-# Wenn die Gegenstelle nicht antwortet
+Schritt 3/5  
+████████████░░░░░░░░
 
-> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+# Wenn die Gegenstelle nicht antwortet
 
 Die Statusmeldung ist angekommen. Allerdings muss nicht jede Anfrage an dieselbe Gegenstelle erfolgreich sein. Wir prüfen, was passiert, wenn sich jeweils ein Teil der Anfrage ändert.
 

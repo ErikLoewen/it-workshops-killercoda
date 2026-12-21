@@ -1,6 +1,7 @@
-# Wo ist der Wärter geblieben?
+Schritt 8/8  
+████████████████████
 
-> **Fortschritt:** Abschnitt 8 von 8 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Wo ist der Wärter geblieben?
 
 Reiche den gefundenen Flag-Inhalt mit `flag-einreichen` ein. Du kannst entweder
 die vollständige Flag oder nur den Inhalt zwischen den geschweiften Klammern

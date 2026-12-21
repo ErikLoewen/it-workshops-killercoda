@@ -1,6 +1,7 @@
-# Die Gegenstelle
+Schritt 1/5  
+████░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+# Die Gegenstelle
 
 Morgans Übermittlungsauftrag liegt bereit. Bevor du eine Meldung verschickst, prüfst du den bekannten Leitungsweg.
 

@@ -1,7 +1,7 @@
-# Störung in der Nachtzentrale
+Schritt 0/5  
+░░░░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** 0 von 5 Abschnitten · `░░░░░░░░░░` · 0 %
-> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+# Störung in der Nachtzentrale
 
 ![Nächtliche Telegraphenstation mit beleuchteten Geräten und regnerischem Fenster.](./assets/0207-01-nachtzentrale.webp)
 

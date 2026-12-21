@@ -1,6 +1,7 @@
-# Der Mann im Register
+Schritt 5/5  
+████████████████████
 
-> **Navigation:** 5 von 5 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Der Mann im Register
 
 Die Namensauflösung ist berichtigt. Beide Namen führen zur vorgesehenen HTTP-Anwendung.
 

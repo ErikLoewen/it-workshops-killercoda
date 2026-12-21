@@ -1,6 +1,7 @@
-# Der Blick vom Hafenrelais
+Schritt 3/5  
+████████████░░░░░░░░
 
-> **Fortschritt:** Abschnitt 3 von 5 · `██████░░░░` · 60 %
+# Der Blick vom Hafenrelais
 
 ![Ein beleuchtetes Telegraphenrelais am nebligen Hafen.](./assets/0204-04-hafenrelais.webp)
 

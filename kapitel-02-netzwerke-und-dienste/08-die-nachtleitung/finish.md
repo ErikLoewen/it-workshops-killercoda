@@ -1,6 +1,7 @@
-# Die letzte Übertragung
+Schritt 4/4  
+████████████████████
 
-> **Navigation:** 4 von 4 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Die letzte Übertragung
 
 Die Prüfleuchte bleibt grün. Die Nachtzentrale erhält wieder Antworten.
 

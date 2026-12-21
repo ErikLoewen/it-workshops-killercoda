@@ -1,6 +1,7 @@
-# Das Rufzeichen der Station
+Schritt 2/5  
+████████░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+# Das Rufzeichen der Station
 
 `telegrafist` steht im Protokoll als Name der Station. Unter diesem Namen arbeitest allerdings auch du gerade am Rechner.
 

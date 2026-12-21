@@ -1,6 +1,7 @@
-# Antwort vom Dachrelais
+Schritt 4/5  
+████████████████░░░░
 
-> **Fortschritt:** Abschnitt 4 von 5 · `████████░░` · 80 %
+# Antwort vom Dachrelais
 
 Der Leitungsplan sieht ordentlich aus. Aber Papier ist geduldig.
 

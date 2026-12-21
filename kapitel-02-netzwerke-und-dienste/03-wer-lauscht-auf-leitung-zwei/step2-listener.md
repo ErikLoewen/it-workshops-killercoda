@@ -1,6 +1,7 @@
-# Wer wartet auf eine Verbindung?
+Schritt 2/5  
+████████░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 5 · `████░░░░░░` · 40 %
+# Wer wartet auf eine Verbindung?
 
 Ein TCP-Dienst kann einen **Listener** einrichten: einen Kommunikationsendpunkt, der auf eingehende TCP-Verbindungen wartet. Er kann warten, auch wenn gerade niemand verbunden ist.
 

@@ -1,6 +1,7 @@
-# Die Verbindung zum Hafen
+Schritt 5/5  
+████████████████████
 
-> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Die Verbindung zum Hafen
 
 ![Eine kleine Backstein-Relaisstation am menschenleeren Hafen bei Nacht.](./assets/0202-07-hafenrelais-im-nebel.webp)
 

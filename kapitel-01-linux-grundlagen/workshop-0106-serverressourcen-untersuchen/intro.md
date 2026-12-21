@@ -1,7 +1,7 @@
-# 01.06 – Licht aus im Sturm: Was blockiert den Leuchtturm?
+Schritt 0/7  
+░░░░░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** 0 von 7 Abschnitten · `░░░░░░░░░░` · 0 %
-> Die Anzeige zeigt deine Position im Workshop. Ob du alles richtig gemacht hast, prüft nur der CHECK der Abschlussaufgabe.
+# 01.06 – Licht aus im Sturm: Was blockiert den Leuchtturm?
 
 ![Dunkler Leuchtturm im schweren Sturm; am Horizont nähert sich ein Schiff.](./assets/0106-einstieg-leuchtturm-dunkel.png)
 

@@ -1,6 +1,7 @@
-# Die erste Spur ist sichtbar
+Schritt 6/6  
+████████████████████
 
-> **Navigation:** 6 von 6 Abschnitten. Der Workshop ist erst nach bestandenem Abschluss-CHECK abgeschlossen.
+# Die erste Spur ist sichtbar
 
 Du hast den letzten Eintrag aus dem Archiv in den Kartenraum verschoben,
 dabei umbenannt, erneut gelesen und die gefundene Flag eingereicht.

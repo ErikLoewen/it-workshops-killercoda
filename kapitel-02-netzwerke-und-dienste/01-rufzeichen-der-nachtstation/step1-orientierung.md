@@ -1,6 +1,7 @@
-# Wer hat hier eigentlich Dienst?
+Schritt 1/5  
+████░░░░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 1 von 5 · `██░░░░░░░░` · 20 %
+# Wer hat hier eigentlich Dienst?
 
 Der Arbeitsplatz ist vorbereitet. Neben dem Terminal liegen die Unterlagen der vorherigen Schicht.
 

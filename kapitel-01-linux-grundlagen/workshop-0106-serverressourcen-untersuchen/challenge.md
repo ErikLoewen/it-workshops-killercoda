@@ -1,6 +1,7 @@
-# Mission abgeschlossen? Licht durch den Nebel
+Schritt 7/7  
+████████████████████
 
-> **Fortschritt:** Abschnitt 7 von 7 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Mission abgeschlossen? Licht durch den Nebel
 
 Reiche den gefundenen Flag-Inhalt mit `flag-einreichen` ein. Du kannst entweder
 die vollständige Flag oder nur den Inhalt zwischen den geschweiften Klammern

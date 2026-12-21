@@ -1,6 +1,7 @@
-# Einen Prozess kontrolliert beenden
+Schritt 4/7  
+███████████░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 4 von 7 · `██████░░░░` · 57 %
+# Einen Prozess kontrolliert beenden
 
 Einen Prozess zu beenden verändert den laufenden Zustand des Systems. Deshalb
 üben wir den Ablauf zuerst mit einem harmlosen Prozess, den wir selbst starten.

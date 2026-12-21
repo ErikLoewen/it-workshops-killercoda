@@ -1,6 +1,7 @@
-# Störung in der Nachtzentrale
+Schritt 5/5  
+████████████████████
 
-> **Fortschritt:** Abschnitt 5 von 5 · `██████████` · 100 % · Abschlussaufgabe: Der CHECK entscheidet
+# Störung in der Nachtzentrale
 
 Der Schalter steht auf Empfang. Kein neues Telegramm.
 

@@ -1,6 +1,7 @@
-# Ein Platz für Notizen
+Schritt 2/6  
+███████░░░░░░░░░░░░░
 
-> **Fortschritt:** Abschnitt 2 von 6 · `███░░░░░░░` · 33 %
+# Ein Platz für Notizen
 
 Wechsle mit dem bekannten absoluten Pfad in den Kartenraum:
 
