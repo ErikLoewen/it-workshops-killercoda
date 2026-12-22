@@ -105,3 +105,42 @@ Die offizielle Creator-Dokumentation zeigt das verwendete Muster
 https://killercoda.com/creators
 
 Der erneute Darstellungstest in Killercoda bleibt offen.
+
+## Korrektur der Prozesszuordnung am 22.12.2026
+
+### Befunde und Änderungen
+
+- Die bisherige Listener-Suche mit anschließenden PID-Einzelabfragen erschwerte die Zuordnung. Der vollständige Lösungsweg enthielt zudem keine ausführbare Detailabfrage mit PID.
+- `ps -fp 1234` ist mit tatsächlicher PID gültig. Eine gekürzte Befehlszeile bei 80 Spalten wurde auf dem Entwicklungsrechner und unter Ubuntu reproduziert. Der lange Skriptpfad konnte deshalb unvollständig erscheinen. Ob dies die konkrete Unterrichtsstörung verursachte, lässt sich ohne damalige Ausgabe nicht abschließend belegen.
+- Schritt 3 vermittelt nun Skriptname, Prozesssuche mit `ps aux` und `grep`, tatsächliche PID und Listener-Zuordnung mit `ss -ltnp`. Die Challenge gliedert sich in drei Teilaufgaben. Hilfen, vollständiger Lösungsweg, Musterlösung, Trainerleitfaden und Testplan folgen demselben Ablauf.
+- Die Teilnehmer-Bash ergänzt intern unbegrenzte Ausgabebreite für `ps`. Die Lernenden benötigen keine weitere Option. Die Setup-Vorprüfung prüft nun auch vollständige Skriptnamen und übereinstimmende PIDs in der Prozessübersicht.
+- Der Paketvalidator erwartete noch `setup.sh` als Foreground, obwohl `index.json` bereits Background-Setup und separaten Foreground verwendet. Die Prüfung kontrolliert jetzt beide tatsächlichen Einträge.
+- CHECK-Kriterien, Feldnamen, Dateipfade, Portbelegung, Handlung und zweizeilige Fortschrittsanzeigen bleiben unverändert. Im Verifier wurden nur zwei Diagnosehinweise an den neuen Weg angepasst.
+- Alle sieben Illustrationen wurden visuell geprüft. Keine widerspricht dem neuen Arbeitsweg; keine Bildänderung war nötig.
+
+### Tatsächlich durchgeführte lokale Tests
+
+1. `./validate-package.sh` auf dem Entwicklungsrechner unter UID 1000 bestanden: Paketstruktur, JSON, Referenzen, Markdown-Grundstruktur, Bildreferenzen, Bash-Syntax, Rechte und **43/43 Python-Tests**.
+2. Darunter fünf neue Prozessregressionstests mit echten lokalen Prozessen und Sockets: ursprüngliches Abschneiden, vollständige `ps aux`-Ausgabe bei 60/80/120 Spalten, gefilterte Skriptsuche, optionale Detailabfrage und identische PID bei `ps` und `ss`. Alle Sockets dieser Tests verwenden flüchtige Loopback-Ports.
+3. Vollständiges Setup in einem temporären Container auf Basis des lokal vorhandenen Images `lfx-ubuntu:test` mit Ubuntu 24.04 ausgeführt. Eigenes PID-, Mount- und Netzwerk-Namespace, Docker-Netzwerk `none`, Szenario nur lesend eingebunden. Für verschachtelte Netz-Namespaces wurden `SYS_ADMIN`, `NET_ADMIN` und `NET_RAW` freigegeben; AppArmor und Seccomp waren für diesen Container deaktiviert. Kein Host-Netz, keine Host-PIDs und keine beschreibbaren Host-Systemverzeichnisse eingebunden. `/proc/sys` wurde ausschließlich im Container schreibbar remountet.
+4. Unter dem echten Konto `telegrafist` im Stations-Namespace alle drei Python-Dienstskripte mit vollständigen Namen gefunden. Ihre PIDs stimmen mit den Listenern überein. Prozesssichtbarkeit und lesbare Kommandozeilen sind gegeben. Der PID-Namespace ist gemeinsam; die getrennten Netzwerk-Namespaces sind keine Prozesssichtbarkeitsgrenze.
+5. Den neuen Ablauf ausgeführt: `cd`, Register lesen, Prozesssuche bei 60/80/120 Spalten, Listener-Zuordnung, `ss -tan`, Bearbeitung mit echtem Nano am Pseudo-Terminal, Strg+O, Enter, Strg+X, `cat`, CHECK. Die Teilnehmerbefehle liefen ohne zusätzliche Rechte oder Benutzerwechsel.
+6. Leeres und falsch ausgefülltes Protokoll abgelehnt; korrektes Protokoll akzeptiert. Zweimaliger CHECK ließ das Dokument bytegleich. Sowohl der unprivilegierte Aufruf im Stationsnetz als auch der administrative CHECK-Einstieg bestanden.
+7. Mit einer real aufgebauten Verbindung zum Ziel akzeptiert CHECK `ja` und lehnt den veralteten Befund `nein` ab. Nach Schließen der Testverbindung wird `nein` wieder akzeptiert.
+8. Wiederholtes Setup bestand und erhielt das Protokoll bytegleich. Die Prüfung der installierten Terminal-Laufzeit mit `labforge-install --check` bestand.
+9. Paketvalidator zusätzlich im Ubuntu-Container bestanden, einschließlich **43/43 Python-Tests**.
+10. `git diff --check`, Bash-Syntax sämtlicher Szenarioskripte und Laufzeit-Assets sowie Asset-Dateireferenzen bestanden. Vergleich mit dem Ausgangsstand bestätigt: Fortschrittszeilen und sechs Tabellenfelder sind identisch; die eingebettete CHECK-Logik ist bis auf die Diagnosehinweise strukturell unverändert. Im eigentlichen Challenge-Auftrag steht keine Portlösung.
+
+Die ersten Container-Testversuche deckten Grenzen des Testaufbaus auf: zunächst schreibgeschütztes `/proc/sys`, anschließend fehlende Root-Berechtigung zum Lesen fremder Namespace-Links und falsch codierte Nano-Tastatureingaben. Diese wurden im Testaufbau behoben: containerlokaler Remount, Namespace-Abfrage unter dem Teilnehmerkonto und Enter als Wagenrücklauf. Danach bestand der vollständige Lauf. Dafür waren keine weiteren Produktänderungen nötig.
+
+### Grenzen und Quellen
+
+Dies sind lokale Funktionsnachweise, **kein tatsächlicher Killercoda-Test**. Browserdarstellung, echter Plattform-Reconnect, frischer Plattformstart und Unterrichtszeit beziehungsweise Anfängerpilot bleiben offen. Der konkrete Fehler aus der Unterrichtssitzung lässt sich nicht nachträglich vollständig rekonstruieren.
+
+Aktuell verifiziert:
+
+- https://killercoda.com/creators
+- https://gitlab.com/procps-ng/procps/-/raw/master/man/ps.1
+- https://man7.org/linux/man-pages/man8/ss.8.html
+
+Keine Änderungen an anderen Workshops, kein Commit und kein Push.

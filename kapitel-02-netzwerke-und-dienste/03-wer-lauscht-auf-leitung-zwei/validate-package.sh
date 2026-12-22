@@ -12,7 +12,8 @@ d=json.loads((p/"index.json").read_text())
 assert d["backend"]["imageid"]=="ubuntu"
 details=d["details"]
 assert len(details["steps"])==5
-assert details["intro"]["foreground"]=="setup.sh"
+assert details["intro"]["background"]=="setup.sh"
+assert details["intro"]["foreground"]=="foreground.sh"
 assert details["steps"][-1]["verify"]=="verify.sh"
 assert all("verify" not in s for s in details["steps"][:-1])
 images=[]

@@ -128,11 +128,11 @@ def live_expected(rows=socket_rows, owns=process_matches):
                              "ja" if established else "nein")))
 
 HINTS = {
-    "Dienst": "PID mit ps -fp untersuchen und Skriptdateinamen in CMD lesen.",
+    "Dienst": "Skriptnamen im Dienstregister lesen, mit ps aux und grep den Python-Prozess suchen und dessen PID bei ss -ltnp zuordnen.",
     "Protokoll": "TCP-Listener mit ss -ltnp untersuchen.",
     "Lokale IPv4-Adresse": "Adresse vor dem Doppelpunkt in Local Address:Port lesen.",
     "Port": "Port hinter dem Doppelpunkt in derselben Listener-Zeile lesen.",
-    "PID": "pid= in der zugehoerigen ss-Zeile lesen.",
+    "PID": "PID des Python-Prozesses aus ps aux mit pid= in der zugehoerigen ss-Zeile abgleichen.",
     "TCP-Verbindung (ESTAB)": "ss -tan mit der vollstaendigen lokalen Adresse samt Port vergleichen."
 }
 

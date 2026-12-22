@@ -76,6 +76,14 @@ if (route.get("dev"), route.get("gateway"), route.get("prefsrc")) != ("dach0","1
 def rows(flags):
     return [line.split(None,5) for line in run("ss","-H","-4",flags).splitlines()]
 expected = {"10.26.1.10:4101":"archivdienst.py","127.0.0.1:4102":"stationsdienst.py","127.0.0.1:4272":"leitung-zwei.py"}
+# Exercise the same ps helper used by the participant, including narrow output.
+process_output = run("/bin/bash", "-c",
+                     '. /home/telegrafist/.labforge-bashrc\nCOLUMNS=80 ps aux')
+processes = {}
+for line in process_output.splitlines():
+    fields = line.split(None, 10)
+    if len(fields) == 11 and fields[1].isdigit():
+        processes[fields[1]] = fields[10]
 tcp = rows("-ltnp")
 if len(tcp) != 3 or {r[3] for r in tcp} != set(expected):
     raise SystemExit(1)
@@ -87,7 +95,8 @@ def owns(row, name):
             args = pathlib.Path("/proc", pid, "cmdline").read_bytes().split(b"\0")
         except OSError:
             continue
-        if ("/var/lib/labforge-0203/programs/" + name).encode() in args:
+        script = "/var/lib/labforge-0203/programs/" + name
+        if script.encode() in args and script in processes.get(pid, ""):
             return True
     return False
 if not all(r[0]=="LISTEN" and owns(r,expected[r[3]]) for r in tcp):
@@ -186,6 +195,8 @@ chown "$lab_user:$lab_user" "$workdir/dienstprotokoll.txt"
 cat > "$lab_home/.labforge-bashrc" <<'BASHRC'
 export HOME=/home/telegrafist
 cd /home/telegrafist/nachtstation || return 1
+# Keep script names readable at any terminal width, also when piped to grep.
+ps() { command ps -ww "$@"; }
 PS1='\u@\h:\w\$ '
 if [[ -t 1 ]]; then
   clear 2>/dev/null || printf '\033[H\033[2J\033[3J'
